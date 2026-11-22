@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { formatPrice, ORDER_STATUS_LABEL } from "@/lib/format";
-import { AUTO_COMPLETE_DAYS } from "@/lib/config";
+import { autoCompleteDays } from "@/lib/orders";
+import { finalSellerPayout, PAYMENT_METHODS, type PaymentMethod } from "@/lib/fees";
 import { confirmReceived, leaveReview, markShipped, reportProblem } from "@/app/actions";
 
 const STEPS = ["PAID", "SHIPPED", "COMPLETED"] as const;
@@ -21,6 +22,8 @@ export default async function OrderPage({ params, searchParams }: {
   });
   if (!order || (order.buyerId !== user.id && order.sellerId !== user.id)) notFound();
   const isBuyer = order.buyerId === user.id;
+  const days = await autoCompleteDays(order.sellerId);
+  const payout = order.status === "COMPLETED" ? order.sellerPayout : finalSellerPayout(order);
   const stepIdx = STEPS.indexOf(order.status as (typeof STEPS)[number]);
 
   return (
@@ -75,13 +78,13 @@ export default async function OrderPage({ params, searchParams }: {
       )}
       {!isBuyer && order.status === "SHIPPED" && (
         <div className="card p-5 text-sm text-neutral-600">
-          Sobald der Käufer den Erhalt bestätigt (spätestens {AUTO_COMPLETE_DAYS} Tage nach Versand automatisch),
-          werden dir <strong>{formatPrice(order.itemPrice + order.shippingFee)}</strong> ausgezahlt.
+          Sobald der Käufer den Erhalt bestätigt (spätestens {days} Tage nach Versand automatisch),
+          werden dir <strong>{formatPrice(payout)}</strong> ausgezahlt.
         </div>
       )}
       {!isBuyer && order.status === "COMPLETED" && (
         <div className="card p-5 text-sm text-green-800">
-          {formatPrice(order.itemPrice + order.shippingFee)} wurden an dein Auszahlungskonto überwiesen.
+          {formatPrice(order.sellerPayout)} wurden an dein Auszahlungskonto überwiesen.
         </div>
       )}
 
@@ -133,16 +136,27 @@ export default async function OrderPage({ params, searchParams }: {
       )}
 
       <div className="card p-5 text-sm">
-        <h2 className="mb-3 font-semibold">Zahlung</h2>
+        <h2 className="mb-3 font-semibold">Abrechnung</h2>
         <dl className="space-y-1">
           <div className="flex justify-between"><dt>Artikel</dt><dd>{formatPrice(order.itemPrice)}</dd></div>
           <div className="flex justify-between"><dt>Versand</dt><dd>{formatPrice(order.shippingFee)}</dd></div>
-          {isBuyer && <div className="flex justify-between"><dt>Käuferschutz</dt><dd>{formatPrice(order.buyerProtectionFee)}</dd></div>}
+          {isBuyer ? (
+            <div className="flex justify-between">
+              <dt>Gebühr (dein 50 %-Anteil, {PAYMENT_METHODS[order.paymentMethod as PaymentMethod]?.short})</dt>
+              <dd>{formatPrice(order.buyerFee)}</dd>
+            </div>
+          ) : (
+            <div className="flex justify-between"><dt>Gebühr (dein 50 %-Anteil)</dt><dd>−{formatPrice(order.itemPrice + order.shippingFee - payout)}</dd></div>
+          )}
           <div className="flex justify-between border-t border-neutral-200 pt-2 font-semibold">
             <dt>{isBuyer ? "Bezahlt" : "Deine Auszahlung"}</dt>
-            <dd>{formatPrice(isBuyer ? order.total : order.itemPrice + order.shippingFee)}</dd>
+            <dd>{formatPrice(isBuyer ? order.total : payout)}</dd>
           </div>
         </dl>
+        <p className="mt-3 text-xs text-neutral-500">
+          Die Gebühr besteht aus 1 % Plattformgebühr ({formatPrice(order.platformFee)}) und den Kosten des Zahlungsanbieters
+          ({formatPrice(order.paymentCostActual ?? order.paymentCostEstimate)}). Käufer und Verkäufer zahlen je die Hälfte.
+        </p>
       </div>
     </div>
   );

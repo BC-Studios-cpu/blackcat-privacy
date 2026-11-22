@@ -39,7 +39,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
                   <div className="text-xs text-neutral-500">{isSales ? `an ${o.buyer.name}` : `von ${o.seller.name}`} · {o.createdAt.toLocaleDateString("de-DE")}</div>
                 </div>
                 <div className="text-right">
-                  <div className="text-sm font-medium">{formatPrice(isSales ? o.itemPrice + o.shippingFee : o.total)}</div>
+                  <div className="text-sm font-medium">{formatPrice(isSales ? o.sellerPayout : o.total)}</div>
                   <div className="text-xs text-brand-600">{ORDER_STATUS_LABEL[o.status]}</div>
                 </div>
               </Link>

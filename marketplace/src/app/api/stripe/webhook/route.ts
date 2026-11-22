@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { db } from "@/lib/db";
 import { stripe, stripeEnabled } from "@/lib/stripe";
-import { cancelPendingOrder, markOrderPaid } from "@/lib/orders";
+import { cancelPendingOrder, markOrderPaid, stripeFeeForCharge } from "@/lib/orders";
 
 export const runtime = "nodejs";
 
@@ -32,7 +32,8 @@ export async function POST(req: Request) {
         const pi = await stripe().paymentIntents.retrieve(piId);
         chargeId = typeof pi.latest_charge === "string" ? pi.latest_charge : pi.latest_charge?.id ?? null;
       }
-      await markOrderPaid(orderId, { paymentIntentId: piId, chargeId });
+      const feeCents = chargeId ? await stripeFeeForCharge(chargeId) : null;
+      await markOrderPaid(orderId, { paymentIntentId: piId, chargeId, feeCents });
       break;
     }
     case "checkout.session.expired":

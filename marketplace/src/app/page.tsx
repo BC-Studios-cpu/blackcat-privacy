@@ -6,16 +6,20 @@ import { CATEGORIES, CONDITIONS, categoryLabel } from "@/lib/config";
 import { cardInclude, favoriteIds } from "@/lib/queries";
 import ListingCard from "@/components/ListingCard";
 
-type SP = Promise<{ q?: string; cat?: string; cond?: string; min?: string; max?: string; sort?: string }>;
+type SP = Promise<{ q?: string; cat?: string; cond?: string; min?: string; max?: string; sort?: string; pro?: string }>;
 
 export default async function Home({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const user = await getCurrentUser();
 
-  const where: Prisma.ListingWhereInput = { status: "ACTIVE" };
-  if (sp.q) where.OR = [{ title: { contains: sp.q } }, { brand: { contains: sp.q } }, { description: { contains: sp.q } }];
+  const where: Prisma.ListingWhereInput = { status: "ACTIVE", seller: { vacationMode: false } };
+  if (sp.q) {
+    const q = { contains: sp.q, mode: "insensitive" as const };
+    where.OR = [{ title: q }, { brand: q }, { description: q }];
+  }
   if (sp.cat) where.category = sp.cat;
   if (sp.cond) where.condition = sp.cond;
+  if (sp.pro === "1") where.seller = { vacationMode: false, isBusiness: true };
   const min = Number(sp.min), max = Number(sp.max);
   if (min || max) where.price = { ...(min ? { gte: min * 100 } : {}), ...(max ? { lte: max * 100 } : {}) };
 
@@ -26,7 +30,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
     db.listing.findMany({ where, orderBy, include: cardInclude, take: 60 }),
     favoriteIds(user?.id),
   ]);
-  const filtered = Boolean(sp.q || sp.cat || sp.cond || sp.min || sp.max);
+  const filtered = Boolean(sp.q || sp.cat || sp.cond || sp.min || sp.max || sp.pro);
 
   return (
     <>
@@ -36,7 +40,10 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
             <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/10" />
             <div className="absolute -bottom-32 right-40 h-72 w-72 rounded-full bg-white/5" />
             <div className="relative max-w-sm rounded-lg bg-white p-6 shadow-xl">
-              <h1 className="text-2xl font-semibold leading-snug">Bereit, deinen Kleiderschrank auszumisten?</h1>
+              <h1 className="text-2xl font-semibold leading-snug">Verkaufe alles, was man anziehen kann.</h1>
+              <p className="mt-2 text-sm text-neutral-600">
+                Nur <strong className="text-brand-600">1 % Gebühr</strong> – für immer. Fairer Käuferschutz. Gemacht für Reseller.
+              </p>
               <Link href="/sell" className="btn-primary mt-5 w-full py-3">Jetzt verkaufen</Link>
               <Link href="/so-funktionierts" className="mt-3 block text-center text-sm text-brand-600 hover:underline">
                 Erfahre, wie&apos;s funktioniert
@@ -64,6 +71,10 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
             <option value="price_asc">Preis aufsteigend</option>
             <option value="price_desc">Preis absteigend</option>
           </select>
+          <label className="flex items-center gap-2 px-2">
+            <input type="checkbox" name="pro" value="1" defaultChecked={sp.pro === "1"} className="accent-brand-600" />
+            Nur Pro-Reseller
+          </label>
           <button className="btn-primary">Filtern</button>
           {filtered && <Link href="/" className="btn-ghost">Zurücksetzen</Link>}
         </form>

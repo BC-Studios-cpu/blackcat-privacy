@@ -13,7 +13,7 @@ export default async function AdminPage() {
   const [disputes, stats, revenue] = await Promise.all([
     db.order.findMany({ where: { status: "DISPUTED" }, include: { buyer: true, seller: true, listing: true }, orderBy: { createdAt: "asc" } }),
     db.order.groupBy({ by: ["status"], _count: true }),
-    db.order.aggregate({ where: { status: { in: ["PAID", "SHIPPED", "COMPLETED"] } }, _sum: { buyerProtectionFee: true, total: true } }),
+    db.order.aggregate({ where: { status: { in: ["PAID", "SHIPPED", "COMPLETED"] } }, _sum: { platformFee: true, total: true } }),
   ]);
 
   return (
@@ -21,7 +21,7 @@ export default async function AdminPage() {
       <h1 className="text-2xl font-semibold">Admin</h1>
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="card p-4"><div className="text-xs text-neutral-500">Umsatz (GMV)</div><div className="text-xl font-semibold">{formatPrice(revenue._sum.total ?? 0)}</div></div>
-        <div className="card p-4"><div className="text-xs text-neutral-500">Plattform-Einnahmen</div><div className="text-xl font-semibold">{formatPrice(revenue._sum.buyerProtectionFee ?? 0)}</div></div>
+        <div className="card p-4"><div className="text-xs text-neutral-500">Deine Einnahmen (1 %)</div><div className="text-xl font-semibold">{formatPrice(revenue._sum.platformFee ?? 0)}</div></div>
         <div className="card p-4 text-xs">
           {stats.map((s) => <div key={s.status} className="flex justify-between"><span>{ORDER_STATUS_LABEL[s.status]}</span><span>{s._count}</span></div>)}
         </div>

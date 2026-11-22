@@ -1,13 +1,14 @@
-// Für die lokale Entwicklung: SQLite (keine Installation nötig).
-// Für Produktion: provider auf "postgresql" ändern und DATABASE_URL auf eine
-// Postgres-Datenbank (z. B. Supabase, Neon, Railway) zeigen lassen.
+// PostgreSQL (lokal oder Supabase).
+// DATABASE_URL = Verbindung für die App (bei Supabase: "Transaction pooler", Port 6543, ?pgbouncer=true)
+// DIRECT_URL   = direkte Verbindung für Schema-Änderungen (bei Supabase: "Session pooler"/direkt, Port 5432)
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model User {
@@ -22,6 +23,18 @@ model User {
   stripeAccountId String?   @unique
   payoutsEnabled  Boolean   @default(false)
   isAdmin         Boolean   @default(false)
+  vacationMode    Boolean   @default(false)
+
+  // Gewerbliche Verkäufer (Reseller) – Pflichtangaben nach deutschem Recht
+  isBusiness      Boolean   @default(false)
+  companyName     String?
+  legalAddress    String?
+  vatId           String?
+  withdrawalPolicy String?
+
+  // DAC7 / PStTG – Pflicht ab 30 Verkäufen oder 2.000 € pro Jahr
+  taxId           String?
+  birthDate       DateTime?
 
   sessions        Session[]
   listings        Listing[]
@@ -53,6 +66,9 @@ model Listing {
   size        String?
   condition   String
   color       String?
+  quantity    Int      @default(1)  // Lagerbestand (Reseller können mehrere Stück anbieten)
+  sku         String?               // eigene Artikelnummer des Resellers
+  viewCount   Int      @default(0)
   status      String   @default("ACTIVE") // ACTIVE | RESERVED | SOLD | DELETED
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -118,8 +134,14 @@ model Order {
   // Beträge in Cent
   itemPrice             Int
   shippingFee           Int
-  buyerProtectionFee    Int
-  total                 Int
+  paymentMethod         String    @default("card") // card | paypal | klarna
+  platformFee           Int       // immer 1 % des Artikelpreises
+  paymentCostEstimate   Int       // geschätzte Kosten des Zahlungsanbieters
+  paymentCostActual     Int?      // tatsächliche Stripe-Gebühr (nach Zahlung)
+  buyerFee              Int       // Anteil Käufer (Hälfte von 1 % + Zahlungskosten)
+  sellerFee             Int       // Anteil Verkäufer
+  sellerPayout          Int       // Auszahlung an Verkäufer
+  total                 Int       // vom Käufer bezahlt
   // PENDING_PAYMENT | PAID | SHIPPED | COMPLETED | DISPUTED | REFUNDED | CANCELLED
   status                String    @default("PENDING_PAYMENT")
   // Lieferadresse

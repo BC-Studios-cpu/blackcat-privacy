@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { formatPrice } from "@/lib/format";
-import { buyerProtectionFee } from "@/lib/fees";
+import { cheapestTotal } from "@/lib/fees";
 import FavoriteButton from "./FavoriteButton";
 import Avatar from "./Avatar";
+import ProBadge from "./ProBadge";
 
 export type CardListing = {
   id: string;
@@ -13,7 +14,8 @@ export type CardListing = {
   condition: string;
   status: string;
   images: { url: string }[];
-  seller: { id: string; name: string };
+  quantity: number;
+  seller: { id: string; name: string; isBusiness: boolean };
   _count: { favorites: number };
 };
 
@@ -24,11 +26,15 @@ export default function ListingCard({ listing, isFav }: { listing: CardListing; 
       <Link href={`/member/${listing.seller.id}`} className="mb-2 flex items-center gap-2 text-xs text-neutral-600">
         <Avatar name={listing.seller.name} size={20} />
         <span className="truncate">{listing.seller.name}</span>
+        {listing.seller.isBusiness && <ProBadge />}
       </Link>
       <Link href={`/items/${listing.id}`} className="relative block aspect-[4/5] overflow-hidden rounded-md bg-neutral-100">
         {img && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={img} alt={listing.title} className="h-full w-full object-cover transition group-hover:scale-[1.02]" />
+        )}
+        {listing.status === "ACTIVE" && listing.quantity > 1 && (
+          <span className="absolute left-2 top-2 rounded bg-white/90 px-2 py-0.5 text-xs font-medium">{listing.quantity} verfügbar</span>
         )}
         {listing.status !== "ACTIVE" && (
           <span className="absolute left-2 top-2 rounded bg-neutral-900/80 px-2 py-0.5 text-xs font-medium text-white">
@@ -40,7 +46,7 @@ export default function ListingCard({ listing, isFav }: { listing: CardListing; 
         <Link href={`/items/${listing.id}`} className="min-w-0">
           <div className="text-sm font-medium">{formatPrice(listing.price)}</div>
           <div className="text-xs text-brand-600">
-            {formatPrice(listing.price + buyerProtectionFee(listing.price))} inkl. Käuferschutz
+            ab {formatPrice(cheapestTotal(listing.price))} inkl. Versand &amp; Schutz
           </div>
           <div className="truncate text-xs text-neutral-500">{[listing.size, listing.condition].filter(Boolean).join(" · ")}</div>
           {listing.brand && <div className="truncate text-xs text-neutral-500">{listing.brand}</div>}

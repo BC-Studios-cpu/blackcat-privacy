@@ -44,6 +44,7 @@ export default async function Header() {
                 <div className="absolute right-0 mt-2 w-56 rounded-md border border-neutral-200 bg-white py-1 text-sm shadow-lg">
                   <div className="border-b border-neutral-100 px-4 py-2 font-medium">{user.name}</div>
                   <Link href={`/member/${user.id}`} className="block px-4 py-2 hover:bg-neutral-50">Mein Profil</Link>
+                  <Link href="/dashboard" className="block px-4 py-2 hover:bg-neutral-50">Verkäufer-Dashboard</Link>
                   <Link href="/orders" className="block px-4 py-2 hover:bg-neutral-50">Käufe &amp; Verkäufe</Link>
                   <Link href="/settings" className="block px-4 py-2 hover:bg-neutral-50">Einstellungen</Link>
                   <Link href="/settings/payouts" className="block px-4 py-2 hover:bg-neutral-50">Auszahlungen</Link>
@@ -68,7 +69,7 @@ export default async function Header() {
         </div>
       </form>
 
-      <div className="container-page flex gap-6 overflow-x-auto pb-2 text-sm text-neutral-600">
+      <div className="container-page flex gap-5 overflow-x-auto pb-2 text-sm text-neutral-600">
         {CATEGORIES.map((c) => (
           <Link key={c.slug} href={`/?cat=${c.slug}`} className="whitespace-nowrap py-1 hover:text-brand-600">
             {c.label}

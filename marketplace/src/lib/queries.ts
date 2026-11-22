@@ -3,7 +3,7 @@ import { db } from "./db";
 
 export const cardInclude = {
   images: { orderBy: { position: "asc" as const }, take: 1, select: { url: true } },
-  seller: { select: { id: true, name: true } },
+  seller: { select: { id: true, name: true, isBusiness: true } },
   _count: { select: { favorites: true } },
 };
 

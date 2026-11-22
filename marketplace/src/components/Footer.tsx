@@ -7,12 +7,14 @@ export default function Footer() {
       <div className="container-page grid gap-8 py-10 text-sm text-neutral-600 sm:grid-cols-3">
         <div>
           <div className="mb-2 text-lg font-bold text-brand-600">{SITE_NAME}</div>
-          <p>Second Hand kaufen und verkaufen – einfach, sicher, nachhaltig.</p>
+          <p>Alles, was man anziehen kann. Nur 1 % Gebühr – für immer.</p>
         </div>
         <div className="space-y-1">
           <div className="font-semibold text-neutral-800">Entdecken</div>
           <Link href="/so-funktionierts" className="block hover:text-brand-600">So funktioniert&apos;s</Link>
           <Link href="/kaeuferschutz" className="block hover:text-brand-600">Käuferschutz</Link>
+          <Link href="/gebuehren" className="block hover:text-brand-600">1 % Gebühr</Link>
+          <Link href="/settings/business" className="block hover:text-brand-600">Für Reseller</Link>
           <Link href="/sell" className="block hover:text-brand-600">Artikel verkaufen</Link>
         </div>
         <div className="space-y-1">

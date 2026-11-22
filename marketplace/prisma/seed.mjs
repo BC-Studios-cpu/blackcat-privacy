@@ -18,22 +18,23 @@ async function placeholder(name, emoji, i) {
   return `/api/uploads/${name}.svg`;
 }
 
+// [titel, marke, größe, zustand, kategorie, preis (Cent), emoji, farbe, stückzahl, verkäufer-index]
 const ITEMS = [
-  ["Vintage Jeansjacke", "Levi's", "M", "Sehr gut", "damen", 2500, "🧥", "Blau"],
-  ["Sommerkleid geblümt", "Zara", "S", "Neu mit Etikett", "damen", 1800, "👗", "Rot"],
-  ["Sneaker weiß", "Nike", "Andere", "Gut", "herren", 4500, "👟", "Weiß"],
-  ["Wollmantel camel", "Mango", "L", "Sehr gut", "damen", 5500, "🧥", "Beige"],
-  ["Hemd Oxford", "Ralph Lauren", "L", "Sehr gut", "herren", 2200, "👔", "Hellblau"],
-  ["Kinder Regenjacke", "Name it", "Andere", "Gut", "kinder", 900, "🧒", "Gelb"],
-  ["Lederhandtasche", "Liebeskind", "Einheitsgröße", "Sehr gut", "damen", 6000, "👜", "Schwarz"],
-  ["Kopfhörer Bluetooth", "Sony", null, "Gut", "elektronik", 3500, "🎧", "Schwarz"],
-  ["Roman-Paket (5 Bücher)", null, null, "Gut", "unterhaltung", 1000, "📚", null],
-  ["Fußballschuhe", "Adidas", "Andere", "Zufriedenstellend", "sport", 1500, "⚽", "Schwarz"],
-  ["Hoodie oversized", "Carhartt", "XL", "Sehr gut", "herren", 3000, "🧢", "Grau"],
-  ["Plüschbär", "Steiff", null, "Neu ohne Etikett", "kinder", 2000, "🧸", "Braun"],
-  ["Stehlampe", "IKEA", null, "Gut", "home", 1200, "🛋️", "Weiß"],
-  ["Sonnenbrille", "Ray-Ban", "Einheitsgröße", "Sehr gut", "herren", 4000, "🕶️", "Schwarz"],
-  ["Stiefeletten", "Tamaris", "Andere", "Gut", "damen", 2800, "👢", "Braun"],
+  ["Vintage Jeansjacke", "Levi's", "M", "Sehr gut", "vintage", 2500, "🧥", "Blau", 1, 0],
+  ["Sommerkleid geblümt", "Zara", "S", "Neu mit Etikett", "damen", 1800, "👗", "Rot", 1, 0],
+  ["Nike Air Max 90", "Nike", "43-46", "Neu mit Etikett", "sneaker", 11900, "👟", "Weiß", 6, 3],
+  ["Wollmantel camel", "Mango", "L", "Sehr gut", "damen", 5500, "🧥", "Beige", 1, 2],
+  ["Hemd Oxford", "Ralph Lauren", "L", "Sehr gut", "herren", 2200, "👔", "Hellblau", 1, 1],
+  ["Kinder Regenjacke", "Name it", "Andere", "Gut", "kinder", 900, "🧒", "Gelb", 1, 2],
+  ["Lederhandtasche", "Liebeskind", "Einheitsgröße", "Sehr gut", "taschen", 6000, "👜", "Schwarz", 1, 0],
+  ["Silberkette 925", null, "Einheitsgröße", "Neu ohne Etikett", "schmuck", 2490, "💍", "Silber", 12, 3],
+  ["Tennissocken 5er-Pack", "Adidas", "39-42", "Neu mit Etikett", "socken", 1200, "🧦", "Weiß", 25, 3],
+  ["Fußballtrikot Retro", "Adidas", "M", "Gut", "sport", 3500, "⚽", "Rot", 1, 1],
+  ["Hoodie oversized", "Carhartt", "XL", "Sehr gut", "herren", 3000, "🧥", "Grau", 1, 1],
+  ["Basecap", "New Era", "Einheitsgröße", "Neu mit Etikett", "accessoires", 1990, "🧢", "Schwarz", 8, 3],
+  ["Sonnenbrille", "Ray-Ban", "Einheitsgröße", "Sehr gut", "accessoires", 4000, "🕶️", "Schwarz", 1, 2],
+  ["Stiefeletten", "Tamaris", "38", "Gut", "schuhe", 2800, "👢", "Braun", 1, 0],
+  ["Armbanduhr", "Casio", "Einheitsgröße", "Neu mit Etikett", "schmuck", 3990, "⌚", "Gold", 4, 3],
 ];
 
 async function main() {
@@ -41,14 +42,20 @@ async function main() {
   const passwordHash = await bcrypt.hash("demo1234", 12);
 
   const users = [];
-  for (const [name, email, city, isAdmin] of [
-    ["Lena", "lena@demo.de", "Berlin", false],
-    ["Max", "max@demo.de", "Hamburg", false],
-    ["Sophie", "sophie@demo.de", "München", false],
-    ["Admin", "admin@demo.de", "Köln", true],
+  for (const [name, email, city, isAdmin, business] of [
+    ["Lena", "lena@demo.de", "Berlin", false, null],
+    ["Max", "max@demo.de", "Hamburg", false, null],
+    ["Sophie", "sophie@demo.de", "München", false, null],
+    ["KicksDepot", "reseller@demo.de", "Frankfurt", false, {
+      isBusiness: true,
+      companyName: "KicksDepot – Inh. Demo Händler",
+      legalAddress: "Beispielstraße 12\n60311 Frankfurt am Main\nE-Mail: kontakt@kicksdepot.example",
+      withdrawalPolicy: "Widerrufsbelehrung (Demo)\n\nSie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. …",
+    }],
+    ["Admin", "admin@demo.de", "Köln", true, null],
   ]) {
     users.push(
-      await db.user.upsert({ where: { email }, update: {}, create: { name, email, city, isAdmin, passwordHash } }),
+      await db.user.upsert({ where: { email }, update: {}, create: { name, email, city, isAdmin, passwordHash, ...(business ?? {}) } }),
     );
   }
 
@@ -56,19 +63,21 @@ async function main() {
     console.log("Listings existieren bereits – überspringe.");
     return;
   }
-  for (const [i, [title, brand, size, condition, category, price, emoji, color]] of ITEMS.entries()) {
+  for (const [i, [title, brand, size, condition, category, price, emoji, color, quantity, sellerIdx]] of ITEMS.entries()) {
     const url = await placeholder(`seed-${i}`, emoji, i);
     await db.listing.create({
       data: {
-        title, brand, size, condition, category, price, color,
+        title, brand, size, condition, category, price, color, quantity,
+        sku: sellerIdx === 3 ? `KD-${1000 + i}` : null,
+        viewCount: Math.floor(Math.random() * 200),
         description: `${title} in gutem Zustand. Aus tierfreiem Nichtraucherhaushalt. Bei Fragen gerne schreiben!`,
-        sellerId: users[i % 3].id,
+        sellerId: users[sellerIdx].id,
         createdAt: new Date(Date.now() - i * 3_600_000),
         images: { create: [{ url, position: 0 }] },
       },
     });
   }
-  console.log("Demo-Daten angelegt. Logins: lena@demo.de / max@demo.de / sophie@demo.de / admin@demo.de – Passwort: demo1234");
+  console.log("Demo-Daten angelegt. Logins: lena@demo.de / max@demo.de / sophie@demo.de / reseller@demo.de (Pro) / admin@demo.de – Passwort: demo1234");
 }
 
 main().finally(() => db.$disconnect());

@@ -7,10 +7,11 @@ import { timeAgo } from "@/lib/format";
 import Avatar from "@/components/Avatar";
 import Stars from "@/components/Stars";
 import ListingCard from "@/components/ListingCard";
+import ProBadge from "@/components/ProBadge";
 
 export default async function MemberPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const member = await db.user.findUnique({ where: { id }, select: { id: true, name: true, city: true, bio: true, createdAt: true } });
+  const member = await db.user.findUnique({ where: { id }, select: { id: true, name: true, city: true, bio: true, createdAt: true, isBusiness: true, companyName: true, legalAddress: true, vatId: true, withdrawalPolicy: true, vacationMode: true } });
   if (!member) notFound();
   const me = await getCurrentUser();
   const [listings, rating, reviews, favs] = await Promise.all([
@@ -25,7 +26,9 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
       <div className="mb-8 flex flex-wrap items-center gap-5">
         <Avatar name={member.name} size={96} />
         <div className="flex-1">
-          <h1 className="text-2xl font-semibold">{member.name}</h1>
+          <h1 className="flex items-center gap-2 text-2xl font-semibold">{member.name}{member.isBusiness && <ProBadge large />}</h1>
+          {member.isBusiness && member.companyName && <div className="text-sm text-neutral-600">{member.companyName}</div>}
+          {member.vacationMode && <div className="mt-1 text-sm">🌴 Gerade im Urlaub – Artikel können nicht gekauft werden.</div>}
           {rating.count > 0 ? <Stars value={rating.avg} count={rating.count} /> : <div className="text-sm text-neutral-500">Noch keine Bewertungen</div>}
           <div className="mt-1 text-sm text-neutral-500">
             {member.city && <>{member.city} · </>}Mitglied seit {member.createdAt.toLocaleDateString("de-DE", { month: "long", year: "numeric" })}
@@ -39,6 +42,20 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
       <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
         {listings.map((l) => <ListingCard key={l.id} listing={l} isFav={favs.has(l.id)} />)}
       </div>
+
+      {member.isBusiness && (
+        <section id="impressum" className="mt-12 max-w-2xl space-y-3 text-sm">
+          <h2 className="text-lg font-semibold">Impressum</h2>
+          <p className="whitespace-pre-line">{member.companyName}{"\n"}{member.legalAddress}</p>
+          {member.vatId && <p>USt-IdNr.: {member.vatId}</p>}
+          {member.withdrawalPolicy && (
+            <details className="card p-4">
+              <summary className="cursor-pointer font-medium">Widerrufsbelehrung</summary>
+              <p className="mt-3 whitespace-pre-line text-neutral-700">{member.withdrawalPolicy}</p>
+            </details>
+          )}
+        </section>
+      )}
 
       {reviews.length > 0 && (
         <section className="mt-12 max-w-2xl">

@@ -21,13 +21,13 @@ export default async function PayoutsPage() {
 
   const earnings = await db.order.aggregate({
     where: { sellerId: user.id, status: "COMPLETED" },
-    _sum: { itemPrice: true, shippingFee: true },
+    _sum: { sellerPayout: true },
   });
   const pending = await db.order.aggregate({
     where: { sellerId: user.id, status: { in: ["PAID", "SHIPPED", "DISPUTED"] } },
-    _sum: { itemPrice: true, shippingFee: true },
+    _sum: { sellerPayout: true },
   });
-  const sum = (a: typeof earnings) => (a._sum.itemPrice ?? 0) + (a._sum.shippingFee ?? 0);
+  const sum = (a: typeof earnings) => a._sum.sellerPayout ?? 0;
 
   return (
     <div className="container-page max-w-xl space-y-6 py-8">
