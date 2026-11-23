@@ -1,11 +1,11 @@
-# Marktplatz für alles, was man anziehen kann
+# want-it – Marktplatz für alles, was man anziehen kann
 
 C2C- und Reseller-Marktplatz für Kleidung, Schuhe, Sneaker, Schmuck, Socken und Accessoires.
 **1 % Gebühr – für immer**, fairer Käuferschutz, Werkzeuge für Reseller.
 
 **Stack:** Next.js 15 · PostgreSQL (Supabase) · Prisma · Stripe Connect · Supabase Storage · Tailwind · Hosting auf Vercel
 
-> Der Name ist ein Platzhalter. Ändern: Umgebungsvariable `NEXT_PUBLIC_SITE_NAME`.
+> Name: **want-it** (änderbar über die Umgebungsvariable `NEXT_PUBLIC_SITE_NAME`).
 
 ---
 

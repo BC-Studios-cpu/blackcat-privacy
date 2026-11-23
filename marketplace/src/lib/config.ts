@@ -1,4 +1,4 @@
-export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "Rotmarkt";
+export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "want-it";
 
 // Alles, was man anziehen kann
 export const CATEGORIES = [
