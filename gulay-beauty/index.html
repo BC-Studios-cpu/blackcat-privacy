@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gülay Beauty – Kosmetikstudio in Bonn-Duisdorf</title>
+<meta name="claude:search" content="Private Website-Demo für ein Kosmetikstudio in Bonn-Duisdorf. Besucher sehen Behandlungen wie Augenbrauen mit Fadentechnik, Waxing, Gesichtsbehandlung, Make-up, Nägel und Pediküre, beantworten drei Fragen zur passenden Behandlung und stellen eine Terminanfrage. Editorial-Layout wie ein Beauty-Magazin in Elfenbein, Espresso und Bordeaux mit Serifentypografie und Scroll-Animationen.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Gülay Beauty, Bahnhofstraße 95, 53123 Bonn-Duisdorf. Augenbrauen mit Fadentechnik, Waxing, Gesichtsbehandlung, Make-up, Nägel und Pediküre.">
+<meta name="theme-color" content="#F3EDE4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anim');setTimeout(function(){if(!window.gsap)document.documentElement.classList.remove('anim')},2500)}</script>
+<style>
+/* VOICE: leise, präzise, warm – ein Beauty-Magazin, kein Studio-Template.
+   IDEA: der Faden der Fadentechnik – eine Bordeaux-Linie, die sich durch die Seite spannt.
+   PICTURE: großformatige Beispielfotografie, randabfallend, asymmetrisch gesetzt.
+   COLOUR+TYPE: Elfenbein, Espresso, Bordeaux als einziges Farbfeld; Bodoni Moda + Jost.
+   LAYOUT: 12-Spalten-Raster im Gegenlauf, Flächen nur durch Tonstufen getrennt, alles eckig. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F3EDE4,#17110E);--tone:light-dark(#E8DED1,#221915);--ink:light-dark(#2A1D17,#F1E8DC);
+--muted:light-dark(#5C4A3F,#C4B3A3);--acc:light-dark(#6E1F2B,#E2A9AF);--field:light-dark(#561722,#4A121C);
+--on-field:#F3EDE4;--btn:light-dark(#2A1D17,#F1E8DC);--on-btn:light-dark(#F3EDE4,#17110E);
+--pad:max(5vw,20px);--sec:clamp(96px,14vw,200px);
+--serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;--sans:"Jost","Futura","Avenir Next",system-ui,sans-serif;
+--ease:cubic-bezier(.2,.7,.1,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a,label,summary{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.04;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(36px,4.6vw,68px)}
+h3{font-size:clamp(26px,2.6vw,36px)}
+p{margin:0 0 1em;max-width:58ch}
+.small{font-size:15px;color:var(--muted)}
+.wrap{padding-inline:var(--pad)}
+section{padding-block:var(--sec)}
+.tone{background:var(--tone)}
+
+/* Wortlogo */
+.logo{display:inline-flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo b{font:400 30px/1 var(--serif);letter-spacing:-.01em}
+.logo>span{font-size:15px;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+.uml{position:relative}
+.uml::before,.uml::after{content:"";position:absolute;bottom:calc(1ex + .44em);width:.115em;height:.115em;border-radius:50%;background:var(--acc)}
+.uml::before{left:.08em}.uml::after{right:.08em}
+
+/* Hero bleibt in beiden Themen ein helles Cover */
+.hero{background:#F3EDE4;color:#2A1D17;--muted:#5C4A3F;--acc:#6E1F2B;--btn:#2A1D17;--on-btn:#F3EDE4}
+:root[data-theme=dark] .hd{background:var(--bg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hd{background:var(--bg)}}
+/* Kopfzeile */
+.hd{position:fixed;inset:0 0 auto;z-index:50;background:var(--bg);min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+padding:14px var(--pad);padding-top:max(14px,env(safe-area-inset-top));transition:background-color .25s,transform .25s var(--ease)}
+.hd.solid{background:var(--bg)}
+.hd.hide{transform:translateY(-100%)}
+.nav{display:flex;gap:30px;align-items:center}
+.nav a{text-decoration:none;font-size:16px;position:relative;padding:10px 0}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1.5px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+@media (hover:hover){.nav a:not(.btn):hover::after{transform:scaleX(1)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 26px;border:0;cursor:pointer;
+background:var(--btn);color:var(--on-btn);text-decoration:none;font-size:16px;font-weight:500;transition:background-color .2s}
+.btn.acc{background:var(--acc);color:light-dark(#F3EDE4,#17110E)}
+.btn .ar{display:inline-block;transition:transform .2s var(--ease)}
+@media (hover:hover){.btn:hover .ar{transform:translateX(5px)}.btn:hover{background:var(--acc);color:light-dark(#F3EDE4,#17110E)}}
+.menu-btn{display:none;background:none;border:0;min-height:44px;padding:0 4px;font-size:16px;cursor:pointer}
+@media (max-width:900px){
+ .nav{position:fixed;inset:0;z-index:-1;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:var(--pad);
+ background:var(--bg);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+ .nav a:not(.btn){font:400 clamp(36px,10vw,56px)/1.15 var(--serif)}
+ .nav .btn{margin-top:24px}
+ .menu-open .nav{opacity:1;visibility:visible}
+ .menu-btn{display:block}
+}
+
+/* Faden */
+.thread{display:block;width:100%;height:40px;overflow:visible}
+.thread path{fill:none;stroke:var(--acc);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));padding:0}
+.hero-img{grid-column:6/13;grid-row:1;height:calc(100svh - 88px);margin-top:88px;position:relative;overflow:hidden}
+.hero-img img{object-position:50% 30%;transform-origin:50% 40%}
+.hero-txt{grid-column:1/13;grid-row:1;align-self:end;position:relative;z-index:2;padding:0 var(--pad) clamp(40px,7vh,80px)}
+.hero h1{font-size:clamp(54px,10.4vw,168px);line-height:.94;letter-spacing:-.025em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:block}
+.hero h1 .ln:nth-child(2){padding-left:12vw}
+.hero-meta{display:grid;grid-template-columns:minmax(0,26rem) auto;gap:20px 48px;align-items:end;margin-top:22px;max-width:calc(41.6vw - var(--pad))}
+.hero-meta p{margin:0}
+.hero .thread{width:min(560px,46vw);margin:8px 0 0 12vw}
+.cap{position:absolute;right:var(--pad);bottom:16px;font-size:15px;color:#2A1D17;background:#F3EDE4;padding:2px 8px;z-index:3}
+.tel{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px;border-bottom:1.5px solid var(--acc)}
+@media (max-width:900px){
+ .hero{display:block;min-height:0;padding-bottom:56px}
+ .hero-img{height:64svh;margin-top:72px}
+ .hero-txt{padding-top:0;margin-top:-.6em;font-size:clamp(44px,12.2vw,96px)}
+ .hero h1{font-size:inherit}
+ .hero h1 .ln:nth-child(2){padding-left:0}
+ .hero h1 .ln:first-child>span{color:#2A1D17}
+ .hero .thread{width:70%;margin-left:0}
+ .hero-meta{display:block;max-width:none;font-size:17px}
+ .hero-meta p{margin-bottom:22px}
+ .cap{top:84px;bottom:auto}
+ .hd{min-height:72px}
+}
+
+/* Behandlungen */
+.tw-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-bottom:clamp(56px,8vw,120px)}
+.tw-head h2{grid-column:1/8}
+.tw-head p{grid-column:8/12;align-self:end;margin:0}
+.tw{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.stage{grid-column:1/7;position:sticky;top:96px;height:calc(100svh - 136px);overflow:hidden;background:var(--bg)}
+.stage figure{position:absolute;inset:0;margin:0;clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--ease)}
+.stage figure img{transform:scale(1.12);transition:transform 1.4s var(--ease)}
+.stage figure.on{clip-path:inset(0 0 0 0);z-index:2}
+.stage figure.on img{transform:scale(1)}
+.stage figure.was{clip-path:inset(0 0 0 0);z-index:1}
+.list{grid-column:8/13;position:relative;padding-left:28px}
+.list .rail{position:absolute;left:0;top:0;bottom:0;width:1.6px;background:var(--acc);transform-origin:top;transform:scaleY(var(--p,1))}
+.item{min-height:62svh;display:flex;flex-direction:column;justify-content:center;padding-block:32px}
+.item h3{transition:color .3s;color:var(--muted)}
+.item.on h3{color:var(--ink)}
+.item p{margin:16px 0 0}
+.item .fact{font-size:15px;color:var(--muted);margin-top:12px}
+.item .more{margin-top:18px;align-self:flex-start;font-size:16px;min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0;
+border-bottom:1.5px solid var(--acc);cursor:pointer}
+@media (max-width:900px){
+ .tw-head{display:block}.tw-head h2{margin-bottom:20px}
+ .tw{display:block}
+ .stage{top:72px;height:44svh;margin-inline:calc(-1*var(--pad));z-index:3}
+ .list{padding-left:20px;margin-top:8px}
+ .item{min-height:0;padding-block:44px}
+}
+
+/* Editorial */
+.ed{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.ed-a{grid-column:1/7;grid-row:1/3;aspect-ratio:4/5;overflow:hidden}
+.ed-t{grid-column:8/13;grid-row:1;padding-top:12vw}
+.ed-b{grid-column:8/11;grid-row:2;aspect-ratio:2/3;overflow:hidden;margin-top:40px}
+.ed-line{grid-column:2/13;grid-row:3;font:400 clamp(40px,7.4vw,118px)/1 var(--serif);letter-spacing:-.02em;margin:clamp(80px,11vw,170px) 0;text-wrap:balance}
+.ed-c{grid-column:1/5;grid-row:4;aspect-ratio:3/2;overflow:hidden;margin-top:12vw}
+.ed-d{grid-column:6/11;grid-row:4;aspect-ratio:4/5;overflow:hidden}
+.ed-u{grid-column:6/11;grid-row:5}
+.ed figure{margin:0}
+.ed .par img{height:120%;margin-top:-10%}
+@media (max-width:900px){
+ .ed{display:block}
+ .ed>*{margin-bottom:28px}
+ .ed-a{margin-inline:calc(-1*var(--pad))}
+ .ed-t{padding-top:16px}
+ .ed-b{width:68%;margin-left:auto}
+ .ed-line{margin:64px 0}
+ .ed-c{width:78%}
+ .ed-d{width:84%;margin-left:auto}
+}
+
+/* Beratung – einziges Farbfeld */
+.field{background:var(--field);color:var(--on-field);--muted:#E3CFC6;--acc:#F3EDE4}
+.adv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.adv-h{grid-column:1/7}
+.adv-h p{color:#E3CFC6;margin-top:24px}
+.adv-q{grid-column:8/13;min-height:420px}
+.q-count{font-size:15px;color:#E3CFC6;margin-bottom:16px}
+.q-title{font:400 clamp(28px,3vw,42px)/1.1 var(--serif);margin-bottom:28px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:64px;text-align:left;padding:14px 20px;
+background:rgba(243,237,228,.08);border:0;color:var(--on-field);font-size:18px;cursor:pointer;transition:background-color .2s}
+.opt .ar{transition:transform .2s var(--ease)}
+@media (hover:hover){.opt:hover{background:rgba(243,237,228,.16)}.opt:hover .ar{transform:translateX(6px)}}
+.res h3{font-size:clamp(34px,4vw,56px);margin-bottom:20px}
+.res .hint{background:rgba(243,237,228,.1);padding:18px 20px;margin:20px 0 28px;max-width:none}
+.res .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.field .btn{background:#F3EDE4;color:#3E0F18}
+.field .link{background:none;border:0;border-bottom:1.5px solid #F3EDE4;color:#F3EDE4;min-height:44px;padding:0;cursor:pointer}
+.qv{animation:qin .35s var(--ease)}
+@keyframes qin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.adv{display:block}.adv-h{margin-bottom:48px}.adv-q{min-height:0}}
+
+/* Studio */
+.st{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.st-img{grid-column:7/13;grid-row:1;aspect-ratio:3/2;overflow:hidden}
+.st-txt{grid-column:1/6;grid-row:1}
+.st-txt h2{margin-bottom:28px}
+.facts{grid-column:1/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(56px,7vw,100px)}
+.facts dt{font:400 24px/1.2 var(--serif);margin-bottom:8px}
+.facts dd{margin:0;color:var(--muted)}
+.ph{grid-column:7/13;margin-top:32px;font:400 clamp(22px,2vw,28px)/1.35 var(--serif);color:var(--muted)}
+.ph small{display:block;font:400 15px/1.4 var(--sans);margin-top:10px}
+@media (max-width:900px){.st{display:block}.st-img{margin:0 calc(-1*var(--pad)) 40px}.facts{grid-template-columns:1fr;gap:28px}.ph{margin-top:48px}}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.faq-h{grid-column:1/5;position:sticky;top:110px;align-self:start}
+.faq-l{grid-column:6/13}
+details{background:var(--tone);margin-bottom:8px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 24px;min-height:64px;
+font:400 clamp(20px,1.8vw,24px)/1.3 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:16px;height:16px;position:relative}
+summary .pm::before,summary .pm::after{content:"";position:absolute;left:0;right:0;top:7px;height:1.6px;background:var(--acc);transition:transform .25s var(--ease)}
+summary .pm::after{transform:rotate(90deg)}
+details[open] summary .pm::after{transform:rotate(0)}
+details .a{padding:0 24px 22px}
+details .a p{margin:0}
+@media (max-width:900px){.faq{display:block}.faq-h{position:static;margin-bottom:40px}summary{padding:18px}details .a{padding:0 18px 20px}}
+
+/* Termin */
+.bk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.bk-h{grid-column:1/5}
+.bk-h p{margin-top:24px}
+.bk-f{grid-column:6/13}
+fieldset{border:0;padding:0;margin:0 0 48px}
+legend{font:400 clamp(24px,2.4vw,32px)/1.15 var(--serif);padding:0;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:flex;flex-direction:column;justify-content:center;min-height:50px;padding:10px 18px;background:var(--tone);font-size:16px;transition:background-color .2s,color .2s;line-height:1.25}
+.chip input:checked+span{background:var(--btn);color:var(--on-btn)}
+.chip input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.chip input:disabled+span{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scrollbar-width:thin}
+.days .chip{flex:none;scroll-snap-align:start}
+.days .chip span{min-width:84px;text-align:center;align-items:center}
+.days small{font-size:15px;opacity:.8}
+.fld{margin-bottom:20px}
+.fld label{display:block;font-size:16px;margin-bottom:6px}
+.fld input,.fld textarea{width:100%;font-size:17px;padding:14px 16px;background:var(--tone);border:0;border-bottom:1.6px solid var(--muted);border-radius:0;-webkit-appearance:none}
+.fld input:focus,.fld textarea:focus{outline:none;border-bottom-color:var(--acc)}
+.fld textarea{min-height:110px;resize:vertical}
+.req{color:var(--acc)}
+.err{color:var(--acc);font-size:15px;margin-top:6px;font-weight:500}
+.fld.bad input{border-bottom-color:var(--acc)}
+.hp{position:absolute;left:-9999px}
+.sum{background:var(--tone);padding:clamp(24px,3vw,40px);margin-top:8px}
+.sum h3{margin-bottom:16px}
+.sum dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;margin:0 0 24px}
+.sum dt{color:var(--muted)}.sum dd{margin:0;overflow-wrap:anywhere}
+.sum .row{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.demo{font-size:15px;color:var(--acc);font-weight:500}
+@media (max-width:900px){.bk{display:block}.bk-h{margin-bottom:48px}}
+
+/* Kontakt */
+.ct{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.ct-a{grid-column:1/7}
+.ct-a address{font:400 clamp(34px,4.4vw,64px)/1.08 var(--serif);font-style:normal;margin:0 0 28px}
+.ct-b{grid-column:8/13}
+.hours{width:100%;border-collapse:collapse;font-size:17px}
+.hours td{padding:9px 0}
+.hours td:last-child{text-align:right;white-space:nowrap}
+.hours tr.today td{color:var(--acc);font-weight:500}
+.ct .row{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:24px}
+@media (max-width:900px){.ct{display:block}.ct-b{margin-top:56px}}
+
+/* Fuß */
+.ft{padding:clamp(64px,9vw,120px) var(--pad) max(32px,env(safe-area-inset-bottom))}
+.ft-mark{font:400 clamp(88px,24vw,380px)/.82 var(--serif);letter-spacing:-.04em;margin:0}
+.ft .thread{margin:clamp(28px,5vw,72px) 0 36px}
+.ft-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:15px;color:var(--muted)}
+.ft-row p{margin:0}
+
+/* Animations-Startzustände (nur mit GSAP, nie bei reduced motion) */
+.anim .hero-img{clip-path:inset(100% 0 0 0)}
+.anim .hero h1 .ln>span{transform:translateY(110%)}
+.anim .hero-meta,.anim .hd{opacity:0}
+.anim [data-reveal]{clip-path:inset(0 0 100% 0)}
+.mw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.mw>span{display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}.stage figure img{transform:none!important}}
+</style>
+</head>
+<body>
+<a class="sr" href="#main">Zum Inhalt springen</a>
+<header class="hd" id="hd">
+ <a class="logo" href="#top" aria-label="Gülay Beauty, zum Seitenanfang"><b aria-hidden="true">G<span class="uml">u</span>lay</b><span aria-hidden="true">Beauty · Bonn-Duisdorf</span></a>
+ <nav class="nav" id="nav" aria-label="Hauptnavigation">
+  <a href="#behandlungen">Behandlungen</a>
+  <a href="#beratung">Beratung</a>
+  <a href="#studio">Studio</a>
+  <a href="#faq">Fragen</a>
+  <a href="#kontakt">Kontakt</a>
+  <a class="btn" href="#termin">Termin anfragen</a>
+ </nav>
+ <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menü</button>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-label="Willkommen">
+ <div class="hero-img"><img src="img/hero.webp" alt="Porträt einer Frau mit natürlich geformten, kräftigen Augenbrauen vor rosé Hintergrund" fetchpriority="high"></div>
+ <p class="cap">Beispielfoto</p>
+ <div class="hero-txt">
+  <h1><span class="ln"><span>Präzision,</span></span><span class="ln"><span>Faden für Faden.</span></span></h1>
+  <svg class="thread" viewBox="0 0 560 40" preserveAspectRatio="none" aria-hidden="true"><path id="heroThread" d="M2 30 C 120 4, 220 38, 330 18 S 500 8, 558 22"/></svg>
+  <div class="hero-meta">
+   <p>Augenbrauen in Fadentechnik, Waxing, Gesichtsbehandlung, Make-up, Nägel und Pediküre – im Studio an der Bahnhofstraße 95 in Bonn-Duisdorf.</p>
+   <div><a class="btn" href="#termin">Termin anfragen <span class="ar" aria-hidden="true">→</span></a></div>
+  </div>
+ </div>
+</section>
+
+<section class="tone wrap" id="behandlungen" aria-labelledby="bh">
+ <div class="tw-head">
+  <h2 id="bh" data-split>Sieben Behandlungen.</h2>
+  <p>Von der Braue bis zum Fuß. Wählen Sie eine Behandlung, um sie direkt in der Terminanfrage vorzumerken.</p>
+ </div>
+ <div class="tw">
+  <div class="stage" id="stage" aria-hidden="true"></div>
+  <div class="list" id="list"><span class="rail" id="rail"></span></div>
+ </div>
+</section>
+
+<section class="wrap" id="editorial" aria-labelledby="edh">
+ <div class="ed">
+  <figure class="ed-a" id="edZoom"><img src="img/ed-natur.webp" alt="Ungeschminktes Porträt mit natürlicher Haut vor dunklem Hintergrund" loading="lazy"></figure>
+  <div class="ed-t">
+   <h2 id="edh" data-split>Die eigene Haut als Maßstab.</h2>
+   <p style="margin-top:24px">Gute Kosmetik verändert kein Gesicht. Sie ordnet, pflegt und betont, was schon da ist: die Linie einer Braue, die Ruhe gepflegter Haut, saubere Hände.</p>
+  </div>
+  <figure class="ed-b par" data-reveal><img src="img/ed-serum.webp" alt="Pflegeöl in einer Glasflasche auf Holz mit Eukalyptus" loading="lazy"></figure>
+  <p class="ed-line" data-split>Weniger verdecken. Mehr betonen.</p>
+  <figure class="ed-c par" data-reveal><img src="img/ed-pinsel.webp" alt="Puderpinsel in einem Tiegel mit rosé Puder" loading="lazy"></figure>
+  <figure class="ed-d par" data-reveal><img src="img/ed-portrait.webp" alt="Porträt einer Frau mit offenem Haar vor grauem Hintergrund" loading="lazy"></figure>
+  <p class="ed-u small">Alle Fotos auf dieser Seite sind Beispielbilder (Unsplash) und zeigen keine Arbeiten des Studios.</p>
+ </div>
+</section>
+
+<section class="field wrap" id="beratung" aria-labelledby="adh">
+ <div class="adv">
+  <div class="adv-h">
+   <h2 id="adh" data-split>Welche Behandlung passt zu Ihnen?</h2>
+   <p>Drei kurze Fragen, eine ehrliche Empfehlung. Die genaue Abstimmung erfolgt immer persönlich im Studio.</p>
+  </div>
+  <div class="adv-q" id="adv" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="tone wrap" id="studio" aria-labelledby="sth">
+ <div class="st">
+  <div class="st-txt">
+   <h2 id="sth" data-split>Ein Studio in Duisdorf.</h2>
+   <p>Gülay Beauty liegt an der Bahnhofstraße 95, mitten in Bonn-Duisdorf. Ein Kosmetikstudio für Brauen, Haut, Hände und Füße – mit Behandlungen für Damen und Herren.</p>
+   <p>Termine lassen sich telefonisch oder online über Fresha vereinbaren.</p>
+  </div>
+  <figure class="st-img" data-reveal style="margin:0"><img src="img/studio.webp" alt="Hände geben Pflegeöl aus einer Pipette in die Handfläche" loading="lazy"></figure>
+  <p class="ph">Hier steht später ein persönlicher Satz von Gülay über ihre Arbeit.<small>Platzhalter – Text kommt von der Inhaberin.</small></p>
+  <dl class="facts">
+   <div><dt>Adresse</dt><dd>Bahnhofstraße 95<br>53123 Bonn-Duisdorf</dd></div>
+   <div><dt>Telefon</dt><dd><a class="tel" href="tel:+491781880694">0178 1880694</a></dd></div>
+   <div><dt>Buchung</dt><dd>Telefonisch oder online über Fresha. Dienstags geschlossen.</dd></div>
+  </dl>
+ </div>
+</section>
+
+<section class="wrap" id="faq" aria-labelledby="fqh">
+ <div class="faq">
+  <div class="faq-h"><h2 id="fqh" data-split>Gut zu wissen.</h2><p style="margin-top:24px" class="small">Allgemeine Hinweise. Ihre persönliche Frage beantwortet das Studio gern am Telefon.</p></div>
+  <div class="faq-l" id="faqList"></div>
+ </div>
+</section>
+
+<section class="tone wrap" id="termin" aria-labelledby="tmh">
+ <div class="bk">
+  <div class="bk-h">
+   <h2 id="tmh" data-split>Ihr Termin.</h2>
+   <p>Behandlung, Tag und Uhrzeit wählen – das Studio bestätigt Ihren Wunschtermin. Lieber sofort fest buchen? Das geht über Fresha oder telefonisch.</p>
+   <p class="demo">Demo: Diese Anfrage wird nicht versendet.</p>
+  </div>
+  <form class="bk-f" id="bk" novalidate>
+   <fieldset><legend>Behandlung</legend><div class="chips" id="fTreat"></div><p class="err" id="eTreat" hidden></p></fieldset>
+   <fieldset><legend>Wunschtag</legend><div class="days" id="fDay"></div><p class="err" id="eDay" hidden></p></fieldset>
+   <fieldset><legend>Uhrzeit</legend><div class="chips" id="fTime"><p class="small">Bitte zuerst einen Tag wählen.</p></div><p class="err" id="eTime" hidden></p></fieldset>
+   <fieldset><legend>Ihre Kontaktdaten</legend>
+    <div class="fld" id="wName"><label for="name">Name <span class="req">*</span></label><input id="name" name="name" autocomplete="name" maxlength="80" required><p class="err" hidden></p></div>
+    <div class="fld" id="wTel"><label for="phone">Telefon <span class="req">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required><p class="err" hidden></p></div>
+    <div class="fld" id="wMail"><label for="mail">E-Mail (optional)</label><input id="mail" name="mail" type="email" autocomplete="email" maxlength="120"><p class="err" hidden></p></div>
+    <div class="fld"><label for="msg">Nachricht (optional)</label><textarea id="msg" name="msg" maxlength="600"></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="web">Website</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
+   </fieldset>
+   <button class="btn acc" type="submit">Anfrage prüfen <span class="ar" aria-hidden="true">→</span></button>
+   <div id="sum" tabindex="-1"></div>
+  </form>
+ </div>
+</section>
+
+<section class="wrap" id="kontakt" aria-labelledby="kth">
+ <h2 class="sr" id="kth">Kontakt und Anfahrt</h2>
+ <div class="ct">
+  <div class="ct-a">
+   <address>Bahnhofstraße 95<br>53123 Bonn-Duisdorf</address>
+   <p><a class="tel" href="tel:+491781880694">0178 1880694</a></p>
+   <div class="row">
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bahnhofstra%C3%9Fe+95%2C+53123+Bonn" target="_blank" rel="noopener">Route planen <span class="ar" aria-hidden="true">→</span></a>
+    <a class="tel" href="https://www.fresha.com/lvp/gulay-beauty-bahnhofstrasse-bonn-W4g9DL" target="_blank" rel="noopener">Online buchen über Fresha</a>
+   </div>
+  </div>
+  <div class="ct-b">
+   <h3 style="margin-bottom:16px">Öffnungszeiten</h3>
+   <table class="hours" id="hours"><caption class="sr">Öffnungszeiten</caption><tbody></tbody></table>
+   <p class="small" style="margin-top:16px">Angaben laut Online-Profil, vor dem Besuch bitte telefonisch bestätigen.</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="ft tone">
+ <p class="ft-mark" aria-hidden="true">G<span class="uml">u</span>lay</p>
+ <svg class="thread" viewBox="0 0 560 40" preserveAspectRatio="none" aria-hidden="true"><path id="ftThread" d="M2 20 C 140 36, 260 4, 380 22 S 520 30, 558 14"/></svg>
+ <div class="ft-row">
+  <p>Gülay Beauty · Bahnhofstraße 95 · 53123 Bonn-Duisdorf</p>
+  <p>Private Website-Demo von SVBC Media · nicht öffentlich · Impressum und Datenschutz folgen</p>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Daten (aus Recherche, siehe DESIGN.md) ---------- */
+const T=[
+ {id:'threading',name:'Augenbrauen mit Fadentechnik',img:'threading',alt:'Kosmetikerin formt die Augenbrauen einer liegenden Kundin',
+  txt:'Ein gedrehter Baumwollfaden erfasst feinste Härchen Reihe für Reihe – ohne Wachs und ohne Hitze. So entsteht eine klare Braue, die zu Ihrem Gesicht passt.',fact:'Besonders präzise, auch bei kurzen, feinen Haaren.'},
+ {id:'waxing',name:'Waxing',img:'waxing',alt:'Handtuch, Pflegeflasche und rosa Tulpen',
+  txt:'Haarentfernung mit Wachs für glatte Haut über Wochen – vom kleinen Bereich bis zu größeren Partien.',fact:'Für Damen und Herren.'},
+ {id:'gesicht',name:'Gesichtsbehandlung',img:'gesicht',alt:'Kundin mit Pflegemaske während einer Gesichtsbehandlung',
+  txt:'Reinigung und Pflege, abgestimmt auf Ihren Hauttyp. Zeit, in der Ihre Haut im Mittelpunkt steht.',fact:'Hautpflege nach persönlicher Beratung.'},
+ {id:'lashlift',name:'Lash Lifting & Brauen',img:'lashlift',alt:'Nahaufnahme eines Auges mit geschwungenen Wimpern',
+  txt:'Die eigenen Wimpern sichtbar geschwungen, ohne Extensions. Schön in Kombination mit einer Brauenkorrektur.',fact:'Ihre natürlichen Wimpern, betont statt verlängert.'},
+ {id:'makeup',name:'Make-up',img:'makeup',alt:'Pinsel, Lippenstift, Puder und Mascara auf hellem Grund',
+  txt:'Für Hochzeit, Feier oder Fotos: ein Make-up, das zu Ihnen und zum Anlass passt – und den Tag hält.',fact:'Für besondere Anlässe.'},
+ {id:'nagel',name:'Nageldesign',img:'nagel',alt:'Hand mit dunkel lackierten, gemusterten Nägeln',
+  txt:'Modellage, Auffüllen und Design – gepflegte Hände mit langer Haltbarkeit.',fact:'Neu-Modellage und Auffüllen.'},
+ {id:'pedikuere',name:'Pediküre',img:'pedikuere',alt:'Tube mit Pflegelotion auf weißem Stoff',
+  txt:'Pflege für die Füße: Nägel, Haut und ein Moment Ruhe.',fact:'Gepflegte Füße für jede Jahreszeit.'}
+];
+const HOURS=[['Montag','11:30','16:30'],['Dienstag',null,null],['Mittwoch','11:30','18:00'],['Donnerstag','11:30','18:00'],['Freitag','11:30','18:00'],['Samstag','11:30','18:00'],['Sonntag',null,null]];
+const FAQ=[
+ ['Wie lange hält ein Ergebnis mit Fadentechnik?','In der Regel etwa drei bis fünf Wochen, je nachdem, wie schnell Ihre Haare nachwachsen.'],
+ ['Wie lang sollten die Haare fürs Waxing sein?','Etwa einen halben Zentimeter. Bitte zwei bis drei Wochen vorher nicht rasieren, damit das Wachs die Haare gut greifen kann.'],
+ ['Bieten Sie Waxing auch für Herren an?','Ja. Waxing gehört bei Gülay Beauty auch für Herren zum Angebot.'],
+ ['Wie lange hält ein Lash Lifting?','Meist rund sechs bis acht Wochen – so lange, bis die Wimpern auf natürliche Weise nachgewachsen sind.'],
+ ['Was kosten die Behandlungen?','Die aktuellen Preise finden Sie bei der Online-Buchung auf Fresha oder erfahren Sie telefonisch unter 0178 1880694.'],
+ ['Wie buche ich einen Termin?','Online über Fresha, telefonisch oder über die Terminanfrage auf dieser Seite. Dienstags ist das Studio geschlossen.']
+];
+
+/* ---------- Behandlungswelten ---------- */
+const stage=$('#stage'),list=$('#list');
+stage.innerHTML=T.map((t,i)=>`<figure data-i="${i}" class="${i?'':'on'}"><img src="img/${t.img}.webp" alt="" ${i?'loading="lazy"':''}></figure>`).join('');
+list.insertAdjacentHTML('beforeend',T.map((t,i)=>`<article class="item${i?'':' on'}" data-i="${i}"><h3>${t.name}</h3><p>${t.txt}</p><p class="fact">${t.fact}</p><button class="more" type="button" data-pick="${t.id}">Diese Behandlung anfragen</button></article>`).join(''));
+const figs=[...stage.children],items=$$('.item');let cur=0;
+function setActive(i){if(i===cur)return;figs[cur].classList.remove('on');figs.forEach(f=>f.classList.remove('was'));figs[cur].classList.add('was');figs[i].classList.add('on');items[cur].classList.remove('on');items[i].classList.add('on');cur=i}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(+e.target.dataset.i)}),{rootMargin:matchMedia('(max-width:900px)').matches?'-66% 0px -32% 0px':'-48% 0px -48% 0px'});
+items.forEach(el=>io.observe(el));
+list.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){pickTreat(b.dataset.pick)}});
+
+/* ---------- Beratung ---------- */
+const AQ={
+ bereich:{t:'Worum geht es Ihnen?',o:[['brauen','Augenbrauen und Wimpern'],['haut','Glatte Haut ohne Haare'],['gesicht','Gesicht und Hautpflege'],['anlass','Ein besonderer Anlass'],['haende','Hände und Füße']]},
+ wunsch:{brauen:{t:'Was wünschen Sie sich?',o:[['threading','Eine klare, saubere Brauenform'],['lashlift','Mehr Schwung für die Wimpern']]},
+  haut:{t:'Für wen ist die Behandlung?',o:[['waxing:d','Für mich als Frau'],['waxing:h','Für mich als Mann']]},
+  gesicht:{t:'Was steht im Vordergrund?',o:[['gesicht:r','Reinigung und frische Haut'],['gesicht:p','Pflege und Ruhe']]},
+  anlass:{t:'Was ist geplant?',o:[['makeup:h','Hochzeit oder große Feier'],['makeup:f','Fotos oder ein Abend']]},
+  haende:{t:'Was soll gepflegt werden?',o:[['nagel','Hände und Nägel'],['pedikuere','Füße']]}},
+ erfahrung:{t:'Hatten Sie diese Behandlung schon einmal?',o:[['ja','Ja, ich weiß, was mich erwartet'],['nein','Nein, es wäre das erste Mal']]}
+};
+const HINT={threading:'Bringen Sie gern ein Foto Ihrer Wunschform mit. Ein bis zwei Wochen vorher nicht selbst zupfen – dann bleibt mehr Spielraum.',
+ lashlift:'Am Behandlungstag bitte ohne Wimperntusche kommen. Danach etwa 24 Stunden kein Wasser und keine Mascara an die Wimpern.',
+ waxing:'Haare sollten etwa einen halben Zentimeter lang sein. Am Tag selbst keine fetthaltige Lotion auf die Haut.',
+ gesicht:'Kommen Sie am besten ohne Make-up. Erzählen Sie kurz, welche Pflege Sie zu Hause verwenden.',
+ makeup:'Für Hochzeiten lohnt sich ein Probetermin einige Wochen vorher. Fotos von Kleid oder Anlass helfen bei der Abstimmung.',
+ nagel:'Wünsche zu Länge, Form und Farbe gern als Foto mitbringen.',
+ pedikuere:'Bequeme, offene Schuhe sind nach der Behandlung angenehm.'};
+let A={};const adv=$('#adv');
+function advRender(){
+ let q,step;
+ if(!A.bereich){q=AQ.bereich;step='bereich'}else if(!A.wunsch){q=AQ.wunsch[A.bereich];step='wunsch'}else if(!A.erfahrung){q=AQ.erfahrung;step='erfahrung'}
+ if(q){const n={bereich:'Erste von drei Fragen',wunsch:'Zweite von drei Fragen',erfahrung:'Letzte Frage'}[step];
+  adv.innerHTML=`<div class="qv"><p class="q-count">${n}</p><p class="q-title" id="qt" tabindex="-1">${q.t}</p><div class="opts" role="group" aria-labelledby="qt">${q.o.map(([v,l])=>`<button class="opt" type="button" data-s="${step}" data-v="${v}">${l}<span class="ar" aria-hidden="true">→</span></button>`).join('')}</div>${A.bereich?'<p style="margin-top:20px"><button class="link" type="button" data-back>Zurück</button></p>':''}</div>`;return}
+ const id=A.wunsch.split(':')[0],t=T.find(x=>x.id===id);
+ const first=A.erfahrung==='nein'?' Beim ersten Termin nimmt sich Gülay Zeit, Ihre Wünsche vorab zu besprechen.':'';
+ adv.innerHTML=`<div class="qv res"><p class="q-count">Unsere Empfehlung</p><h3 id="qt" tabindex="-1">${t.name}</h3><p>${t.txt}${first}</p><p class="hint">${HINT[id]}</p><div class="row"><button class="btn" type="button" data-pick="${id}">Diese Behandlung anfragen <span class="ar" aria-hidden="true">→</span></button><button class="link" type="button" data-reset>Neu starten</button></div></div>`;
+}
+adv.addEventListener('click',e=>{const o=e.target.closest('.opt');
+ if(o){A[o.dataset.s]=o.dataset.v}else if(e.target.closest('[data-back]')){if(A.wunsch)delete A.wunsch;else delete A.bereich}else if(e.target.closest('[data-reset]')){A={}}else if(e.target.closest('[data-pick]')){pickTreat(e.target.closest('[data-pick]').dataset.pick);return}else return;
+ advRender();const h=$('#qt');h&&h.focus({preventScroll:true})});
+advRender();
+
+/* ---------- FAQ ---------- */
+$('#faqList').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>${a}</p></div></details>`).join('');
+
+/* ---------- Öffnungszeiten ---------- */
+const jsDay=d=>(d.getDay()+6)%7;
+$('#hours tbody').innerHTML=HOURS.map(([d,a,b],i)=>`<tr class="${i===jsDay(new Date())?'today':''}"><td>${d}</td><td>${a?a+' – '+b+' Uhr':'geschlossen'}</td></tr>`).join('');
+
+/* ---------- Terminanfrage ---------- */
+const fT=$('#fTreat'),fD=$('#fDay'),fTi=$('#fTime'),form=$('#bk'),t0=Date.now();
+fT.innerHTML=T.map(t=>`<label class="chip"><input type="radio" name="treat" value="${t.id}"><span>${t.name}</span></label>`).join('');
+const fmt=new Intl.DateTimeFormat('de-DE',{weekday:'short'}),fmtD=new Intl.DateTimeFormat('de-DE',{day:'numeric',month:'short'}),fmtL=new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long'});
+const days=[];{const d=new Date();d.setHours(12,0,0,0);for(let k=1;days.length<18;k++){const x=new Date(d);x.setDate(d.getDate()+k);days.push(x)}}
+fD.innerHTML=days.map((d,i)=>{const h=HOURS[jsDay(d)],off=!h[1],key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+ return `<label class="chip"><input type="radio" name="day" value="${key}" data-i="${i}" ${off?'disabled':''} aria-label="${fmtL.format(d)}${off?', geschlossen':''}"><span>${fmt.format(d).replace('.','')}<small>${fmtD.format(d)}</small></span></label>`}).join('');
+function slots(d){const [,a,b]=HOURS[jsDay(d)];const m=s=>{const[h,mm]=s.split(':');return h*60+ +mm};const out=[];for(let t=m(a);t<=m(b)-60;t+=30)out.push(String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0'));return out}
+fD.addEventListener('change',e=>{const d=days[+e.target.dataset.i];fTi.innerHTML=slots(d).map(s=>`<label class="chip"><input type="radio" name="time" value="${s}"><span>${s}</span></label>`).join('');hideErr('eDay');hideErr('eTime')});
+fT.addEventListener('change',()=>hideErr('eTreat'));fTi.addEventListener('change',()=>hideErr('eTime'));
+function hideErr(id){$('#'+id).hidden=true}
+function pickTreat(id){const r=fT.querySelector(`input[value="${id}"]`);if(!r)return;r.checked=true;hideErr('eTreat');go('#termin');setTimeout(()=>r.focus({preventScroll:true}),RM?0:900)}
+function fieldErr(w,msg){const el=$(w);el.classList.toggle('bad',!!msg);const p=el.querySelector('.err');p.hidden=!msg;p.textContent=msg||'';el.querySelector('input').setAttribute('aria-invalid',msg?'true':'false')}
+form.addEventListener('input',e=>{const w=e.target.closest('.fld');if(w&&w.classList.contains('bad'))fieldErr('#'+w.id,'')});
+form.addEventListener('submit',e=>{e.preventDefault();
+ const v=n=>{const x=form.querySelector(`input[name="${n}"]:checked`);return x&&x.value};
+ const errs=[];
+ const chk=(ok,id,msg,focusEl)=>{const p=$('#'+id);p.hidden=ok;p.textContent=ok?'':msg;if(!ok)errs.push(focusEl)};
+ chk(!!v('treat'),'eTreat','Bitte wählen Sie eine Behandlung.',fT.querySelector('input'));
+ chk(!!v('day'),'eDay','Bitte wählen Sie einen Wunschtag.',fD.querySelector('input:not(:disabled)'));
+ chk(!!v('time'),'eTime',v('day')?'Bitte wählen Sie eine Uhrzeit.':'Die Uhrzeit können Sie wählen, sobald ein Tag gewählt ist.',fTi.querySelector('input')||fD.querySelector('input:not(:disabled)'));
+ const name=$('#name').value.trim(),tel=$('#phone').value.trim(),mail=$('#mail').value.trim();
+ const nOk=name.length>=2;fieldErr('#wName',nOk?'':'Bitte geben Sie Ihren Namen ein.');if(!nOk)errs.push($('#name'));
+ const tOk=/^[+()\d\s\/-]{6,}$/.test(tel)&&tel.replace(/\D/g,'').length>=6;fieldErr('#wTel',tOk?'':'Bitte geben Sie eine Telefonnummer ein, unter der das Studio Sie erreicht.');if(!tOk)errs.push($('#phone'));
+ const mOk=!mail||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail);fieldErr('#wMail',mOk?'':'Die E-Mail-Adresse scheint unvollständig zu sein.');if(!mOk)errs.push($('#mail'));
+ const sum=$('#sum');
+ if(errs.length){sum.innerHTML='';errs[0].focus();return}
+ if($('#web').value||Date.now()-t0<3000){sum.innerHTML='<p class="small">Bitte versuchen Sie es in einem Moment erneut.</p>';return}
+ const t=T.find(x=>x.id===v('treat')),d=days[+form.querySelector('input[name="day"]:checked').dataset.i];
+ sum.innerHTML=`<div class="sum qv"><h3>Ihre Anfrage im Überblick</h3><dl><dt>Behandlung</dt><dd>${esc(t.name)}</dd><dt>Termin</dt><dd>${esc(fmtL.format(d))}, ${esc(v('time'))} Uhr</dd><dt>Name</dt><dd>${esc(name)}</dd><dt>Telefon</dt><dd>${esc(tel)}</dd>${mail?`<dt>E-Mail</dt><dd>${esc(mail)}</dd>`:''}</dl><p class="demo">Demo-Ansicht: Es wurde nichts versendet. Im Live-Betrieb erhalten Sie hier sofort eine Bestätigung, das Studio meldet sich zur Terminbestätigung.</p><div class="row"><a class="btn" href="https://www.fresha.com/lvp/gulay-beauty-bahnhofstrasse-bonn-W4g9DL" target="_blank" rel="noopener">Jetzt fest buchen über Fresha <span class="ar" aria-hidden="true">→</span></a><a class="tel" href="tel:+491781880694">Anrufen: 0178 1880694</a></div></div>`;
+ sum.focus({preventScroll:true});go(sum,-120);
+});
+
+/* ---------- Navigation ---------- */
+const hd=$('#hd'),mb=$('#menuBtn');let lenis=null;
+function go(t,off=-76){const el=typeof t==='string'?$(t):t;if(!el)return;if(lenis)lenis.scrollTo(el,{offset:off,duration:1.2});else{const y=el.getBoundingClientRect().top+scrollY+off;scrollTo({top:y,behavior:RM?'auto':'smooth'})}}
+function menu(open){document.body.classList.toggle('menu-open',open);mb.setAttribute('aria-expanded',open);mb.textContent=open?'Schließen':'Menü';if(open)hd.classList.add('solid')}
+mb.addEventListener('click',()=>menu(!document.body.classList.contains('menu-open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')){menu(false);mb.focus()}});
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length<2)return;e.preventDefault();menu(false);go(h==='#top'?document.body:h);if(h==='#termin')setTimeout(()=>{const f=fT.querySelector('input:checked')||fT.querySelector('input');f&&f.focus({preventScroll:true})},RM?0:1000)}));
+let lastY=0;function onScroll(){const y=scrollY;hd.classList.toggle('solid',y>40||document.body.classList.contains('menu-open'));hd.classList.toggle('hide',y>lastY&&y>600&&!document.body.classList.contains('menu-open')&&!hd.contains(document.activeElement));lastY=y}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- Faden zeichnen (ohne GSAP: statisch sichtbar) ---------- */
+const prep=p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;return L};
+
+/* ---------- Szenen ---------- */
+if(window.gsap&&window.ScrollTrigger&&!RM){
+ gsap.registerPlugin(ScrollTrigger);
+ if(window.Lenis){lenis=new Lenis({lerp:.1,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+ const E='expo.out';
+ // Hero-Reveal
+ prep($('#heroThread'));
+ const tl=gsap.timeline({defaults:{ease:E}});
+ tl.to('.hero-img',{clipPath:'inset(0% 0 0 0)',duration:1.6,ease:'expo.inOut'})
+   .from('.hero-img img',{scale:1.3,duration:2.2},0)
+   .to('.hero h1 .ln>span',{y:0,duration:1.3,stagger:.12},.75)
+   .to('#heroThread',{strokeDashoffset:0,duration:1.6,ease:'power2.inOut'},1.1)
+   .to(['.hero-meta','.hd'],{opacity:1,duration:.8},1.4);
+ // Hero-Bild zoomt beim Scrollen
+ gsap.to('.hero-img img',{scale:1.14,yPercent:6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ // Maskierte Überschriften
+ $$('[data-split]').forEach(h=>{h.innerHTML=h.textContent.split(' ').map(w=>`<span class="mw"><span>${esc(w)}</span></span>`).join(' ');
+  gsap.from(h.querySelectorAll('.mw>span'),{yPercent:110,duration:1.1,ease:E,stagger:.06,scrollTrigger:{trigger:h,start:'top 85%'}})});
+ // Bild-Reveals
+ $$('[data-reveal]').forEach(f=>gsap.to(f,{clipPath:'inset(0 0 0% 0)',duration:1.4,ease:'expo.inOut',scrollTrigger:{trigger:f,start:'top 88%'}}));
+ // Parallax
+ $$('.par img').forEach(i=>gsap.fromTo(i,{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:i.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+ // Editorial: scrollgebundene Vergrößerung
+ gsap.fromTo('#edZoom',{clipPath:'inset(14% 18% 14% 18%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:'#edZoom',start:'top 95%',end:'center 55%',scrub:true}});
+ gsap.fromTo('#edZoom img',{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:'#edZoom',start:'top bottom',end:'bottom top',scrub:true}});
+ // Faden an der Behandlungsliste
+ gsap.fromTo('#rail',{'--p':0},{'--p':1,ease:'none',scrollTrigger:{trigger:'#list',start:'top 60%',end:'bottom 60%',scrub:true}});
+ // Faden im Fuß
+ prep($('#ftThread'));gsap.to('#ftThread',{strokeDashoffset:0,duration:1.8,ease:'power2.inOut',scrollTrigger:{trigger:'.ft',start:'top 80%'}});
+ addEventListener('load',()=>ScrollTrigger.refresh());
+}else{document.documentElement.classList.remove('anim')}
+}
+</script>
+</body>
+</html>
