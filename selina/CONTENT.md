@@ -3,7 +3,7 @@
 Fußnote auf der Seite (klein, 15 px, einmal im Footer): "Private Demo von SVBC Media. Fotos sind Stellvertreter, nicht Arbeiten von Selina."
 
 ## Hero  (Bild: img/hero.jpg, Schwarzweiß-Porträt, Sommersprossen)
-Headline (zweizeilig, maskiert Zeile für Zeile): "Präzision, / die man nicht sieht."
+Headline (zweizeilig, maskiert Zeile für Zeile): "Präzision, / die bleibt."
 Unterzeile: "Permanent Make-up und Augenbrauenstyling von Selina. Am Burgweiher 4 in Bonn-Duisdorf."
 Button: "Beratung anfragen" (→ #beratung)
 Zweitlink (Text): "Behandlungen ansehen"
@@ -39,12 +39,12 @@ Bildunterschriften kurz, sachlich: "Kontur", "Ton", "Licht", "Textur", "Sommersp
 Hinweis: "Stellvertreterbilder bis zum Fotoshooting im Studio."
 
 ## Ablauf (id="ablauf", wachsender Strich, KEINE Nummern)
-H2: "Vom ersten Gespräch bis zur verheilten Farbe"
+H2: "Vom Gespräch bis zur Heilung"
 - "Zuerst: das Gespräch" — "Sie erzählen, was Sie sich wünschen. Gemeinsam werden Form, Farbton und Technik besprochen, ebenso gesundheitliche Fragen, die vor einer Pigmentierung geklärt sein sollten."
 - "Dann: die Vorzeichnung" — "Vor der Behandlung wird die Form auf Ihre Haut vorgezeichnet. Erst wenn Sie zufrieden sind, geht es weiter."
 - "Die Behandlung" — "Das Pigment wird in die oberste Hautschicht eingebracht. Die Form aus der Vorzeichnung gibt den Weg vor."
-- "Danach: Heilung und Pflege" — "In den ersten Tagen wirkt die Farbe oft kräftiger, danach wird sie weicher. Wie Sie die Stelle in dieser Zeit pflegen, erfahren Sie direkt im Studio."
-- "Zum Schluss: die Nachbehandlung" — "Nach dem Abheilen wird das Ergebnis angesehen und bei Bedarf nachgearbeitet. [Zeitpunkt mit Selina bestätigen]"
+- "Heilung und Pflege" — "In den ersten Tagen wirkt die Farbe oft kräftiger, danach wird sie weicher. Wie Sie die Stelle in dieser Zeit pflegen, erfahren Sie direkt im Studio."
+- "Die Nachbehandlung" — "Nach dem Abheilen wird das Ergebnis angesehen und bei Bedarf nachgearbeitet. [Zeitpunkt mit Selina bestätigen]"
 Hinweis unter dem Ablauf: "Bei Henna Brows entfällt die Pigmentierung: Die Farbe wird aufgetragen und wirkt ein."
 
 ## Beratung (id="beratung", DAS Bordeaux-Farbfeld, mehrstufig)
