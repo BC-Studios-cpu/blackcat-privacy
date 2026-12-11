@@ -19,8 +19,9 @@ colors:
     field:     "#121110"
     chalk:     "#2E2B28"
 typography:
-  family: "Source Serif 4" (Google Fonts, optische Größen), Fallback Georgia, serif
-  sizes: { small: 16px, body: 19px, lead: 23px, h2: clamp(32px,5vw,48px), hero: clamp(42px,8vw,84px) }
+  display: "Cormorant Garamond" 500/600 (Überschriften, Zettel, Kapitel)
+  text: "Manrope" 400/500/600 (Fließtext, Bedienung)
+  sizes: { small: 16px, body: 18–19px, lead: 26–32px, h2: clamp(40px,5.6vw,84px), hero: clamp(54px,7.2vw,124px) }
   minimum: 16px – Zielgruppe schließt ältere Kundschaft ein
   language: Deutsch inkl. ä ö ü ß, Gänsefüßchen „ “
 spacing:
@@ -34,6 +35,16 @@ motion:
   easing: cubic-bezier(.2,.7,.2,1), kein Bounce
   reduced-motion: alles statisch, Linien sofort vollständig, kein Parallax
 ---
+
+# Version 2 (11.12.2026)
+
+Aufbau nach dem Vorbild der Goldschmiede-Demo (Kurth): dunkler Editorial-Hero mit
+Bildenthüllung, helle Werkstatt-Collage mit Parallax, dunkle horizontale Leistungsgalerie
+(auf Desktop beim Scrollen gepinnt, GSAP) mit Detail-Dialog, Reiter „Was fehlt Ihrem
+Stück?“ mit Bildwechsel, Auftragszettel, mitlaufender Ablauf mit Bildbühne, Fragen,
+Besuch mit Live-Öffnungsstatus und Rückrufformular, großes „Fard“ im Fuß.
+Farben jetzt Nessel/Anthrazit/Messing (#8A6C3C hell, #C9AE7C dunkel); Lodengrün entfällt.
+Schnittlinien gestrichelt: Logo, Kapitel, Reiter, Zettelkante, Ablauf-Spalte, Fußzeile.
 
 # Idee
 
