@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kurth – Goldschmiede in Bonn-Duisdorf</title>
+<meta name="claude:search" content="Private Website-Demo einer Goldschmiede in Bonn-Duisdorf: dunkle, editoriale Schmuckfotografie, horizontale Schmuckgalerie mit Detailansicht, Handwerks-Sequenz, Feingehalt-Erklärer und Beratungsformular. Wirkt wie eine digitale Schmuckausstellung eines Luxusateliers.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__init&&typeof gsap==='undefined')document.documentElement.classList.add('reveal-all')},2500);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:light-dark(#F3EEE5,#14120F);--tone:light-dark(#E8E0D1,#1C1915);
+  --ink:light-dark(#15130F,#EDE6DA);--muted:light-dark(#5B544A,#A59C8E);
+  --accent:light-dark(#9A7A45,#C9AE7C);--accent-strong:light-dark(#6E5528,#C9AE7C);
+  --field:light-dark(#0D0C0A,#0A0908);--line:light-dark(rgba(21,19,15,.22),rgba(237,230,218,.22));
+  --err:light-dark(#8A2D1F,#E49A89);
+  --ease:cubic-bezier(.2,.7,.1,1);--g:max(5vw,20px);--sec:clamp(96px,14vw,220px);--hh:64px;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@media(min-width:900px){:root{--hh:76px}}
+*{box-sizing:border-box;margin:0}
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+html.menu-open,html:has(dialog[open]){overflow:hidden}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{font:400 16px/1.65 var(--sans);background:var(--ground);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media(min-width:900px){body{font-size:17px}}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;border-radius:0;text-align:inherit}
+a{color:inherit;touch-action:manipulation}
+ul{list-style:none;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.field{--ground:var(--field);--ink:#EDE6DA;--muted:#A59C8E;--accent:#C9AE7C;--accent-strong:#C9AE7C;--line:rgba(237,230,218,.22);background:var(--field);color:var(--ink)}
+.skip{position:absolute;left:12px;top:-80px;z-index:400;background:var(--ink);color:var(--ground);padding:12px 18px;min-height:44px}
+.skip:focus{top:12px}
+.wrap{padding-inline:var(--g);max-width:calc(1440px + 2*var(--g));margin-inline:auto}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px)}
+.sec{padding-block:var(--sec)}
+section[id]{scroll-margin-top:var(--hh)}
+.h2{font:400 clamp(38px,5.6vw,84px)/1 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.h3{font:500 clamp(24px,2.4vw,34px)/1.1 var(--serif)}
+.small,.cap{font:500 15px/1.5 var(--sans)}
+.cap{color:var(--muted);margin-top:10px}
+.muted{color:var(--muted)}
+.lead{max-width:38ch}
+p+p{margin-top:1em}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.w>span{display:inline-block}
+/* text link */
+.tl{position:relative;display:inline-flex;align-items:center;min-height:44px;padding-block:10px;font-weight:500;font-size:16px;text-decoration:none}
+.tl::before,.tl::after{content:'';position:absolute;left:0;right:0;bottom:8px;height:1px}
+.tl::before{background:var(--accent)}
+.tl::after{background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .24s var(--ease)}
+@media(hover:hover){.tl:hover::after{transform:scaleX(1)}}
+/* progress */
+.prog{position:fixed;inset:0 0 auto;height:2px;z-index:300;pointer-events:none}
+.prog i{display:block;height:100%;background:#9A7A45;transform:scaleX(0);transform-origin:left}
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:100;height:var(--hh);color:#EDE6DA;--lg:#C9AE7C;border-bottom:1px solid transparent;transition:background-color .4s,color .4s,border-color .4s}
+.hdr.is-solid{background:var(--ground);color:var(--ink);--lg:var(--accent);border-color:var(--line)}
+html.menu-open .hdr{background:transparent;color:#EDE6DA;--lg:#C9AE7C;border-color:transparent}
+.hdr-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:flex-end;gap:14px;text-decoration:none;min-height:44px}
+.logo-n{position:relative;display:inline-block;font:500 34px/1 var(--serif);letter-spacing:.01em;padding-bottom:7px}
+.logo-n::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--lg)}
+.logo-s{display:none;font:500 15px/1 var(--sans);padding-bottom:7px;opacity:.85}
+@media(min-width:1200px){.logo-s{display:block}}
+.nav{display:none;align-items:center;gap:clamp(18px,2.4vw,40px)}
+.nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;font:500 15px/1 var(--sans);text-decoration:none}
+.nav a::after{content:'';position:absolute;left:0;right:0;bottom:7px;height:1px;background:var(--lg);transform:scaleX(0);transform-origin:left;transition:transform .24s var(--ease)}
+.nav a.cur::after,.nav .nav-cta::after{transform:scaleX(1)}
+@media(hover:hover){.nav a:hover::after{transform:scaleX(1)}}
+.nav .nav-cta{margin-left:8px}
+@media(min-width:900px){.nav{display:flex}.menu-btn{display:none}}
+.menu-btn{min-height:44px;min-width:44px;font:500 16px var(--sans);padding-inline:4px;position:relative;z-index:110}
+.menu{position:fixed;inset:0;z-index:90;background:#0D0C0A;color:#EDE6DA;padding:calc(var(--hh) + 5vh) var(--g) 40px;display:flex;flex-direction:column;justify-content:center;gap:2px;visibility:hidden;opacity:0;transition:opacity .35s var(--ease),visibility 0s .35s;overflow:auto}
+.menu.open{visibility:visible;opacity:1;transition:opacity .35s var(--ease)}
+.menu a{font:400 clamp(40px,11vw,64px)/1.15 var(--serif);text-decoration:none;display:block;padding-block:6px;min-height:44px}
+.menu a.sm{font:500 17px var(--sans);margin-top:28px;text-decoration:underline;text-decoration-color:#C9AE7C;text-underline-offset:6px}
+/* hero */
+.hero{position:relative;background:#0D0C0A;color:#EDE6DA;--muted:#A59C8E;display:flex;flex-direction:column;min-height:max(100svh,560px);overflow:hidden}
+.hero-media{position:relative;height:max(62svh,340px);overflow:hidden}
+.hero-par{position:absolute;inset:-8% 0 0 0}
+.hero-par img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero-copy{padding:28px var(--g) 36px;flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{font:400 clamp(52px,9.5vw,152px)/.92 var(--serif);letter-spacing:-.02em;max-width:8em}
+.hw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.hw>span{display:inline-block}
+.hero-sub{margin-top:22px;max-width:34ch;color:#C9C1B3}
+.hero-cta{margin-top:10px;color:#EDE6DA;--ink:#EDE6DA}
+.hero .tl::before{background:#C9AE7C}
+.scroll{display:none}
+@media(min-width:900px){
+  .hero{height:max(100svh,560px)}
+  .hero-media{position:absolute;top:0;bottom:0;right:0;width:58%;height:auto}
+  .hero-par img{object-position:50% 50%}
+  .hero-copy{position:absolute;left:0;bottom:clamp(40px,9vh,100px);padding:0 0 0 var(--g);z-index:2;flex:none;width:min(66%,980px)}
+  .scroll{display:flex;flex-direction:column;align-items:flex-end;gap:10px;position:absolute;right:var(--g);bottom:32px;z-index:2;font:500 15px/1 var(--sans);color:#A59C8E}
+}
+.scroll i{display:block;position:relative;width:1px;height:56px;background:rgba(237,230,218,.25);overflow:hidden}
+.scroll i::after{content:'';position:absolute;left:0;top:0;width:1px;height:50%;background:#C9AE7C}
+@media(prefers-reduced-motion:no-preference){
+  .hero-media{animation:heroIn 1.4s var(--ease) both}
+  .hero-par img{animation:zoomIn 1.9s var(--ease) both}
+  .hw>span{animation:rise 1.1s var(--ease) both;animation-delay:calc(.45s + var(--i)*.11s)}
+  .hero-sub,.hero-cta{animation:fadeUp .9s var(--ease) 1.05s both}
+  .hero-cta{animation-delay:1.2s}
+  .scroll{animation:fadeUp .9s var(--ease) 1.4s both}
+  .scroll i::after{animation:slide 2.2s var(--ease) 1.6s infinite}
+  .hdr-in{animation:fadeUp .8s var(--ease) .9s both}
+}
+@media(prefers-reduced-motion:reduce){.scroll i::after{top:25%}}
+@keyframes heroIn{from{clip-path:inset(22% 22% 22% 22%)}to{clip-path:inset(0)}}
+@keyframes zoomIn{from{transform:scale(1.12)}to{transform:none}}
+@keyframes rise{from{transform:translateY(108%)}to{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes slide{from{transform:translateY(-100%)}to{transform:translateY(200%)}}
+/* reveals */
+@media(prefers-reduced-motion:no-preference){
+  .js:not(.reveal-all) .split .w>span{transform:translateY(108%);transition:transform 1.1s var(--ease) calc(var(--i)*70ms)}
+  .js:not(.reveal-all) .split.is-in .w>span{transform:none}
+  .js:not(.reveal-all) .rv{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease)}
+  .js:not(.reveal-all) .rv img{transform:scale(1.15);transition:transform 1.8s var(--ease)}
+  .js:not(.reveal-all) .rv.is-in{clip-path:inset(0)}
+  .js:not(.reveal-all) .rv.is-in img{transform:none}
+  .js:not(.reveal-all) .fd{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease) .1s,transform 1s var(--ease) .1s}
+  .js:not(.reveal-all) .fd.is-in{opacity:1;transform:none}
+}
+.rv{position:relative;overflow:hidden}
+.rv img{width:100%;height:100%;object-fit:cover}
+.par{position:absolute;inset:-8% 0}
+/* atelier */
+.at-h{grid-column:1/-1}
+.at-a,.at-b,.at-t{grid-column:1/-1}
+.at-a{margin-top:clamp(36px,6vw,56px)}
+.at-b{margin-top:48px;width:80%;margin-left:auto}
+.at-t{margin-top:48px}
+.at-t p{max-width:46ch}
+@media(min-width:900px){
+  .at-h{grid-column:1/-1;grid-row:1}
+  .at-a{grid-column:1/7;grid-row:2;margin-top:clamp(56px,7vw,110px)}
+  .at-t{grid-column:8/12;grid-row:2;align-self:end;margin-top:0}
+  .at-b{grid-column:9/13;grid-row:3;margin:clamp(56px,7vw,110px) 0 0;width:auto}
+  .at-b+.at-t{grid-row:2}
+}
+.at-a .rv{aspect-ratio:3/2}.at-b .rv{aspect-ratio:4/5}
+.at-note{margin-top:28px}
+/* schmuckwelten */
+.sw{--h:min(62svh,440px);padding-bottom:clamp(72px,10vw,140px)}
+.sw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap}
+.sw-head .h2{max-width:12em}
+.sw-intro{max-width:34ch;color:var(--muted)}
+.sw-wrap{overflow:hidden;margin-top:clamp(40px,6vw,80px)}
+.track{display:flex;gap:clamp(20px,3vw,56px);align-items:flex-end;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:var(--g);scroll-padding-inline:var(--g);overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#5B544A transparent;padding-bottom:18px}
+.track>li{flex:none;min-width:0;scroll-snap-align:start}
+.chap{align-self:flex-start;width:clamp(150px,20vw,260px);border-top:1px solid var(--accent);padding-top:18px}
+.chap h3{font:400 clamp(40px,4.4vw,64px)/1 var(--serif)}
+.it{display:block;text-align:left}
+.ph{display:block;overflow:hidden;height:var(--h);aspect-ratio:2/3;max-width:82vw}
+.s .ph{height:calc(var(--h)*.78);aspect-ratio:1}
+.p .ph{height:calc(var(--h)*.9);aspect-ratio:4/5}
+.wd .ph{height:calc(var(--h)*.62);aspect-ratio:4/3}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ttl{display:block;font:500 clamp(24px,2.4vw,30px)/1.1 var(--serif);margin-top:14px;max-width:16em}
+.it .cap{display:block;margin-top:4px}
+@media(hover:hover){.it:hover .ph img{transform:scale(1.04)}}
+.sw-ctl{display:flex;gap:28px;margin-top:20px;padding-inline:var(--g)}
+.sw.is-pinned{height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:center;padding-block:calc(var(--hh) + 12px) 20px;--h:clamp(240px,calc(100svh - 380px),560px)}
+.sw.is-pinned .h2{font-size:clamp(38px,min(5.6vw,8.5vh),84px)}
+.sw.is-pinned .sw-wrap{margin-top:clamp(20px,3vh,48px)}
+.sw.is-pinned .track{overflow:visible;width:max-content;scroll-snap-type:none;padding-bottom:0}
+.sw.is-pinned .sw-ctl{display:none}
+/* dialogs */
+dialog{border:0;padding:0;background:#0D0C0A;color:#EDE6DA;margin:auto;max-height:92svh;max-width:94vw;overflow:auto;border-radius:0;--ink:#EDE6DA;--muted:#A59C8E;--accent:#C9AE7C}
+dialog::backdrop{background:rgba(5,5,4,.88)}
+.dlg{width:min(1200px,94vw)}
+.dlg-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;background:#0D0C0A;padding:6px clamp(20px,3vw,48px) 0}
+.dlg-in{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:8px clamp(20px,3vw,48px) clamp(24px,3vw,48px)}
+@media(min-width:900px){.dlg-in{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}}
+.dlg-img img{width:100%;max-height:80vh;object-fit:contain;object-position:left top}
+.dlg-txt .h3{font-size:clamp(30px,3.2vw,46px)}
+.dlg-txt p{margin-top:16px;max-width:42ch}
+.dlg-nav{display:flex;gap:28px;margin-top:20px}
+.info{width:min(520px,92vw);padding:clamp(24px,4vw,44px)}
+/* momente */
+.mo{background:var(--tone)}
+.mo-g{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+.mo-head{margin-bottom:clamp(40px,6vw,88px)}
+@media(min-width:900px){.mo-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);align-items:center}}
+.mo-stage{position:relative;aspect-ratio:4/5;overflow:hidden}
+.mo-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;clip-path:inset(0 0 0 16%);transform:scale(1.06);transition:opacity 1s var(--ease),clip-path 1.3s var(--ease),transform 1.6s var(--ease)}
+.mo-stage img.on{opacity:1;clip-path:inset(0);transform:none}
+.tabs{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.tab{position:relative;font:400 clamp(34px,4.4vw,64px)/1.08 var(--serif);color:var(--muted);padding-block:6px;min-height:44px;transition:color .3s}
+.tab::after{content:'';position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.tab[aria-selected=true]{color:var(--ink)}
+.tab[aria-selected=true]::after{transform:scaleX(1)}
+@media(hover:hover){.tab:hover{color:var(--ink)}}
+.mo-panel{margin-top:28px;max-width:44ch;min-height:9.5em}
+.mo-cta{margin-top:12px}
+/* handwerk */
+.hwk-head{margin-bottom:clamp(48px,7vw,110px)}
+.hwk-head p{margin-top:24px;max-width:46ch;color:var(--muted)}
+.hw-g{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.hw-stage{display:none}
+.hw-st{padding-block:0 clamp(56px,10vw,96px);display:flex;flex-direction:column;justify-content:center}
+.hw-st .st-img{margin-bottom:24px}
+.hw-st .st-img .rv{aspect-ratio:4/3}
+.hw-st h3{font:400 clamp(40px,4.4vw,60px)/1 var(--serif);margin-bottom:18px;color:var(--ink)}
+.hw-st p{max-width:42ch;color:#CFC7B9}
+@media(min-width:900px){
+  .hw-g{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px)}
+  .hw-stage{display:block;grid-column:1/7;grid-row:1/5;position:sticky;top:calc(var(--hh) + 3vh);height:calc(100svh - var(--hh) - 6vh);max-height:820px;align-self:start}
+  .hw-frame{position:relative;height:calc(100% - 40px);overflow:hidden}
+  .hw-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:clip-path 1.2s var(--ease),transform 1.6s var(--ease)}
+  .hw-frame img.on{clip-path:inset(0);transform:none}
+  .hw-st{grid-column:8/13;min-height:82svh;padding-block:0}
+  .hw-st .st-img{display:none}
+  .js:not(.reveal-all) .hw-st{opacity:.35;transition:opacity .6s var(--ease)}
+  .js:not(.reveal-all) .hw-st.on{opacity:1}
+}
+/* feingehalt */
+.fg{margin-top:clamp(80px,12vw,180px);padding-top:clamp(48px,7vw,100px);border-top:1px solid var(--line)}
+.fg-opts{border:0;padding:0;margin-top:clamp(32px,4vw,56px);min-width:0}
+.fg-opts legend{font:500 16px var(--sans);color:var(--muted);margin-bottom:16px}
+.fg-row{display:flex;flex-wrap:wrap;gap:12px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.opt span{display:flex;flex-direction:column;justify-content:center;min-width:92px;min-height:64px;padding:8px 20px;border:1px solid var(--line);font:400 clamp(28px,3vw,38px)/1 var(--serif);transition:background-color .24s,color .24s}
+.opt small{font:500 15px/1.3 var(--sans);margin-top:4px}
+.opt input:checked+span{background:var(--ink);color:var(--field);border-color:var(--ink)}
+.opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+@media(hover:hover){.opt:hover span{border-color:var(--ink)}}
+.fact{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 48px;margin-top:clamp(32px,5vw,64px);align-items:end}
+.fact+.fact{margin-top:48px}
+.js .fact:not(.on){display:none}
+.fnum{font:400 clamp(120px,24vw,340px)/.8 var(--serif);color:var(--accent);letter-spacing:-.02em}
+.fbody{max-width:52ch;padding-bottom:6px}
+.fname{font:500 20px/1.3 var(--serif);font-size:clamp(24px,2.4vw,34px)}
+.fbody p{margin-top:12px}
+.bar{height:6px;background:var(--line);margin-top:24px}
+.bar i{display:block;height:100%;background:var(--accent);transform-origin:left}
+.fact.on .bar i{animation:grow 1.1s var(--ease) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@media(min-width:900px){.fact{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.fact.on .bar i{animation:none}}
+/* besuch */
+.bs-g{row-gap:64px}
+.bs-l,.bs-r{grid-column:1/-1}
+@media(min-width:900px){.bs-l{grid-column:1/7}.bs-r{grid-column:8/13}}
+.bs-l .h2{font-size:clamp(38px,5.6vw,84px)}
+.plz{font:400 clamp(26px,2.6vw,36px)/1.2 var(--serif);margin-top:12px}
+.bs-links{display:flex;flex-direction:column;align-items:flex-start;margin-top:28px}
+.tel{font:500 clamp(24px,2.4vw,34px)/1.1 var(--serif);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.hours{width:100%;border-collapse:collapse;margin-top:48px}
+.hours caption{text-align:left;font:500 clamp(24px,2.4vw,34px)/1.1 var(--serif);padding-bottom:12px}
+.hours th,.hours td{text-align:left;padding:12px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
+.hours th{padding-right:20px;font-weight:500}
+.hours-note{margin-top:14px;color:var(--muted);max-width:44ch}
+.form-box{max-width:640px}
+.form-box>.h3{font-size:clamp(30px,3.2vw,46px);margin-bottom:28px}
+.fld{margin-top:28px;position:relative}
+.fld label,.fld legend,.fgrp legend{display:block;font:500 15px/1.4 var(--sans);margin-bottom:6px;padding:0}
+.req{color:var(--muted);font-weight:400}
+.fld input[type=text],.fld select,.fld textarea{width:100%;font:400 17px/1.5 var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:12px 0;min-height:48px;display:block}
+.fld select{background:var(--ground)}
+.fld textarea{resize:vertical;min-height:120px}
+.fld input:focus-visible,.fld select:focus-visible,.fld textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fgrp{border:0;padding:0;min-width:0}
+.fld label.rad,.rad{display:flex;align-items:center;gap:14px;min-height:44px;cursor:pointer;font-size:17px}
+.rad input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1px solid var(--ink);border-radius:0;padding:4px;background:transparent;background-clip:content-box;cursor:pointer}
+.rad input:checked{background-color:var(--ink)}
+.rad input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cnt{display:block;text-align:right;color:var(--muted);margin-top:4px}
+.err{color:var(--err);margin-top:6px;font:500 15px/1.4 var(--sans)}
+.err[hidden]{display:none}
+.fld [aria-invalid=true]{border-bottom-color:var(--err)}
+.sum{border:1px solid var(--ink);padding:20px 22px;margin-bottom:12px}
+.sum[hidden]{display:none}
+.sum ul{margin-top:10px}
+.sum a{display:inline-block;min-height:32px;padding-block:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.chk{display:flex;gap:14px;align-items:flex-start}
+.chk input{margin-top:3px}
+.chk label{font:400 16px/1.5 var(--sans);margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;min-height:56px;padding:0 28px;margin-top:36px;background:var(--ink);color:var(--ground);font:500 16px var(--sans);transition:background-color .24s}
+.btn .ar{display:inline-block;transition:transform .24s var(--ease)}
+@media(hover:hover){.btn:hover{background:var(--accent-strong);color:var(--ground)}.btn:hover .ar{transform:translateX(4px)}}
+.done{border-top:1px solid var(--accent);padding-top:28px;scroll-margin-top:calc(var(--hh) + 24px)}
+.done[hidden]{display:none}
+.done .h3{margin-bottom:16px}
+.done .tl{margin-top:20px}
+/* footer */
+.ft{padding-block:clamp(72px,10vw,150px) 40px}
+.ft-mark{display:inline-block;position:relative;font:500 clamp(96px,22vw,340px)/.9 var(--serif);letter-spacing:.01em;padding-bottom:.08em}
+.ft-mark::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:#C9AE7C}
+.ft-g{margin-top:clamp(40px,6vw,80px);row-gap:36px}
+.ft-g>div{grid-column:1/-1}
+@media(min-width:900px){.ft-g>div{grid-column:span 4}}
+.ft address{font-style:normal}
+.ft a,.ft .tl{font-size:16px}
+.ft-links{display:flex;gap:24px;flex-wrap:wrap}
+.ft-demo{margin-top:clamp(48px,6vw,80px);padding-top:20px;border-top:1px solid var(--line);color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="prog" aria-hidden="true"><i></i></div>
+
+<header class="hdr">
+  <div class="wrap hdr-in" style="width:100%">
+    <a class="logo" href="#top" aria-label="Kurth – Goldschmiede, Bonn-Duisdorf. Zum Seitenanfang"><span class="logo-n">Kurth</span><span class="logo-s">Goldschmiede · Bonn-Duisdorf</span></a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#atelier">Atelier</a><a href="#schmuck">Schmuck</a><a href="#momente">Momente</a><a href="#handwerk">Handwerk</a><a href="#besuch">Besuch</a>
+      <a class="nav-cta" href="#anfrage">Beratung anfragen</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+  </div>
+</header>
+<div class="menu" id="menu" inert aria-label="Menü">
+  <a href="#atelier">Atelier</a><a href="#schmuck">Schmuck</a><a href="#momente">Momente</a><a href="#handwerk">Handwerk</a><a href="#besuch">Besuch</a>
+  <a class="sm" href="#anfrage">Beratung anfragen</a>
+</div>
+
+<main id="main" tabindex="-1">
+<section class="hero field" id="top" aria-labelledby="hero-h">
+  <div class="hero-media"><div class="hero-par">
+    <img src="img/hero-1600.webp" srcset="img/hero-800.webp 800w, img/hero-1600.webp 1600w, img/hero-2400.webp 2400w" sizes="(min-width:900px) 62vw, 100vw" width="1600" height="1600" fetchpriority="high" alt="Ring mit birnenförmigem Diamanten und Kranz aus kleinen Brillanten auf schwarzem Grund (Beispielfoto)">
+  </div></div>
+  <div class="hero-copy">
+    <h1 id="hero-h"><span class="hw" style="--i:0"><span>Schmuck</span></span> <span class="hw" style="--i:1"><span>mit</span></span> <span class="hw" style="--i:2"><span>Geschichte.</span></span></h1>
+    <p class="hero-sub">Goldschmiedekunst in Bonn-Duisdorf: Schmuck, über den man vorher in Ruhe spricht.</p>
+    <p><a class="tl hero-cta" href="#besuch">Persönliche Beratung</a></p>
+  </div>
+  <div class="scroll" aria-hidden="true"><span>Scrollen</span><i></i></div>
+</section>
+
+<section class="sec" id="atelier" aria-labelledby="at-h">
+  <div class="wrap g12">
+    <h2 class="h2 at-h" id="at-h" data-split>Am Anfang steht ein Gespräch.</h2>
+    <figure class="at-a">
+      <div class="rv" data-par="1"><div class="par"><img src="img/werkzeug-800.webp" srcset="img/werkzeug-800.webp 800w, img/werkzeug-1600.webp 1600w" sizes="(min-width:900px) 46vw, 92vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Werkzeugwand mit aufgereihten Zangen in einer dunklen Werkstatt (Beispielfoto)"></div></div>
+      <figcaption class="cap">Beispielfoto · Unsplash</figcaption>
+    </figure>
+    <figure class="at-b">
+      <div class="rv" data-par="-1"><div class="par"><img src="img/ring-makro-800.webp" srcset="img/ring-makro-800.webp 800w, img/ring-makro-1600.webp 1600w" sizes="(min-width:900px) 38vw, 80vw" width="1600" height="1066" loading="lazy" decoding="async" alt="Nahaufnahme eines goldenen Cluster-Rings auf warmem, beigem Grund (Beispielfoto)"></div></div>
+      <figcaption class="cap">Beispielfoto · Unsplash</figcaption>
+    </figure>
+    <div class="at-t fd">
+      <p>Kein Schmuckstück gleicht dem anderen, weil kein Mensch dem anderen gleicht. Deshalb beginnt hier alles mit Zuhören: Welche Form schwebt Ihnen vor, welches Metall liegt Ihnen, wofür soll das Stück stehen?</p>
+      <p>In der Goldschmiede sprechen Sie mit Menschen, die das Handwerk selbst ausüben: über Material, Steine und Tragekomfort, und darüber, was sich machen lässt und was nicht.</p>
+      <p>Bringen Sie Ihre Idee mit: eine Skizze, ein Foto, ein altes Stück oder nur eine Vorstellung.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sw field sec" id="schmuck" aria-labelledby="sw-h">
+  <div class="wrap sw-head">
+    <h2 class="h2" id="sw-h" data-split>Formen, die man anfassen möchte.</h2>
+    <p class="sw-intro fd">Ein Blick in die Welt des Schmucks, sortiert nach Ringen, Ketten, Ohrschmuck und Besonderem. Tippen Sie ein Bild an, um es größer zu sehen.</p>
+  </div>
+  <div class="sw-wrap">
+    <ul class="track" id="track" tabindex="0" aria-label="Schmuckgalerie, horizontal scrollbar. Mit den Pfeiltasten blättern.">
+      <li class="chap"><h3>Ringe</h3></li>
+      <li class="s"><button class="it" type="button" aria-haspopup="dialog" data-img="verlobung" data-title="Solitär in Gelbgold" data-anlass="verlobungsring" data-desc="Ein Solitär trägt einen einzelnen Stein in einer schlichten Fassung. Das Beispielfoto zeigt einen Ring aus Gelbgold mit hellem Stein auf hellgrauem Grund. Fassung, Schienenbreite und Steingröße sind Fragen für das Beratungsgespräch."><span class="ph"><img src="img/verlobung-800.webp" srcset="img/verlobung-800.webp 800w, img/verlobung-1600.webp 1600w" sizes="(min-width:900px) 30vw, 70vw" width="1600" height="1600" loading="lazy" decoding="async" alt="Gelbgoldener Solitärring auf hellgrauem Grund (Beispielfoto)"></span><span class="ttl">Solitär in Gelbgold</span><span class="cap">Beispielfoto</span></button></li>
+      <li class="wd"><button class="it" type="button" aria-haspopup="dialog" data-img="ring-schwarz" data-title="Ring mit Diamant im Halo" data-anlass="verlobungsring" data-desc="Beim Halo-Ring umgibt ein Kranz kleiner Steine den Mittelstein und lässt ihn größer wirken. Das Beispielfoto zeigt einen Ring mit Diamanten im Brillantschliff auf einer schwarzen Schatulle. Auch Metallfarbe und Schiene sind eine Frage des Gesprächs."><span class="ph"><img src="img/ring-schwarz-800.webp" srcset="img/ring-schwarz-800.webp 800w, img/ring-schwarz-1600.webp 1600w" sizes="(min-width:900px) 34vw, 80vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Ring mit Mittelstein und Steinkranz auf einer schwarzen Schatulle (Beispielfoto)"></span><span class="ttl">Ring mit Diamant im Halo</span><span class="cap">Beispielfoto</span></button></li>
+      <li class="p"><button class="it" type="button" aria-haspopup="dialog" data-img="stein" data-title="Goldringe mit Farbsteinen" data-anlass="anfertigung" data-desc="Ringe mit farbigen Steinen setzen Akzente, die ohne Diamanten auskommen. Das Beispielfoto zeigt Goldringe mit Steinen, die auf einem Kiesel liegen. Welche Steine sich für den täglichen Gebrauch eignen, hängt von Härte und Fassung ab."><span class="ph"><img src="img/stein-800.webp" srcset="img/stein-800.webp 800w, img/stein-1600.webp 1600w" sizes="(min-width:900px) 26vw, 70vw" width="1600" height="1820" loading="lazy" decoding="async" alt="Mehrere Goldringe mit Steinen auf einem glatten Kiesel (Beispielfoto)"></span><span class="ttl">Goldringe mit Farbsteinen</span><span class="cap">Beispielfoto</span></button></li>
+      <li class="chap"><h3>Ketten</h3></li>
+      <li class="s"><button class="it" type="button" aria-haspopup="dialog" data-img="kette-schwarz" data-title="Gliederkette in Gold" data-anlass="anfertigung" data-desc="Gliederketten gibt es in vielen Formen, vom feinen Anker bis zum kräftigen Panzer. Das Beispielfoto zeigt eine Goldkette auf schwarzem Stoff. Länge, Gliederform und Verschluss legen fest, wie sie am Hals liegt."><span class="ph"><img src="img/kette-schwarz-800.webp" srcset="img/kette-schwarz-800.webp 800w, img/kette-schwarz-1600.webp 1600w" sizes="(min-width:900px) 30vw, 70vw" width="1600" height="1600" loading="lazy" decoding="async" alt="Goldene Gliederkette auf schwarzem Stoff (Beispielfoto)"></span><span class="ttl">Gliederkette in Gold</span><span class="cap">Beispielfoto</span></button></li>
+      <li class="t"><button class="it" type="button" aria-haspopup="dialog" data-img="buste" data-title="Collier mit Diamanten" data-anlass="anfertigung" data-desc="Ein Collier liegt als Schmuckstück am Dekolleté auf. Das Beispielfoto zeigt eine Kette mit Diamanten im Brillantschliff an einer schwarzen Büste. Länge und Anordnung der Steine bestimmen, wie festlich oder zurückhaltend das Stück wirkt."><span class="ph"><img src="img/buste-800.webp" srcset="img/buste-800.webp 800w, img/buste-1600.webp 1600w" sizes="(min-width:900px) 26vw, 70vw" width="1600" height="2276" loading="lazy" decoding="async" alt="Kette mit funkelnden Diamanten an einer schwarzen Büste (Beispielfoto)"></span><span class="ttl">Collier mit Diamanten</span><span class="cap">Beispielfoto</span></button></li>
+      <li class="wd"><button class="it" type="button" aria-haspopup="dialog" data-img="collier" data-title="Flaches Goldcollier" data-anlass="anfertigung" data-desc="Ein flaches, breites Collier aus Gold umschließt den Hals wie ein schmaler Reif. Das Beispielfoto zeigt ein goldenes Collier auf einer schwarzen Bluse. Oberfläche und Breite sind hier die entscheidenden Gestaltungsfragen."><span class="ph"><img src="img/collier-800.webp" srcset="img/collier-800.webp 800w, img/collier-1600.webp 1600w" sizes="(min-width:900px) 34vw, 80vw" width="1600" height="1670" loading="lazy" decoding="async" alt="Flaches goldenes Collier auf schwarzer Bluse (Beispielfoto)"></span><span class="ttl">Flaches Goldcollier</span><span class="cap">Beispielfoto</span></button></li>
+      <li class="t"><button class="it" type="button" aria-haspopup="dialog" data-img="anhaenger" data-title="Anhänger an Goldkette" data-anlass="anfertigung" data-desc="Ein Anhänger mit Stein wird oft zum persönlichen Begleiter. Das Beispielfoto zeigt einen Anhänger mit blaugrünem Stein an einer Goldkette vor warmem, unscharfem Licht. Stein, Fassung und Kettenlänge sind Themen für das Gespräch."><span class="ph"><img src="img/anhaenger-800.webp" srcset="img/anhaenger-800.webp 800w, img/anhaenger-1600.webp 1600w" sizes="(min-width:900px) 26vw, 70vw" width="1600" height="2400" loading="lazy" decoding="async" alt="Anhänger mit blaugrünem Stein an Goldkette vor warmem Lichtbokeh (Beispielfoto)"></span><span class="ttl">Anhänger an Goldkette</span><span class="cap">Beispielfoto</span></button></li>
+      <li class="chap"><h3>Ohrschmuck</h3></li>
+      <li class="wd"><button class="it" type="button" aria-haspopup="dialog" data-img="stecker" data-title="Ohrstecker mit Diamanten" data-anlass="anfertigung" data-desc="Ohrstecker sitzen dicht am Ohrläppchen und sind leicht zu tragen. Das Beispielfoto zeigt blütenförmige Stecker aus Gold mit Diamanten im Brillantschliff auf dunklem Grund. Größe und Fassung bestimmen, ob sie dezent oder auffällig wirken."><span class="ph"><img src="img/stecker-800.webp" srcset="img/stecker-800.webp 800w, img/stecker-1600.webp 1600w" sizes="(min-width:900px) 34vw, 80vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Blütenförmige Ohrstecker aus Gold mit Diamanten auf dunklem Grund (Beispielfoto)"></span><span class="ttl">Ohrstecker mit Diamanten</span><span class="cap">Beispielfoto</span></button></li>
+      <li class="t"><button class="it" type="button" aria-haspopup="dialog" data-img="ohr-stein" data-title="Goldohrringe auf Stein" data-anlass="anfertigung" data-desc="Goldene Ohrringe gibt es als Creolen, Hänger oder Stecker. Das Beispielfoto zeigt Ohrringe aus Gold auf einem Stein, mit weichem Schattenwurf. Gewicht und Form entscheiden darüber, wie angenehm sie im Alltag sitzen."><span class="ph"><img src="img/ohr-stein-800.webp" srcset="img/ohr-stein-800.webp 800w, img/ohr-stein-1600.webp 1600w" sizes="(min-width:900px) 26vw, 70vw" width="1600" height="2400" loading="lazy" decoding="async" alt="Goldene Ohrringe auf einem Stein mit weichen Schatten (Beispielfoto)"></span><span class="ttl">Goldohrringe auf Stein</span><span class="cap">Beispielfoto</span></button></li>
+      <li class="chap"><h3>Besonderes</h3></li>
+      <li class="t"><button class="it" type="button" aria-haspopup="dialog" data-img="leinen" data-title="Feine Ketten auf Leinen" data-anlass="anderes" data-desc="Feine Ketten lassen sich einzeln oder übereinander tragen. Das Beispielfoto zeigt mehrere dünne Goldketten auf weißem Leinen. Länge und Stärke bestimmen, wie die Ketten zusammen wirken."><span class="ph"><img src="img/leinen-800.webp" srcset="img/leinen-800.webp 800w, img/leinen-1600.webp 1600w" sizes="(min-width:900px) 26vw, 70vw" width="1600" height="2400" loading="lazy" decoding="async" alt="Mehrere feine Goldketten auf weißem Leinen (Beispielfoto)"></span><span class="ttl">Feine Ketten auf Leinen</span><span class="cap">Beispielfoto</span></button></li>
+      <li class="s"><button class="it" type="button" aria-haspopup="dialog" data-img="trauringe-hell" data-title="Zweifarbige Trauringe" data-anlass="trauringe" data-desc="Trauringe werden täglich getragen und sollten zu Händen und Alltag passen. Das Beispielfoto zeigt zwei zweifarbige Ringe auf weißem Grund. Metallfarben, Breite und Oberfläche werden im Gespräch abgewogen."><span class="ph"><img src="img/trauringe-hell-800.webp" srcset="img/trauringe-hell-800.webp 800w, img/trauringe-hell-1600.webp 1600w" sizes="(min-width:900px) 30vw, 70vw" width="1600" height="1600" loading="lazy" decoding="async" alt="Zwei zweifarbige Eheringe auf weißem Grund (Beispielfoto)"></span><span class="ttl">Zweifarbige Trauringe</span><span class="cap">Beispielfoto</span></button></li>
+    </ul>
+    <div class="sw-ctl"><button class="tl" type="button" id="sw-prev">Zurück</button><button class="tl" type="button" id="sw-next">Weiter</button></div>
+  </div>
+</section>
+
+<section class="mo sec" id="momente" aria-labelledby="mo-h">
+  <div class="wrap">
+    <h2 class="h2 mo-head" id="mo-h" data-split>Für die Tage, die bleiben.</h2>
+    <div class="mo-g">
+      <figure>
+        <div class="mo-stage">
+          <img class="on" src="img/verlobung-800.webp" srcset="img/verlobung-800.webp 800w, img/verlobung-1600.webp 1600w" sizes="(min-width:900px) 46vw, 92vw" width="1600" height="1600" loading="lazy" decoding="async" alt="Gelbgoldener Solitärring auf hellgrauem Grund (Beispielfoto)">
+          <img src="img/trauringe-800.webp" srcset="img/trauringe-800.webp 800w, img/trauringe-1600.webp 1600w" sizes="(min-width:900px) 46vw, 92vw" width="1600" height="1063" loading="lazy" decoding="async" alt="Zwei goldene Eheringe auf warmem Grund (Beispielfoto)">
+          <img src="img/stein-800.webp" srcset="img/stein-800.webp 800w, img/stein-1600.webp 1600w" sizes="(min-width:900px) 46vw, 92vw" width="1600" height="1820" loading="lazy" decoding="async" alt="Goldringe mit Steinen auf einem Kiesel (Beispielfoto)">
+        </div>
+        <figcaption class="cap">Beispielfoto · Unsplash</figcaption>
+      </figure>
+      <div>
+        <div class="tabs" role="tablist" aria-label="Anlässe">
+          <button class="tab" role="tab" id="tab-0" aria-controls="pan-0" aria-selected="true" data-anlass="verlobungsring" type="button">Verlobung</button>
+          <button class="tab" role="tab" id="tab-1" aria-controls="pan-1" aria-selected="false" tabindex="-1" data-anlass="trauringe" type="button">Hochzeit</button>
+          <button class="tab" role="tab" id="tab-2" aria-controls="pan-2" aria-selected="false" tabindex="-1" data-anlass="umarbeitung" type="button">Erinnerungsstücke</button>
+        </div>
+        <div class="mo-panel">
+          <div role="tabpanel" id="pan-0" aria-labelledby="tab-0"><p>Ein Versprechen darf eine Form bekommen, die nur zu Ihnen passt. Sprechen Sie mit dem Goldschmied über Metallfarbe, Steine und die Hand, die den Ring tragen wird, ob schlicht oder aufwendig gefasst.</p></div>
+          <div role="tabpanel" id="pan-1" aria-labelledby="tab-1" hidden><p>Trauringe werden täglich getragen, über Jahre. Deshalb lohnt das Gespräch über Breite, Profil und Oberfläche: glänzend, matt oder gebürstet, in Gelbgold, Weißgold, Roségold oder in Kombination.</p></div>
+          <div role="tabpanel" id="pan-2" aria-labelledby="tab-2" hidden><p>Bringen Sie ein geerbtes Schmuckstück oder altes Gold mit und erzählen Sie, was es Ihnen bedeutet. Gemeinsam sprechen Sie darüber, ob es bleiben, instand gesetzt oder in etwas Neues verwandelt werden soll.</p></div>
+        </div>
+        <a class="tl mo-cta" id="moCta" href="#anfrage" data-anlass="verlobungsring">Beratung zu diesem Anlass anfragen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="field sec" id="handwerk" aria-labelledby="hwk-h">
+  <div class="wrap">
+    <div class="hwk-head">
+      <h2 class="h2" id="hwk-h" data-split>Zwischen Idee und Ring.</h2>
+      <p class="fd">Allgemein erklärt: Was in einer Goldschmiede passiert, bevor ein Schmuckstück getragen wird.</p>
+    </div>
+    <div class="hw-g">
+      <figure class="hw-stage" aria-hidden="true">
+        <div class="hw-frame">
+          <img class="on" src="img/barren-800.webp" srcset="img/barren-800.webp 800w, img/barren-1600.webp 1600w" sizes="46vw" width="1600" height="1067" loading="lazy" decoding="async" alt="">
+          <img src="img/werkzeug-800.webp" srcset="img/werkzeug-800.webp 800w, img/werkzeug-1600.webp 1600w" sizes="46vw" width="1600" height="1067" loading="lazy" decoding="async" alt="">
+          <img src="img/ring-schwarz-800.webp" srcset="img/ring-schwarz-800.webp 800w, img/ring-schwarz-1600.webp 1600w" sizes="46vw" width="1600" height="1067" loading="lazy" decoding="async" alt="">
+          <img src="img/ring-makro-800.webp" srcset="img/ring-makro-800.webp 800w, img/ring-makro-1600.webp 1600w" sizes="46vw" width="1600" height="1066" loading="lazy" decoding="async" alt="">
+        </div>
+        <figcaption class="cap">Beispielfotos · Unsplash</figcaption>
+      </figure>
+      <article class="hw-st on">
+        <figure class="st-img"><div class="rv"><img src="img/barren-800.webp" srcset="img/barren-800.webp 800w, img/barren-1600.webp 1600w" sizes="92vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Gestapelte Goldbarren (Beispielfoto)"></div><figcaption class="cap">Beispielfoto · Unsplash</figcaption></figure>
+        <h3>Metall</h3>
+        <p>In einer Goldschmiede beginnt vieles beim Metall. Gold wird mit Silber und Kupfer legiert, damit es Farbe und Festigkeit bekommt, und anschließend zu Blech und Draht gewalzt oder gezogen. Das Rohmaterial entscheidet mit darüber, wie sich ein Ring später anfühlt und trägt.</p>
+      </article>
+      <article class="hw-st">
+        <figure class="st-img"><div class="rv"><img src="img/werkzeug-800.webp" srcset="img/werkzeug-800.webp 800w, img/werkzeug-1600.webp 1600w" sizes="92vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Werkzeugwand mit Zangen in einer dunklen Werkstatt (Beispielfoto)"></div><figcaption class="cap">Beispielfoto · Unsplash</figcaption></figure>
+        <h3>Werkzeug</h3>
+        <p>Zangen, Feilen, Sägeblätter, Hammer und Stichel liegen an der Werkbank in Griffweite. Mit dem Bogen wird gesägt, mit der Feile wird auf Maß gebracht, mit dem Hammer geformt. Viele dieser Werkzeuge haben sich über sehr lange Zeit kaum verändert.</p>
+      </article>
+      <article class="hw-st">
+        <figure class="st-img"><div class="rv"><img src="img/ring-schwarz-800.webp" srcset="img/ring-schwarz-800.webp 800w, img/ring-schwarz-1600.webp 1600w" sizes="92vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Ring mit Steinkranz auf schwarzer Schatulle (Beispielfoto)"></div><figcaption class="cap">Beispielfoto · Unsplash</figcaption></figure>
+        <h3>Form</h3>
+        <p>Aus Blech und Draht entsteht die Form: Teile werden gebogen, gesägt, gefeilt und mit dem Lötkolben verbunden. Steine werden anschließend gefasst, das heißt, das Metall wird so um den Stein gelegt, dass er sicher sitzt und doch Licht bekommt.</p>
+      </article>
+      <article class="hw-st">
+        <figure class="st-img"><div class="rv"><img src="img/ring-makro-800.webp" srcset="img/ring-makro-800.webp 800w, img/ring-makro-1600.webp 1600w" sizes="92vw" width="1600" height="1066" loading="lazy" decoding="async" alt="Nahaufnahme eines goldenen Rings auf beigem Grund (Beispielfoto)"></div><figcaption class="cap">Beispielfoto · Unsplash</figcaption></figure>
+        <h3>Oberfläche</h3>
+        <p>Zum Schluss bekommt das Stück seine Oberfläche. Es wird geschliffen und poliert, bis es spiegelt, oder mattiert und gebürstet, wenn ein ruhiger Schimmer gewünscht ist. Die Oberfläche bestimmt, wie das Licht auf dem Metall liegt.</p>
+      </article>
+    </div>
+
+    <div class="fg" aria-labelledby="fg-h">
+      <h2 class="h2" id="fg-h" data-split>Was die Zahl im Metall sagt.</h2>
+      <p class="fd" style="margin-top:24px;max-width:48ch;color:var(--muted)">Der Feingehalt wird als Zahl ins Metall gestempelt. Wählen Sie eine Punze und lesen Sie, was sie bedeutet.</p>
+      <fieldset class="fg-opts">
+        <legend>Feingehalt wählen</legend>
+        <div class="fg-row">
+          <label class="opt"><input type="radio" name="fg" value="333"><span>333<small>Gold</small></span></label>
+          <label class="opt"><input type="radio" name="fg" value="585"><span>585<small>Gold</small></span></label>
+          <label class="opt"><input type="radio" name="fg" value="750" checked><span>750<small>Gold</small></span></label>
+          <label class="opt"><input type="radio" name="fg" value="925"><span>925<small>Silber</small></span></label>
+          <label class="opt"><input type="radio" name="fg" value="950"><span>950<small>Platin</small></span></label>
+        </div>
+      </fieldset>
+      <div class="fact" data-v="333"><div class="fnum" aria-hidden="true">333</div><div class="fbody"><p class="fname">333 Gold · 8 Karat</p><p>333 bedeutet 33,3 % Feingold, der Rest sind andere Metalle. Die Legierung ist hart und vergleichsweise günstig, verfärbt sich aber eher als höherkarätiges Gold.</p><div class="bar" role="img" aria-label="33,3 Prozent Edelmetallanteil"><i style="width:33.3%"></i></div><p class="small muted">33,3 % Edelmetallanteil</p></div></div>
+      <div class="fact" data-v="585"><div class="fnum" aria-hidden="true">585</div><div class="fbody"><p class="fname">585 Gold · 14 Karat</p><p>585 bedeutet 58,5 % Feingold. Das Metall ist fest und farbstabil und deshalb für Schmuck, der täglich getragen wird, weit verbreitet.</p><div class="bar" role="img" aria-label="58,5 Prozent Edelmetallanteil"><i style="width:58.5%"></i></div><p class="small muted">58,5 % Edelmetallanteil</p></div></div>
+      <div class="fact on" data-v="750"><div class="fnum" aria-hidden="true">750</div><div class="fbody"><p class="fname">750 Gold · 18 Karat</p><p>750 bedeutet 75 % Feingold, die übrigen 25 % sind andere Metalle wie Silber und Kupfer. Die Farbe ist tief, das Metall etwas weicher; in Deutschland ist es für hochwertigen Schmuck verbreitet.</p><div class="bar" role="img" aria-label="75 Prozent Edelmetallanteil"><i style="width:75%"></i></div><p class="small muted">75 % Edelmetallanteil</p></div></div>
+      <div class="fact" data-v="925"><div class="fnum" aria-hidden="true">925</div><div class="fbody"><p class="fname">925 Sterlingsilber</p><p>925 bedeutet 92,5 % Silber, meist legiert mit Kupfer. Es ist hell, gut zu bearbeiten und läuft mit der Zeit an, lässt sich aber wieder polieren.</p><div class="bar" role="img" aria-label="92,5 Prozent Edelmetallanteil"><i style="width:92.5%"></i></div><p class="small muted">92,5 % Edelmetallanteil</p></div></div>
+      <div class="fact" data-v="950"><div class="fnum" aria-hidden="true">950</div><div class="fbody"><p class="fname">950 Platin</p><p>950 bedeutet 95 % Platin. Das Metall ist sehr dicht und schwer und von Natur aus weiß, es braucht anders als Weißgold keine Rhodinierung.</p><div class="bar" role="img" aria-label="95 Prozent Edelmetallanteil"><i style="width:95%"></i></div><p class="small muted">95 % Edelmetallanteil</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="besuch" aria-labelledby="bs-h">
+  <div class="wrap g12 bs-g">
+    <div class="bs-l">
+      <h2 class="h2" id="bs-h" data-split>Rochusstraße 226</h2>
+      <p class="plz fd">53123 Bonn-Duisdorf</p>
+      <div class="bs-links fd">
+        <a class="tel" href="tel:+49228628546" aria-label="Telefon 0228 62 85 46">0228 62 85 46</a>
+        <a class="tl" href="https://www.google.com/maps/search/?api=1&amp;query=Rochusstra%C3%9Fe+226%2C+53123+Bonn" target="_blank" rel="noopener">Auf Google Maps ansehen (öffnet neuen Tab)</a>
+      </div>
+      <table class="hours fd">
+        <caption>Öffnungszeiten</caption>
+        <tbody>
+          <tr><th scope="row">Montag, Dienstag, Donnerstag, Freitag</th><td>9:00–13:00 und 14:30–18:30 Uhr</td></tr>
+          <tr><th scope="row">Mittwoch</th><td>9:00–13:00 Uhr</td></tr>
+          <tr><th scope="row">Samstag</th><td>9:00–13:00 Uhr</td></tr>
+          <tr><th scope="row">Sonntag</th><td>geschlossen</td></tr>
+        </tbody>
+      </table>
+      <p class="hours-note small">Laut Verzeichniseinträgen – bitte vor dem Besuch telefonisch bestätigen.</p>
+    </div>
+    <div class="bs-r">
+      <div class="form-box" id="anfrage" style="scroll-margin-top:calc(var(--hh) + 24px)">
+        <h3 class="h3">Beratung anfragen</h3>
+        <form id="form" novalidate>
+          <div class="sum" id="sum" role="alert" tabindex="-1" hidden></div>
+          <div class="fld"><label for="f-name">Name <span class="req">(Pflicht)</span></label><input type="text" id="f-name" name="name" autocomplete="name" aria-required="true"><p class="err" id="e-name" hidden></p></div>
+          <div class="fld"><label for="f-kontakt">E-Mail oder Telefon <span class="req">(Pflicht)</span></label><input type="text" id="f-kontakt" name="kontakt" autocomplete="off" aria-required="true"><p class="err" id="e-kontakt" hidden></p></div>
+          <div class="fld"><fieldset class="fgrp" id="f-anlass" aria-required="true"><legend>Anlass <span class="req">(Pflicht)</span></legend>
+            <label class="rad"><input type="radio" name="anlass" value="verlobungsring">Verlobungsring</label>
+            <label class="rad"><input type="radio" name="anlass" value="trauringe">Trauringe</label>
+            <label class="rad"><input type="radio" name="anlass" value="anfertigung">Anfertigung nach eigener Idee</label>
+            <label class="rad"><input type="radio" name="anlass" value="umarbeitung">Umarbeitung eines Erbstücks</label>
+            <label class="rad"><input type="radio" name="anlass" value="reparatur">Reparatur oder Pflege</label>
+            <label class="rad"><input type="radio" name="anlass" value="anderes">Etwas anderes</label>
+          </fieldset><p class="err" id="e-anlass" hidden></p></div>
+          <div class="fld"><label for="f-zeit">Wunschzeitraum <span class="req">(optional)</span></label><select id="f-zeit" name="zeit"><option value="">Keine Angabe</option><option>Vormittag</option><option>Nachmittag</option><option>egal</option></select></div>
+          <div class="fld"><label for="f-msg">Nachricht <span class="req">(optional)</span></label><textarea id="f-msg" name="nachricht" maxlength="2000" rows="4"></textarea><span class="cnt small" id="cnt" aria-hidden="true">0 / 2000</span></div>
+          <div class="hp" aria-hidden="true"><label>Webseite<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="fld"><div class="chk"><input type="checkbox" id="f-consent" name="consent" aria-required="true"><label for="f-consent">Ich willige ein, dass meine Angaben zur Beantwortung meiner Anfrage verarbeitet werden. Es gilt die Datenschutzerklärung (Platzhalter). <span class="req">(Pflicht)</span></label></div><p class="err" id="e-consent" hidden></p><button type="button" class="tl" data-info="Datenschutz">Datenschutzerklärung ansehen</button></div>
+          <button type="submit" class="btn"><span>Anfrage senden</span><span class="ar" aria-hidden="true">→</span></button>
+        </form>
+        <div class="done" id="done" role="status" tabindex="-1" hidden>
+          <h3 class="h3">Danke für Ihr Interesse.</h3>
+          <p><strong>Demo-Hinweis:</strong> Ihre Anfrage wurde nicht versendet. In der fertigen Website geht sie direkt an die Goldschmiede Kurth; Sie erhalten eine Eingangsbestätigung.</p>
+          <p id="doneSum"></p>
+          <button type="button" class="tl" id="again">Neue Anfrage</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft field">
+  <div class="wrap">
+    <span class="ft-mark" aria-hidden="true">Kurth</span>
+    <div class="g12 ft-g">
+      <div><p class="small" style="color:var(--muted)">Goldschmiede Toni Kurth</p><address><p>Rochusstraße 226<br>53123 Bonn-Duisdorf</p><p><a class="tl" href="tel:+49228628546">0228 62 85 46</a></p></address></div>
+      <div class="ft-links"><button class="tl" type="button" data-info="Impressum">Impressum</button><button class="tl" type="button" data-info="Datenschutz">Datenschutz</button></div>
+      <div><p class="small muted">Fotos: Unsplash, illustrative Beispiele – keine Arbeiten der Goldschmiede Kurth</p></div>
+    </div>
+    <p class="ft-demo small">Private Demo von SVBC Media · nicht öffentlich</p>
+  </div>
+</footer>
+
+<dialog class="dlg" id="detail" aria-labelledby="dTitle" data-lenis-prevent>
+  <div class="dlg-bar"><button class="tl" type="button" id="dClose">Schließen</button></div>
+  <div class="dlg-in">
+    <figure class="dlg-img"><img id="dImg" alt="" width="1600" height="1600"><figcaption class="cap">Beispielfoto · Unsplash</figcaption></figure>
+    <div class="dlg-txt">
+      <h2 class="h3" id="dTitle"></h2>
+      <p id="dDesc"></p>
+      <p class="small muted">Beispielfoto · Unsplash. Kein Werk der Goldschmiede Kurth.</p>
+      <p><button class="tl" type="button" id="dCta">Zu diesem Stück beraten lassen</button></p>
+      <div class="dlg-nav"><button class="tl" type="button" id="dPrev">Zurück</button><button class="tl" type="button" id="dNext">Weiter</button></div>
+    </div>
+  </div>
+</dialog>
+<dialog class="info" id="info" aria-labelledby="infoT" data-lenis-prevent>
+  <h2 class="h3" id="infoT">Hinweis</h2>
+  <p style="margin-top:16px">Platzhalter – wird mit dem Inhaber erstellt.</p>
+  <p style="margin-top:20px"><button class="tl" type="button" data-close>Schließen</button></p>
+</dialog>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const root=document.documentElement;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const G=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';
+  let lenis=null,pinST=null;
+  window.__init=1;
+  if(G)gsap.registerPlugin(ScrollTrigger);
+  const hdr=$('.hdr'),hh=()=>hdr.offsetHeight;
+
+  /* scroll progress */
+  const bar=$('.prog i');let tick=false;
+  const upd=()=>{tick=false;const h=root.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,scrollY/h)):0)+')'};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+  addEventListener('resize',upd);upd();
+
+  /* header state */
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([e])=>hdr.classList.toggle('is-solid',!e.isIntersecting),{rootMargin:'-'+hh()+'px 0px 0px 0px'}).observe($('.hero'));
+    const links=$$('.nav a[href^="#"]');
+    const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+    ['atelier','schmuck','momente','handwerk','besuch'].forEach(id=>so.observe(document.getElementById(id)));
+  }else hdr.classList.add('is-solid');
+
+  /* scrolling helpers */
+  const scrollToEl=el=>{
+    let y=el.id==='top'?0:el.getBoundingClientRect().top+scrollY-hh();
+    if(el.id==='schmuck'&&pinST)y=pinST.start;
+    y=Math.max(0,y);
+    if(lenis)lenis.scrollTo(y,{duration:1.4});else scrollTo({top:y,behavior:reduced?'auto':'smooth'});
+  };
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');if(!a)return;
+    const id=a.getAttribute('href').slice(1),t=id&&document.getElementById(id);
+    if(!t)return;e.preventDefault();scrollToEl(t);
+  });
+
+  /* lenis */
+  if(!reduced&&typeof Lenis!=='undefined'&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    lenis=new Lenis({lerp:.1,smoothWheel:true});
+    if(G){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+    else{const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}
+  }
+
+  /* menu */
+  const mb=$('.menu-btn'),menu=$('#menu');
+  const setMenu=o=>{
+    menu.classList.toggle('open',o);menu.inert=!o;mb.setAttribute('aria-expanded',o);mb.textContent=o?'Schließen':'Menü';
+    root.classList.toggle('menu-open',o);if(lenis)o?lenis.stop():lenis.start();if(o)$('a',menu).focus();
+  };
+  mb.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+  $$('a',menu).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  document.addEventListener('keydown',e=>{
+    if(!menu.classList.contains('open'))return;
+    if(e.key==='Escape'){setMenu(false);mb.focus()}
+    if(e.key==='Tab'){
+      const f=[mb,...$$('a',menu)],i=f.indexOf(document.activeElement);
+      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}
+      else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}
+    }
+  });
+  addEventListener('resize',()=>{if(innerWidth>=900&&menu.classList.contains('open'))setMenu(false)});
+
+  /* heading masks */
+  $$('[data-split]').forEach(h=>{
+    const words=h.textContent.trim().split(/\s+/);h.textContent='';h.classList.add('split');
+    words.forEach((w,i)=>{
+      const m=document.createElement('span');m.className='w';m.style.setProperty('--i',i);
+      const s=document.createElement('span');s.textContent=w;m.append(s);h.append(m);
+      if(i<words.length-1)h.append(' ');
+    });
+  });
+
+  /* reveals (class toggles, CSS transitions) */
+  const revs=$$('.split,.rv,.fd');
+  if(reduced||!('IntersectionObserver' in window))revs.forEach(el=>el.classList.add('is-in'));
+  else{
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+    revs.forEach(el=>io.observe(el));
+  }
+
+  /* gallery: pin on desktop with GSAP, native otherwise */
+  const sw=$('#schmuck'),track=$('#track'),items=$$('.it',track);
+  const step=d=>track.scrollBy({left:d*track.clientWidth*.8,behavior:reduced?'auto':'smooth'});
+  $('#sw-prev').addEventListener('click',()=>step(-1));
+  $('#sw-next').addEventListener('click',()=>step(1));
+  track.addEventListener('keydown',e=>{
+    if(sw.classList.contains('is-pinned'))return;
+    if(e.key==='ArrowRight'){e.preventDefault();step(1)}
+    if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
+  });
+  if(G&&!reduced){
+    gsap.matchMedia().add('(min-width:900px)',()=>{
+      sw.classList.add('is-pinned');track.scrollLeft=0;
+      const dist=()=>Math.max(0,track.offsetWidth-$('.sw-wrap').clientWidth);
+      const tw=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:sw,start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
+      pinST=tw.scrollTrigger;
+      return()=>{sw.classList.remove('is-pinned');pinST=null};
+    });
+  }
+
+  /* parallax (after pin so spacers are accounted for) */
+  if(G&&!reduced){
+    gsap.to('.hero-par',{yPercent:7,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+    $$('[data-par]').forEach(el=>{
+      const d=parseFloat(el.dataset.par);
+      gsap.fromTo($('.par',el),{yPercent:-6*d},{yPercent:6*d,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}});
+    });
+    addEventListener('load',()=>ScrollTrigger.refresh());
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ScrollTrigger.refresh());
+  }
+
+  /* form helpers */
+  const form=$('#form'),radios=$$('input[name=anlass]');
+  const setAnlass=v=>{const r=radios.find(x=>x.value===v);if(r){r.checked=true;clearErr('anlass')}};
+  const goToForm=()=>{scrollToEl($('#anfrage'));setTimeout(()=>$('#f-name').focus({preventScroll:true}),lenis?900:400)};
+
+  /* dialogs */
+  const dlg=$('#detail'),dImg=$('#dImg');let cur=0,opener=null,toForm=false;
+  const fill=i=>{
+    cur=(i+items.length)%items.length;const b=items[cur],im=$('img',b),n=b.dataset.img;
+    dImg.src='img/'+n+'-1600.webp';dImg.srcset='img/'+n+'-800.webp 800w, img/'+n+'-1600.webp 1600w';
+    dImg.sizes='(min-width:900px) 55vw, 92vw';dImg.width=im.getAttribute('width');dImg.height=im.getAttribute('height');dImg.alt=im.alt;
+    $('#dTitle').textContent=b.dataset.title;$('#dDesc').textContent=b.dataset.desc;
+  };
+  const openDlg=(d,from)=>{opener=from;if(lenis)lenis.stop();d.showModal()};
+  const onClose=()=>{if(lenis&&!root.classList.contains('menu-open'))lenis.start();if(!toForm&&opener)opener.focus({preventScroll:true});toForm=false};
+  items.forEach((b,i)=>b.addEventListener('click',()=>{fill(i);openDlg(dlg,b)}));
+  $('#dPrev').addEventListener('click',()=>fill(cur-1));
+  $('#dNext').addEventListener('click',()=>fill(cur+1));
+  $('#dClose').addEventListener('click',()=>dlg.close());
+  $('#dCta').addEventListener('click',()=>{toForm=true;const v=items[cur].dataset.anlass;dlg.close();setAnlass(v);goToForm()});
+  dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();fill(cur-1)}if(e.key==='ArrowRight'){e.preventDefault();fill(cur+1)}});
+  const info=$('#info');
+  $$('[data-info]').forEach(b=>b.addEventListener('click',()=>{$('#infoT').textContent=b.dataset.info;openDlg(info,b)}));
+  $$('[data-close]').forEach(b=>b.addEventListener('click',()=>info.close()));
+  [dlg,info].forEach(d=>{d.addEventListener('close',onClose);d.addEventListener('click',e=>{if(e.target===d)d.close()})});
+
+  /* tabs */
+  const tabs=$$('[role=tab]'),panels=$$('[role=tabpanel]'),mimgs=$$('.mo-stage img'),moCta=$('#moCta');
+  const selTab=(i,focus)=>{
+    tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[j].hidden=!on;mimgs[j].classList.toggle('on',on)});
+    moCta.dataset.anlass=tabs[i].dataset.anlass;if(focus)tabs[i].focus();
+  };
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>selTab(i));
+    t.addEventListener('keydown',e=>{
+      const k=e.key,n=tabs.length;let j=null;
+      if(k==='ArrowDown'||k==='ArrowRight')j=(i+1)%n;else if(k==='ArrowUp'||k==='ArrowLeft')j=(i-1+n)%n;else if(k==='Home')j=0;else if(k==='End')j=n-1;
+      if(j!==null){e.preventDefault();selTab(j,true)}
+    });
+  });
+  moCta.addEventListener('click',()=>setAnlass(moCta.dataset.anlass));
+
+  /* handwerk stations */
+  const sts=$$('.hw-st'),him=$$('.hw-frame img');
+  if('IntersectionObserver' in window){
+    let hwCur=-1,hwTick=false;
+    const hwSet=()=>{hwTick=false;const mid=innerHeight*.55;let i=0;sts.forEach((s,j)=>{if(s.getBoundingClientRect().top<mid)i=j});if(i===hwCur)return;hwCur=i;sts.forEach((s,j)=>s.classList.toggle('on',i===j));him.forEach((m,j)=>m.classList.toggle('on',i===j))};
+    addEventListener('scroll',()=>{if(!hwTick){hwTick=true;requestAnimationFrame(hwSet)}},{passive:true});hwSet();
+  }else sts.forEach(s=>s.classList.add('on'));
+
+  /* feingehalt */
+  const facts=$$('.fact'),fr=$$('input[name=fg]');
+  const showFact=v=>facts.forEach(f=>f.classList.toggle('on',f.dataset.v===v));
+  fr.forEach(r=>r.addEventListener('change',()=>showFact(r.value)));
+  showFact(fr.find(r=>r.checked).value);
+
+  /* form */
+  const t0=Date.now(),msg=$('#f-msg'),cnt=$('#cnt'),sum=$('#sum'),done=$('#done');
+  msg.addEventListener('input',()=>{cnt.textContent=msg.value.length+' / 2000'});
+  const fields={name:$('#f-name'),kontakt:$('#f-kontakt'),anlass:$('#f-anlass'),consent:$('#f-consent')};
+  function clearErr(k){const e=$('#e-'+k);if(!e)return;e.hidden=true;e.textContent='';const f=fields[k];f.removeAttribute('aria-invalid');f.removeAttribute('aria-describedby')}
+  Object.keys(fields).forEach(k=>{
+    const ev=k==='anlass'||k==='consent'?'change':'input';
+    fields[k].addEventListener(ev,()=>clearErr(k));
+  });
+  const isMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const isTel=v=>/^\+?[\d\s()\/.\-]{6,}$/.test(v)&&(v.match(/\d/g)||[]).length>=6;
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=form.elements,errs={};
+    const name=v.name.value.trim(),kon=v.kontakt.value.trim(),an=radios.find(r=>r.checked);
+    if(name.length<2)errs.name='Bitte geben Sie Ihren Namen an.';
+    if(!kon)errs.kontakt='Bitte nennen Sie eine E-Mail-Adresse oder Telefonnummer.';
+    else if(!isMail(kon)&&!isTel(kon))errs.kontakt='Das sieht weder nach einer E-Mail-Adresse noch nach einer Telefonnummer aus.';
+    if(!an)errs.anlass='Bitte wählen Sie einen Anlass.';
+    if(!v.consent.checked)errs.consent='Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.';
+    Object.keys(fields).forEach(clearErr);
+    const keys=Object.keys(errs);
+    if(keys.length){
+      keys.forEach(k=>{const el=$('#e-'+k);el.textContent=errs[k];el.hidden=false;fields[k].setAttribute('aria-invalid','true');fields[k].setAttribute('aria-describedby','e-'+k)});
+      sum.textContent='';
+      const h=document.createElement('p');h.className='h3';h.textContent='Bitte prüfen Sie Ihre Angaben';sum.append(h);
+      const ul=document.createElement('ul');
+      keys.forEach(k=>{const li=document.createElement('li'),a=document.createElement('a');a.href='#'+fields[k].id;a.textContent=errs[k];
+        a.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();const t=k==='anlass'?(radios[0]):fields[k];t.focus()});li.append(a);ul.append(li)});
+      sum.append(ul);sum.hidden=false;sum.focus();return;
+    }
+    sum.hidden=true;
+    const spam=v.website.value!==''||Date.now()-t0<3000;
+    const s=$('#doneSum');s.textContent='';
+    if(!spam){s.textContent='Ihre Angaben: '+name+' · '+an.parentElement.textContent.trim()+'.'}
+    form.hidden=true;done.hidden=false;done.focus();
+  });
+  $('#again').addEventListener('click',()=>{form.reset();cnt.textContent='0 / 2000';form.hidden=false;done.hidden=true;$('#f-name').focus()});
+});
+</script>
+</body>
+</html>
