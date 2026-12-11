@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Keban Imbiss & Bäckerei – Demo</title>
+<meta name="claude:search" content="Private Website-Demo für einen türkischen Imbiss mit Bäckerei in Bonn-Duisdorf. Besucher sehen Angebot, eine Speisekarte mit Kategorien, Bäckerei, Öffnungszeiten und Anfahrt. Dunkelrot, Creme und Tiefgrün mit großer Typografie und Food-Fotografie.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:light-dark(#F2E8D5,#15100D);
+  --tone:light-dark(#E6D7BC,#211915);
+  --ink:light-dark(#1C1410,#F2E8D5);
+  --ink-soft:light-dark(#4A3A30,#CDBFA8);
+  --field:light-dark(#7B1A14,#6A140F);
+  --on-field:light-dark(#F7EEDD,#F7EEDD);
+  --support:light-dark(#1E3A2B,#16291F);
+  --on-support:light-dark(#F2E8D5,#F2E8D5);
+  --accent:light-dark(#D9A441,#E2B154);
+  --gutter:clamp(16px,4vw,32px);
+  --section:clamp(80px,12vw,168px);
+  --hh:64px;
+  --bar:0px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --font:Archivo,"Helvetica Neue",Arial,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.55 var(--font);font-stretch:100%;padding-bottom:var(--bar);overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+section[id]{scroll-margin-top:var(--hh)}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--gutter)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:var(--gutter);top:-100px;z-index:100;background:var(--ink);color:var(--ground);padding:12px 16px;min-height:44px}
+.skip:focus{top:8px}
+
+/* type */
+.display{font-weight:880;font-stretch:112%;line-height:.92;letter-spacing:-.01em}
+h2{font-weight:880;font-stretch:100%;line-height:.95;letter-spacing:-.01em;font-size:clamp(40px,7vw,104px);text-wrap:balance}
+h3{font-weight:850;font-stretch:112%;line-height:1;letter-spacing:-.01em;font-size:28px}
+.lead{font-size:19px;line-height:1.5}
+.small{font-size:15px;line-height:1.45}
+.note{color:var(--ink-soft)}
+.cap{font-size:15px;line-height:1.3;color:var(--ink-soft);margin-top:8px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--field);color:var(--on-field);font:inherit;font-weight:700;font-size:17px;text-decoration:none;border:0;border-radius:0;cursor:pointer;touch-action:manipulation;transition:transform 200ms var(--ease)}
+.btn--inv{background:var(--on-field);color:var(--field)}
+.btn--tone{background:var(--tone);color:var(--ink)}
+.link{display:inline-flex;align-items:center;min-height:48px;font-weight:600;font-size:17px;text-underline-offset:5px;text-decoration-thickness:2px}
+@media (hover:hover){
+  .btn:hover{transform:translateY(-2px)}
+  .link:hover{text-decoration-thickness:4px}
+  .nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+  .tab:hover{border-bottom-color:var(--on-field)}
+}
+
+/* demo bar + header */
+.demo{background:var(--tone);padding:8px var(--gutter);font-size:15px;line-height:1.35}
+.demo p{max-width:1320px;margin-inline:auto}
+.top{position:sticky;top:0;z-index:50;background:var(--ground);height:var(--hh)}
+.top .wrap{height:100%;display:flex;align-items:center;gap:24px}
+.mark{display:flex;flex-direction:column;text-decoration:none;line-height:1.05}
+.mark b{font-weight:900;font-stretch:125%;font-size:28px;letter-spacing:-.01em;line-height:1}
+.mark span{font-size:15px;color:var(--ink-soft)}
+.nav{display:none;gap:8px;margin-left:auto;margin-right:16px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:600}
+.top .btn{margin-left:auto;min-height:44px;padding:0 20px}
+@media (min-width:720px){.nav{display:flex}.top .btn{margin-left:0}}
+
+/* hero */
+.hero{background:var(--field);color:var(--on-field);min-height:calc(92svh - var(--hh));overflow:hidden}
+.hero .wrap{display:grid;gap:32px 48px;padding-top:clamp(40px,6vw,72px);min-height:inherit;align-items:end}
+.hero-copy{align-self:start}
+.hero h1{font-size:clamp(40px,10.4vw,104px);white-space:nowrap}
+.line{display:block;overflow:hidden;padding-block:.06em;margin-block:-.06em}
+.line>span{display:block}
+.hero .lead{margin-top:28px;max-width:34ch}
+.hero .small{margin-top:12px;opacity:.9}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:28px}
+.status{margin-top:20px;font-weight:700;font-size:17px}
+.arch{position:relative;width:min(100%,420px);margin-left:auto;aspect-ratio:2/3;border-radius:50vw 50vw 0 0;overflow:hidden;background:var(--tone)}
+.arch img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover}
+.arch .tag{position:absolute;left:0;bottom:0;background:var(--ground);color:var(--ink);padding:6px 12px;font-size:15px;line-height:1.3}
+@media (min-width:900px){
+  .hero .wrap{grid-template-columns:7fr 5fr}
+  .hero h1{font-size:clamp(40px,6.4vw,100px)}
+  .arch{width:100%;max-width:none}
+}
+
+/* angebot */
+.angebot{padding-block:var(--section) 0}
+.angebot h2{max-width:14ch}
+.angebot .lead{margin-top:24px;max-width:40ch}
+.strip-head{display:flex;align-items:flex-end;gap:16px;margin-top:48px;margin-bottom:24px}
+.strip-ctl{display:flex;gap:8px;margin-left:auto}
+.strip-ctl .btn{min-width:48px;padding:0 16px}
+.strip{display:flex;align-items:flex-end;gap:clamp(20px,3vw,48px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter) 8px;scroll-padding-inline:var(--gutter);overscroll-behavior-x:contain}
+.strip>li{flex:none;scroll-snap-align:start}
+.strip .w1{width:min(84vw,560px)}
+.strip .w2{width:min(66vw,340px)}
+.strip .w3{width:min(70vw,400px)}
+.strip .w4{width:min(86vw,620px)}
+.strip .w5{width:min(78vw,480px)}
+.strip img{width:100%;height:auto}
+.strip h3{margin-top:16px}
+.strip p.t{margin-top:6px;max-width:30ch}
+.angebot-end{padding-bottom:var(--section)}
+
+/* karte */
+.karte{background:var(--field);color:var(--on-field);padding-block:var(--section)}
+.karte .cap,.karte .note{color:var(--on-field)}
+.tabs{position:sticky;top:var(--hh);z-index:20;background:var(--field);display:flex;gap:4px;overflow-x:auto;margin-top:40px;scrollbar-width:none;padding-top:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:48px;padding:0 16px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--on-field);font:inherit;font-weight:700;font-size:19px;cursor:pointer;touch-action:manipulation}
+.tab[aria-selected=true]{border-bottom-color:var(--accent)}
+.panels{margin-top:24px;min-height:260px;touch-action:pan-y}
+.panel{transition:opacity 200ms var(--ease),transform 200ms var(--ease)}
+.panel[hidden]{display:none!important}
+.panel.pre{opacity:0;transform:translateY(12px)}
+.panel.out{opacity:0;transform:translateY(-12px)}
+.row{display:grid;gap:8px 32px;padding-block:28px}
+.row h3{font-size:clamp(28px,4vw,56px)}
+.row p{max-width:44ch}
+.price{white-space:nowrap;font-weight:600}
+@media (min-width:720px){.row{grid-template-columns:1fr auto;align-items:start}}
+.pimg{margin:16px 0 0}.pimg img{display:block;width:100%;aspect-ratio:3/2;height:auto;object-fit:cover}
+@media (min-width:720px){.panel{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}.pimg{margin:28px 0 0}.pimg img{aspect-ratio:4/5}}
+.karte-foot .btn{white-space:normal}.nw{white-space:nowrap}
+.karte-foot{margin-top:40px;display:grid;gap:24px;max-width:56ch}
+
+/* galerie */
+.gal-item{display:grid;gap:20px;padding:48px var(--gutter) 0;max-width:1320px;margin-inline:auto}
+.gal-fig{grid-row:1;display:flex;flex-direction:column}
+.gal-fig img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.gal-word{grid-row:2;overflow:hidden;padding-block:.08em;margin-block:-.08em;font-size:clamp(32px,9vw,64px);font-stretch:100%;font-weight:900;white-space:nowrap}
+.gal-word span{display:block}
+.gal-meta{display:none}
+.gal-note{padding:16px var(--gutter) 0;max-width:1320px;margin-inline:auto}
+@media (min-width:720px){
+  .gal-item{grid-template-columns:6fr 6fr;align-items:center}
+  .gal-word{grid-column:1;grid-row:1;font-size:clamp(40px,4.6vw,76px)}
+  .gal-fig{grid-column:2;grid-row:1}
+}
+.js-anim .gal-stage{position:relative;height:100svh;overflow:hidden;background:var(--ground)}
+.js-anim .gal-item{position:absolute;inset:var(--hh) 0 var(--bar) 0;padding-block:16px;grid-template-rows:minmax(0,1fr) auto;align-items:stretch}
+.js-anim .gal-fig{min-height:0}
+.js-anim .gal-fig img{flex:1;min-height:0;height:100%;aspect-ratio:auto}
+.js-anim .gal-word{align-self:end;margin-bottom:56px}
+.js-anim .gal-meta{display:block;position:absolute;left:var(--gutter);bottom:calc(var(--bar) + 16px);z-index:2;font-weight:600;background:var(--ground);padding-right:12px}
+@media (min-width:720px){
+  .js-anim .gal-item{grid-template-rows:minmax(0,1fr)}
+  .js-anim .gal-word{align-self:center;padding-bottom:.08em}
+  .js-anim .gal-meta{left:max(var(--gutter),calc((100vw - 1320px)/2 + var(--gutter)))}
+}
+
+/* bäckerei */
+.bak{background:var(--support);color:var(--on-support);padding-block:var(--section);overflow:hidden}
+.bak .cap{color:var(--on-support)}
+.bw{display:block;width:max-content;font-size:clamp(48px,13vw,200px);font-weight:900;font-stretch:108%;line-height:.92;letter-spacing:-.01em;padding-inline:var(--gutter)}
+.bw+.bw{margin-left:auto;margin-top:.1em}
+.bak-grid{display:grid;gap:48px;margin-top:40px}
+.bak h2{max-width:none}
+.bak .lead{max-width:36ch}
+.bak-imgs{display:flex;align-items:flex-start;gap:clamp(16px,3vw,40px)}
+.bak-imgs .a{flex:0 0 62%}
+.bak-imgs .a .arch{width:100%;aspect-ratio:3/4}
+.bak-imgs .b{flex:1;margin-top:20%}
+.bak-imgs .b img{width:100%;height:auto}
+.bak .arch img{top:0;height:100%}
+.bak .arch .tag{display:none}
+@media (min-width:900px){.bak-grid{grid-template-columns:5fr 7fr;align-items:end}}
+
+/* kontakt */
+.kontakt{background:var(--tone);padding-block:var(--section)}
+.kontakt .wrap{display:grid;gap:56px}
+.addr{font-size:clamp(30px,3.6vw,52px);font-weight:880;font-stretch:100%;line-height:1;letter-spacing:-.01em}
+.kontakt .link{margin-top:8px}
+.kontakt p+p,.kontakt .lead+p{margin-top:16px}
+.tel{font-size:28px;font-weight:800;font-stretch:112%;line-height:1.2;margin-top:32px;display:block}
+.hours{margin-top:24px}
+.hours li{display:grid;grid-template-columns:11ch 1fr;gap:16px;padding-block:8px;font-size:19px}
+.hours li b{font-weight:600}
+.hours li.today{font-weight:800}
+.hours li.today span{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:6px}
+.kontakt .status{margin-top:0;font-size:19px}
+@media (min-width:900px){.kontakt .wrap{grid-template-columns:1fr 1fr;gap:96px}}
+
+/* footer */
+footer{background:var(--support);color:var(--on-support);padding-block:64px}
+footer b{display:block;font-weight:900;font-stretch:125%;font-size:clamp(40px,8vw,96px);line-height:1;letter-spacing:-.01em}
+footer p{margin-top:20px;max-width:60ch}
+
+/* mobile bar */
+.bar{display:none}
+@media (max-width:719.98px){
+  :root{--bar:calc(72px + env(safe-area-inset-bottom))}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;padding:12px var(--gutter) calc(12px + env(safe-area-inset-bottom));background:var(--ground);border-top:1px solid var(--tone)}
+  .bar .btn{flex:1}
+  .bak-imgs .a{flex-basis:58%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.panel{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+<div class="demo"><p>Private Verkaufsdemo von SVBC Media · Fotos sind Symbolbilder · keine echten Bestellungen</p></div>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Keban Imbiss und Bäckerei, nach oben"><b>Keban</b><span>Imbiss &amp; Bäckerei · Duisdorf</span></a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#angebot">Angebot</a><a href="#karte">Speisekarte</a><a href="#baeckerei">Bäckerei</a><a href="#anfahrt">Anfahrt</a>
+    </nav>
+    <a class="btn" href="tel:+4915906648779">Anrufen</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1 id="h1" class="display"><span class="line"><span>Vom Spieß.</span></span><span class="line"><span>Aus dem Ofen.</span></span></h1>
+      <div class="hero-rest">
+        <p class="lead">Imbiss und Bäckerei unter einer Adresse: Im Burgacker 16 in Bonn-Duisdorf. Täglich von 8 bis 23 Uhr.</p>
+        <p class="small">Öffnungszeiten laut Online-Profil</p>
+        <p class="status" data-status aria-live="polite">Täglich 8–23 Uhr</p>
+        <div class="hero-actions">
+          <a class="btn btn--inv" href="tel:+4915906648779">Anrufen und vorbestellen</a>
+          <a class="link" href="#karte">Zur Speisekarte</a>
+        </div>
+      </div>
+    </div>
+    <figure class="arch hero-arch">
+      <img src="img/hero-spiess.jpg" width="1000" height="1500" alt="Symbolbild: Dönerspieß" fetchpriority="high">
+      <figcaption class="tag">Symbolbild</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="angebot" id="angebot" aria-labelledby="h-angebot">
+  <div class="wrap">
+    <h2 id="h-angebot">Was es bei Keban gibt</h2>
+    <p class="lead">Spieß, Tagesgericht, Pizza und Bäckerei: das Angebot im Überblick.</p>
+    <div class="strip-head">
+      <span class="small note">Seitlich wischen oder blättern</span>
+      <div class="strip-ctl">
+        <button class="btn btn--tone" type="button" data-dir="-1" aria-controls="strip">Zurück</button>
+        <button class="btn btn--tone" type="button" data-dir="1" aria-controls="strip">Weiter</button>
+      </div>
+    </div>
+  </div>
+  <ul class="strip" id="strip" tabindex="0" aria-label="Angebot, mit Pfeiltasten blättern">
+    <li class="w1"><img src="img/duerum.jpg" width="1200" height="800" loading="lazy" alt="Symbolbild: Döner"><h3>Döner</h3><p class="t">Vom Drehspieß.</p><p class="cap">Symbolbild</p></li>
+    <li class="w2"><img src="img/doener-teller.jpg" width="1200" height="1258" loading="lazy" alt="Symbolbild: Gericht auf dunklem Teller"><h3>Tagesgerichte</h3><p class="t">Wechseln täglich. Was heute dran ist, steht an der Theke.</p><p class="cap">Symbolbild</p></li>
+    <li class="w3"><img src="img/pizza-2.jpg" width="1200" height="1450" loading="lazy" alt="Symbolbild: Pizza"><h3>Pizza</h3><p class="t">Aus dem Ofen.</p><p class="cap">Symbolbild</p></li>
+    <li class="w4"><img src="img/brot-korb.jpg" width="1200" height="675" loading="lazy" alt="Symbolbild: Korb mit Brot"><h3>Fladenbrot</h3><p class="t">Frisch, aus dem eigenen Bäckereiteil.</p><p class="cap">Symbolbild</p></li>
+    <li class="w5"><img src="img/theke.jpg" width="1200" height="893" loading="lazy" alt="Symbolbild: Bäckereitheke"><h3>Sesamringe</h3><p class="t">Aus der Bäckerei.</p><p class="cap">Symbolbild</p></li>
+  </ul>
+  <div class="angebot-end"></div>
+</section>
+
+<section class="karte" id="karte" aria-labelledby="h-karte">
+  <div class="wrap">
+    <h2 id="h-karte">Speisekarte</h2>
+    <div class="tabs" role="tablist" aria-label="Kategorien">
+      <button class="tab" role="tab" id="tab-0" aria-selected="true" aria-controls="panel-0" tabindex="0">Vom Spieß</button>
+      <button class="tab" role="tab" id="tab-1" aria-selected="false" aria-controls="panel-1" tabindex="-1">Tagesgericht</button>
+      <button class="tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">Aus dem Ofen</button>
+      <button class="tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">Bäckerei</button>
+    </div>
+    <div class="panels">
+      <div class="panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+        <div class="rows">
+        <div class="row"><div><h3>Döner</h3><p>Vom Drehspieß</p></div><p class="price">Preis an der Theke</p></div>
+        </div>
+        <figure class="pimg"><img src="img/doener-brot.jpg" width="1200" height="800" loading="lazy" alt="Symbolbild: Döner im Brot"><figcaption class="cap">Symbolbild</figcaption></figure>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
+        <div class="rows">
+        <div class="row"><div><h3>Tagesgericht</h3><p>Wechselt täglich, aktuelles Gericht an der Theke oder telefonisch erfragen</p></div><p class="price">Preis an der Theke</p></div>
+        </div>
+        <figure class="pimg"><img src="img/doener-teller.jpg" width="1200" height="1258" loading="lazy" alt="Symbolbild: Tellergericht"><figcaption class="cap">Symbolbild</figcaption></figure>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+        <div class="rows">
+        <div class="row"><div><h3>Pizza</h3><p>Sorten an der Theke</p></div><p class="price">Preis an der Theke</p></div>
+        </div>
+        <figure class="pimg"><img src="img/pizza.jpg" width="1200" height="800" loading="lazy" alt="Symbolbild: Pizza"><figcaption class="cap">Symbolbild</figcaption></figure>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+        <div class="rows">
+        <div class="row"><div><h3>Fladenbrot</h3><p>Frisch</p></div><p class="price">Preis an der Theke</p></div>
+        <div class="row"><div><h3>Sesamringe</h3></div><p class="price">Preis an der Theke</p></div>
+        </div>
+        <figure class="pimg"><img src="img/brot-korb.jpg" width="1200" height="675" loading="lazy" alt="Symbolbild: Brote"><figcaption class="cap">Symbolbild</figcaption></figure>
+      </div>
+    </div>
+    <div class="karte-foot">
+      <p class="note">Für diese Demo wurden nur öffentlich belegte Gerichte übernommen. Aktuelle Preise und die vollständige Karte ergänzt Keban selbst.</p>
+      <div><a class="btn btn--inv" href="tel:+4915906648779">Bestellung telefonisch: <span class="nw">0159 06648779</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="gal" id="galerie" aria-labelledby="h-gal">
+  <h2 id="h-gal" class="sr-only">Galerie</h2>
+  <div class="gal-stage">
+    <div class="gal-item">
+      <figure class="gal-fig"><img src="img/doener-wrap.jpg" width="1200" height="795" loading="lazy" alt="Symbolbild: gerollter Döner"><figcaption class="cap">Symbolbild</figcaption></figure>
+      <h3 class="gal-word"><span>Mittags.</span></h3>
+    </div>
+    <div class="gal-item">
+      <figure class="gal-fig"><img src="img/spiesse.jpg" width="1200" height="1600" loading="lazy" alt="Symbolbild: Fleischspieße"><figcaption class="cap">Symbolbild</figcaption></figure>
+      <h3 class="gal-word"><span>Abends.</span></h3>
+    </div>
+    <div class="gal-item">
+      <figure class="gal-fig"><img src="img/doener-brot.jpg" width="1200" height="800" loading="lazy" alt="Symbolbild: Döner im Brot"><figcaption class="cap">Symbolbild</figcaption></figure>
+      <h3 class="gal-word"><span>Zum Mitnehmen.</span></h3>
+    </div>
+    <div class="gal-item">
+      <figure class="gal-fig"><img src="img/tisch.jpg" width="1200" height="800" loading="lazy" alt="Symbolbild: gedeckter Tisch von oben"><figcaption class="cap">Symbolbild</figcaption></figure>
+      <h3 class="gal-word"><span>Draußen sitzen.</span></h3>
+    </div>
+    <p class="gal-meta small" aria-hidden="true"><span data-count>1 / 4</span> · Symbolbilder</p>
+  </div>
+</section>
+
+<section class="bak" id="baeckerei" aria-labelledby="h-bak">
+  <span class="bw" data-bw="1" aria-hidden="true">Fladenbrot</span>
+  <span class="bw" data-bw="-1" aria-hidden="true">Sesamringe</span>
+  <div class="wrap"><h2 id="h-bak" style="margin-top:clamp(56px,8vw,112px)">Die Bäckerei im selben Laden</h2></div>
+  <div class="wrap bak-grid">
+    <div>
+      <p class="lead">Neben dem Imbiss gibt es bei Keban frisches Fladenbrot und Sesamringe. Was es heute gibt, sehen Sie direkt an der Theke.</p>
+    </div>
+    <div class="bak-imgs">
+      <figure class="a"><div class="arch"><img src="img/theke.jpg" width="1200" height="893" loading="lazy" alt="Symbolbild: Bäckereitheke"></div><figcaption class="cap">Symbolbild</figcaption></figure>
+      <figure class="b"><img src="img/tee.jpg" width="1000" height="1500" loading="lazy" alt="Symbolbild: türkisches Teeglas"><figcaption class="cap">Symbolbild</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="kontakt" id="anfahrt" aria-labelledby="h-anf">
+  <div class="wrap">
+    <div>
+      <h2 id="h-anf" class="sr-only">Kontakt und Anfahrt</h2>
+      <p class="addr">Im Burgacker 16<br>53123 Bonn-Duisdorf</p>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Keban+Imbiss+B%C3%A4ckerei+Im+Burgacker+16+53123+Bonn" target="_blank" rel="noopener">Route planen</a>
+      <a class="tel" href="tel:+4915906648779">0159 06648779</a>
+      <p class="lead" style="margin-top:32px;max-width:36ch">Bestellen: telefonisch vorbestellen und abholen oder vor Ort essen. Online-Bestellung ist in dieser Demo nicht aktiv.</p>
+    </div>
+    <div>
+      <p class="status" data-status aria-live="polite">Täglich 8–23 Uhr</p>
+      <ul class="hours" aria-label="Öffnungszeiten">
+        <li data-day="Montag"><b>Montag</b><span>8–23 Uhr</span></li>
+        <li data-day="Dienstag"><b>Dienstag</b><span>8–23 Uhr</span></li>
+        <li data-day="Mittwoch"><b>Mittwoch</b><span>8–23 Uhr</span></li>
+        <li data-day="Donnerstag"><b>Donnerstag</b><span>8–23 Uhr</span></li>
+        <li data-day="Freitag"><b>Freitag</b><span>8–23 Uhr</span></li>
+        <li data-day="Samstag"><b>Samstag</b><span>8–23 Uhr</span></li>
+        <li data-day="Sonntag"><b>Sonntag</b><span>8–23 Uhr</span></li>
+      </ul>
+      <p class="small note" style="margin-top:16px">Zeiten laut Online-Profil des Betriebs, vor Livegang zu bestätigen.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Keban</b>
+    <p>Private Verkaufsdemo von SVBC Media. Nicht öffentlich. Alle Fotos: Unsplash, Symbolbilder, keine Aufnahmen aus dem Betrieb.</p>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn" href="tel:+4915906648779">Anrufen</a>
+  <a class="btn btn--tone" href="#karte">Speisekarte</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // open status (Europe/Berlin)
+  const berlin = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', weekday: 'long', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    return { day: p.weekday, min: (+p.hour) * 60 + (+p.minute) };
+  };
+  const renderStatus = () => {
+    try {
+      const { day, min } = berlin();
+      const open = min >= 480 && min < 1380;
+      const txt = open ? 'Gerade geöffnet · bis 23 Uhr' : (min < 480 ? 'Gerade geschlossen · öffnet um 8 Uhr' : 'Gerade geschlossen · öffnet morgen um 8 Uhr');
+      $$('[data-status]').forEach(el => { el.textContent = txt; });
+      $$('.hours li').forEach(li => li.classList.toggle('today', li.dataset.day === day));
+    } catch (e) { /* Text bleibt statisch */ }
+  };
+  renderStatus();
+  setInterval(renderStatus, 60000);
+
+  // tabs
+  const tabs = $$('.tab'), panels = $$('.panel'), panelBox = $('.panels');
+  let current = 0, busy = null;
+  const select = (i, focus, instant) => {
+    i = (i + tabs.length) % tabs.length;
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+    if (focus) tabs[i].focus();
+    if (i === current) return;
+    try { localStorage.setItem('keban-tab', i); } catch (e) {}
+    const from = panels[current], to = panels[i];
+    current = i;
+    clearTimeout(busy);
+    panels.forEach(p => { if (p !== from && p !== to) p.hidden = true; });
+    if (instant || reduced) { from.hidden = true; to.hidden = false; return; }
+    from.classList.add('out');
+    busy = setTimeout(() => {
+      from.hidden = true; from.classList.remove('out');
+      to.classList.add('pre'); to.hidden = false;
+      void to.offsetWidth;
+      to.classList.remove('pre');
+    }, 120);
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i));
+    t.addEventListener('keydown', e => {
+      const k = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (k === undefined) return;
+      e.preventDefault(); select(k, true);
+    });
+  });
+  let sx = 0, sy = 0;
+  panelBox.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  panelBox.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      const n = current + (dx < 0 ? 1 : -1);
+      if (n >= 0 && n < tabs.length) select(n);
+    }
+  }, { passive: true });
+  try { const s = +localStorage.getItem('keban-tab'); if (s > 0 && s < tabs.length) select(s, false, true); } catch (e) {}
+
+  // strip
+  const strip = $('#strip');
+  const stepBy = dir => {
+    const li = $('li', strip);
+    strip.scrollBy({ left: dir * (li.offsetWidth + 32), behavior: reduced ? 'auto' : 'smooth' });
+  };
+  $$('[data-dir]').forEach(b => b.addEventListener('click', () => stepBy(+b.dataset.dir)));
+  strip.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); stepBy(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stepBy(-1); }
+  });
+
+  // motion
+  const init = () => {
+    if (!(window.gsap && window.ScrollTrigger) || reduced) return;
+    gsap.registerPlugin(ScrollTrigger);
+    document.documentElement.classList.add('js-anim');
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      // hero reveal
+      const tl = gsap.timeline();
+      tl.fromTo('.hero-arch', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.inOut', clearProps: 'clipPath' }, 0)
+        .fromTo('.hero-arch img', { scale: 1.15 }, { scale: 1, duration: 1.4, ease: 'power2.out' }, 0)
+        .fromTo('.hero .line>span', { yPercent: 105 }, { yPercent: 0, duration: .9, ease: 'power3.out', stagger: .14 }, .2)
+        .fromTo('.hero-rest', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .7, ease: 'power2.out' }, .7);
+      gsap.fromTo('.hero-arch img', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+      // angebot heading: words slide in
+      const h = $('#h-angebot');
+      h.setAttribute('aria-label', h.textContent);
+      h.innerHTML = h.textContent.split(' ').map(w => `<span class="line" style="display:inline-block;vertical-align:top" aria-hidden="true"><span>${w}</span></span>`).join(' ');
+      gsap.fromTo('#h-angebot .line>span', { yPercent: 105 }, { yPercent: 0, duration: .8, ease: 'power3.out', stagger: .07, scrollTrigger: { trigger: h, start: 'top 85%', once: true } });
+
+      // gallery pin
+      const items = $$('.gal-item'), n = items.length, count = $('[data-count]');
+      const figs = items.map(i => $('.gal-fig', i)), words = items.map(i => $('.gal-word span', i));
+      gsap.set(figs.slice(1), { opacity: 0 });
+      gsap.set(words.slice(1), { yPercent: 130 });
+      const g = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
+        trigger: '.gal-stage', pin: true, start: 'top top', end: '+=' + (n - 1) * 100 + '%', scrub: .4, anticipatePin: 1,
+        onUpdate: s => { count.textContent = (Math.min(n - 1, Math.round(s.progress * (n - 1))) + 1) + ' / ' + n; }
+      } });
+      for (let i = 1; i < n; i++) {
+        const t = i - 1;
+        g.to(words[i - 1], { yPercent: -130, duration: .4 }, t + .3)
+         .fromTo(figs[i], { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: .5 }, t + .3)
+         .set(figs[i - 1], { opacity: 0 }, t + .8)
+         .fromTo(words[i], { yPercent: 130 }, { yPercent: 0, duration: .4 }, t + .6);
+      }
+      g.to({}, { duration: .2 });
+
+      // bakery drift
+      $$('[data-bw]').forEach(w => gsap.fromTo(w, { xPercent: 0 }, { xPercent: 6 * +w.dataset.bw, ease: 'none', scrollTrigger: { trigger: '.bak', start: 'top bottom', end: 'bottom top', scrub: true } }));
+      addEventListener('load', () => ScrollTrigger.refresh());
+    });
+  };
+  document.addEventListener('DOMContentLoaded', init);
+}
+</script>
+</body>
+</html>
