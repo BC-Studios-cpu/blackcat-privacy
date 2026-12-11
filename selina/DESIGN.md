@@ -74,7 +74,7 @@ Playwright bei 1440/768/390, hell und dunkel: kein seitliches Scrollen, Übersch
 - Telefonnummer (nur aus Das Örtliche, Eintrag "Body & Beauty Kosmetikstudio").
 - E-Mail-Adresse, Instagram → Platzhalter.
 - Preise, Behandlungsdauer, Zeitpunkt der Nachbehandlung → nicht genannt.
-- Echte Fotos von Selina und ihren Arbeiten (alle Bilder sind Unsplash-Stellvertreter).
+- Echte Fotos von Selina und ihren Arbeiten (alle Bilder sind Unsplash-Stellvertreter; bei "Über Selina" ein Stillleben statt eines fremden Gesichts).
 - Echte Logo-/Markenfarben (keine gefunden; Wortlogo ist ein Vorschlag).
 - Ob Henna Brows im Studio wie beschrieben durchgeführt werden.
 

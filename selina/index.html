@@ -246,7 +246,7 @@ html:not(.js) .actions [data-prev],html:not(.js) .actions [data-next]{display:no
 
 /* Ueber */
 .about{display:grid;gap:40px}
-.ph{background:var(--tone);aspect-ratio:4/5;display:flex;align-items:flex-end;padding:24px;color:var(--muted);font:400 clamp(22px,2.4vw,32px)/1.15 var(--display)}
+.ph{background:var(--tone);aspect-ratio:4/5;display:flex;flex-direction:column;margin:0;color:var(--muted)}.ph img{flex:1;width:100%;min-height:0;object-fit:cover;object-position:40% 50%}.ph figcaption{padding:14px 24px;font-size:15px}
 .about-txt h2{font-size:clamp(56px,9vw,140px);margin-bottom:28px}
 .about-txt .de{font-weight:500;color:var(--accent)}
 .quote{margin-top:clamp(56px,8vw,112px);background:var(--tone);padding:clamp(32px,6vw,96px) clamp(24px,5vw,80px);font:400 clamp(30px,4.6vw,72px)/1.06 var(--display);overflow-wrap:anywhere}
@@ -471,7 +471,7 @@ footer{background:var(--bg);padding-block:48px;border-top:1px solid var(--line)}
 <section class="ueber sec" id="ueber" aria-labelledby="uh">
  <div class="wrap">
   <div class="about">
-   <div class="ph">Porträt von Selina folgt</div>
+   <figure class="ph"><img src="img/atelier.jpg" width="1200" height="864" alt="Loses Puder in Rosé- und Sandtönen mit Pinseln und Mascara-Bürste" loading="lazy" decoding="async"><figcaption>Beispielfoto. Ein Porträt von Selina folgt.</figcaption></figure>
    <div class="about-txt">
     <h2 id="uh" class="rv">Selina</h2>
     <p class="rv">Selina ist Make-up-Künstlerin und hat sich auf Permanent Make-up und Augenbrauenstyling spezialisiert. Sauberes, hygienisches Arbeiten und die Zufriedenheit ihrer Kundinnen und Kunden stehen für sie an erster Stelle.</p>
