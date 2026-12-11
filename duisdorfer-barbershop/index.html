@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duisdorfer Barbershop – Demo</title>
+<meta name="claude:search" content="Website-Entwurf für einen Barbershop in Bonn-Duisdorf: Schwarz-Weiß-Fotografie, große Plakattypografie, rotes Laufband. Besucher sehen live, ob der Laden gerade geöffnet hat, klappen Leistungen auf, wischen durch eine horizontale Galerie mit Fade-, Klassik- und Bartlooks und stellen eine Termin-Anfrage als Demo. Streetwear-Editorial-Stil, Barber-Website, Friseur-Landingpage.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg">
+<style>
+/* VOICE: Streetwear-Plakat trifft Editorial; knapp, direkt, Duisdorf.
+   IDEA: Ein Boxkampf-Plakat an der Lessenicher Straße – die Uhrzeit des Ladens ist die Schlagzeile.
+   PICTURE: Vollbild-S/W-Fotografie, gepinnte horizontale Strecke, Live-Status als Signal.
+   COLOUR and TYPE: Schwarz, gebrochenes Weiß, ein Rot; Anton + Archivo, alles eckig.
+   LAYOUT: Asymmetrisch, jeder Abschnitt ein anderes Raster, kein Kartenraster. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F1EFEA,#0D0D0D);--tone:light-dark(#E2DED6,#1A1918);--ink:light-dark(#0D0D0D,#F1EFEA);
+ --mut:light-dark(#4A4743,#B5B0A8);--red:light-dark(#C8201A,#FF3B2F);--field:#C8201A;--paper:#F1EFEA;--black:#0D0D0D;
+ --g:clamp(16px,4vw,32px);--sec:clamp(96px,16vw,200px);--ease:cubic-bezier(.2,.7,.2,1);
+ --disp:"Anton",Impact,"Arial Narrow",sans-serif;--text:"Archivo",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.d{font-family:var(--disp);font-weight:400;line-height:.88;letter-spacing:.005em}
+.line{display:block;overflow:hidden;padding-bottom:.04em}.line>span{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:0 26px;background:var(--field);color:#fff;border:0;font-weight:600;font-size:17px;text-decoration:none;cursor:pointer;transition:background .2s var(--ease)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+@media(hover:hover){.btn:hover{background:var(--ink);color:var(--bg)}.btn.ghost:hover{background:var(--paper);color:var(--black)}}
+.arrow{display:inline-block;width:1.1em;height:2px;background:currentColor;position:relative}
+.arrow::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+
+/* Kopfzeile */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:max(12px,env(safe-area-inset-top)) var(--g) 12px;color:var(--paper);transition:background .25s var(--ease),color .25s var(--ease)}
+.top.solid{background:var(--bg);color:var(--ink)}
+.mark{font-family:var(--disp);font-size:22px;line-height:1;text-decoration:none;letter-spacing:.02em}
+.nav{display:flex;gap:28px;align-items:center}
+.nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}
+@media(hover:hover){.nav a:hover{color:var(--red)}}
+.top .btn{min-height:44px;padding:0 18px;font-size:16px}
+.menu-btn{display:none;min-height:44px;min-width:44px;background:none;border:0;font-weight:600;cursor:pointer}
+@media(max-width:860px){.nav a{display:none}.menu-btn{display:block}.nav{gap:8px}}
+@media(max-width:600px){.lg{display:none}.mark{font-size:19px}}
+.sheet{position:fixed;inset:0;z-index:60;background:var(--black);color:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;padding:var(--g);padding-bottom:max(var(--g),env(safe-area-inset-bottom));transform:translateY(-100%);transition:transform .45s var(--ease);visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+.sheet a{font-family:var(--disp);font-size:clamp(56px,17vw,120px);line-height:1;text-decoration:none;padding:4px 0}
+.sheet .close{position:absolute;top:max(12px,env(safe-area-inset-top));right:var(--g);min-height:44px;background:none;border:0;color:inherit;font-weight:600;cursor:pointer}
+
+/* Hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--black);color:var(--paper);display:grid;align-content:end;padding:0 var(--g) max(28px,env(safe-area-inset-bottom))}
+.hero .ph{position:absolute;inset:-8% 0 -8%;}
+.hero .ph img{object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(13,13,13,.5)}
+.hero>*:not(.ph){position:relative;z-index:2}
+.hero h1{font-size:max(56px,min(19vw,23svh,280px));margin-bottom:clamp(20px,3vw,36px)}
+.hero h1 .r{color:#FF3B2F}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero-foot p{max-width:34ch;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:600;margin-bottom:14px;font-size:16px}
+.dot{width:10px;height:10px;background:#FF3B2F;border-radius:50%;flex:none}
+.status.open .dot{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media(max-width:700px){.hero-foot{grid-template-columns:1fr}.cta{justify-content:flex-start}.cta .btn{flex:1 1 auto}}
+
+/* Laufband */
+.band{background:var(--field);color:#fff;overflow:hidden;padding:clamp(14px,2vw,22px) 0;white-space:nowrap}
+.track{display:inline-flex;animation:run 28s linear infinite;will-change:transform}
+.track span{font-family:var(--disp);font-size:clamp(44px,8vw,110px);line-height:1;padding-right:.5em}
+.track span i{font-style:normal;color:var(--black)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* Leistungen */
+.sec{padding:var(--sec) var(--g)}
+.h2{font-size:clamp(52px,10vw,150px)}
+.svc-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);margin-bottom:clamp(40px,7vw,90px)}
+.svc-head h2{grid-column:1/9}
+.svc-head p{grid-column:9/13;align-self:end;color:var(--mut)}
+@media(max-width:800px){.svc-head h2,.svc-head p{grid-column:1/-1}}
+.svc{list-style:none}
+.svc li{background:var(--tone);margin-bottom:6px}
+.svc li>button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;background:none;border:0;text-align:left;padding:clamp(18px,2.4vw,30px) var(--g);cursor:pointer}
+.svc .nm{font-family:var(--disp);font-size:clamp(34px,6vw,84px);line-height:.95;transition:transform .25s var(--ease),color .2s}
+.svc .pr{font-weight:600;color:var(--mut);white-space:nowrap;font-size:16px}
+.svc .pm{display:inline-block;width:22px;height:22px;position:relative;margin-left:14px;vertical-align:middle}
+.svc .pm::before,.svc .pm::after{content:"";position:absolute;left:0;top:10px;width:22px;height:2px;background:currentColor;transition:transform .25s var(--ease)}
+.svc .pm::after{transform:rotate(90deg)}
+.svc li>button[aria-expanded=true] .pm::after{transform:rotate(0)}
+.svc li>button[aria-expanded=true] .nm{color:var(--red)}
+@media(hover:hover){.svc li>button:hover .nm{transform:translateX(14px)}}
+.svc .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
+.svc .body>div{overflow:hidden}
+.svc li.open .body{grid-template-rows:1fr}
+.svc .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--g);padding:0 var(--g) var(--g)}
+.svc .inner p{max-width:48ch}
+.svc .inner .im{aspect-ratio:3/2}
+.svc .inner .btn{margin-top:20px}
+.svc .inner .note{margin-top:12px}
+@media(max-width:600px){.svc .pr .t{display:none}}
+@media(max-width:700px){.svc .inner{grid-template-columns:1fr}.svc .inner .im{order:-1}}
+.note{margin-top:28px;color:var(--mut);font-size:15px;max-width:60ch}
+.float{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/5;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .25s var(--ease)}
+.float.on{opacity:1}
+@media(hover:none),(max-width:900px){.float{display:none}}
+
+/* Galerie */
+.gal{background:var(--black);color:var(--paper);overflow:hidden}
+.gal-intro{padding:var(--sec) var(--g) clamp(32px,5vw,60px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}
+.gal-intro h2{grid-column:1/10}
+.gal-intro p{grid-column:4/11;color:#B5B0A8;max-width:52ch}
+@media(max-width:800px){.gal-intro h2,.gal-intro p{grid-column:1/-1}}
+.rail{display:flex;gap:clamp(12px,2vw,24px);padding:0 var(--g) clamp(40px,6vw,80px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:none;scroll-snap-align:start}
+.tag{width:min(78vw,520px);height:min(68svh,640px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,3vw,36px);background:var(--field);color:#fff}
+.tag .d{font-size:clamp(80px,14vw,200px)}
+.tag p{font-size:17px;max-width:30ch}
+.shot{width:min(72vw,460px);height:min(68svh,640px);position:relative;overflow:hidden}
+.shot.w{width:min(86vw,760px)}
+.shot figcaption{position:absolute;left:0;bottom:0;background:var(--black);color:var(--paper);padding:10px 14px;font-weight:600;font-size:15px}
+.gal-ctrl{display:flex;gap:10px;padding:0 var(--g) var(--sec);align-items:center;justify-content:space-between;flex-wrap:wrap}
+.gal-ctrl .b{display:flex;gap:10px}
+.gal-ctrl button{min-width:56px;min-height:52px;background:var(--paper);color:var(--black);border:0;cursor:pointer;font-weight:600}
+.gal-ctrl small{font-size:15px;color:#B5B0A8}
+.pinned .rail{overflow:visible;scroll-snap-type:none;width:max-content}
+.pinned #pin{height:100vh;display:flex;align-items:center;padding-top:60px}.pinned .rail{padding-bottom:0}
+.pinned .gal-ctrl .b{display:none}
+
+/* Laden */
+.shop{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:start}
+.shop .big{grid-column:1/9;font-size:clamp(56px,10vw,160px)}
+.shop .big .r{color:var(--red)}
+.shop .ph{grid-column:9/13;aspect-ratio:4/5;overflow:hidden;margin-top:clamp(40px,10vw,160px)}
+.shop .ph img{height:120%}
+.shop .txt{grid-column:2/8;display:grid;gap:18px;max-width:56ch;margin-top:clamp(-120px,-6vw,0px)}
+.shop .txt strong{font-weight:600}
+.ph-note{font-size:15px;color:var(--mut)}
+.wide{grid-column:1/-1;aspect-ratio:21/9;overflow:hidden;margin-top:clamp(48px,8vw,120px)}
+.wide img{height:125%}
+
+@media(max-width:800px){.shop .big{font-size:16.5vw}.shop .big,.shop .ph,.shop .txt{grid-column:1/-1}.shop .ph{margin-top:0;aspect-ratio:4/3}.shop .txt{margin-top:0}.wide{aspect-ratio:4/3}}
+
+/* Kontakt */
+.contact{background:var(--tone)}
+.ct{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px)}
+.ct h2{margin-bottom:clamp(28px,4vw,48px)}
+.addr{font-family:var(--disp);font-size:clamp(36px,5.5vw,76px);line-height:.95;font-style:normal;margin-bottom:28px}
+.links{display:grid;gap:4px;margin-bottom:32px}
+.links a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;padding:0 18px;background:var(--bg);text-decoration:none;font-weight:600}
+@media(hover:hover){.links a:hover{background:var(--ink);color:var(--bg)}}
+.links span:last-child{color:var(--mut);font-weight:400;font-size:16px;overflow-wrap:anywhere;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:18px}
+caption{text-align:left;font-family:var(--disp);font-size:clamp(28px,4vw,44px);padding-bottom:16px}
+td{padding:14px 0}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.today{background:var(--ink);color:var(--bg)}
+tr.today td{padding-inline:14px}
+tbody tr:nth-child(odd):not(.today){background:var(--bg)}
+td:first-child{padding-left:14px}td:last-child{padding-right:14px}
+.tbl-note{font-size:15px;color:var(--mut);margin-top:14px}
+@media(max-width:800px){.ct{grid-template-columns:1fr}}
+
+/* Fuß */
+footer{background:var(--black);color:var(--paper);padding:clamp(60px,10vw,120px) var(--g) max(32px,env(safe-area-inset-bottom))}
+footer .d{font-size:clamp(60px,15vw,240px);margin-bottom:40px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;color:#B5B0A8;font-size:15px}
+footer a{color:var(--paper)}
+
+/* Termin-Dialog */
+dialog{margin:0;max-width:none;max-height:none;width:100%;height:100%;border:0;background:var(--bg);color:var(--ink);padding:0}
+dialog::backdrop{background:rgba(13,13,13,.6)}
+@media(min-width:760px){dialog{width:min(640px,100%);margin-left:auto}}
+.dlg{display:flex;flex-direction:column;height:100%;padding:max(18px,env(safe-area-inset-top)) var(--g) max(18px,env(safe-area-inset-bottom))}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.dlg-h .d{font-size:clamp(36px,7vw,56px)}
+.x{min-width:48px;min-height:48px;background:var(--tone);border:0;cursor:pointer;font-weight:600}
+.prog{display:flex;gap:4px;margin-bottom:24px}
+.prog i{flex:1;height:4px;background:var(--tone)}.prog i.on{background:var(--red)}
+.dlg-b{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.dlg-b h3{font-family:var(--disp);font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1;margin-bottom:18px}
+.opts{display:grid;gap:6px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:0 18px;background:var(--tone);border:0;text-align:left;cursor:pointer;font-weight:600;width:100%}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.opts.days{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.opts.days .opt{flex-direction:column;justify-content:center;align-items:flex-start;gap:0;min-height:72px;padding:0 14px}
+.opts.days .opt small{font-weight:400;font-size:15px}
+.opts.times{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.opts.times .opt{justify-content:center;min-height:52px;padding:0}
+.fld{display:grid;gap:6px;margin-bottom:18px}
+.fld label{font-weight:600}
+.fld input{min-height:54px;padding:0 14px;background:var(--tone);border:0;font-size:17px;width:100%;border-radius:0}
+.fld input[aria-invalid=true]{outline:2px solid var(--red)}
+.err{color:var(--red);font-weight:600;font-size:15px;min-height:1.2em}
+.sum{display:grid;gap:2px;margin-bottom:20px}
+.sum div{display:flex;justify-content:space-between;gap:16px;background:var(--tone);padding:14px 16px}
+.sum div span:last-child{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.demo{background:var(--ink);color:var(--bg);padding:18px;font-size:16px}
+.demo a{color:inherit}
+.dlg-f{display:flex;gap:10px;padding-top:16px}
+.dlg-f .btn{flex:1}
+.dlg-f .btn[hidden]{display:none}
+.empty{color:var(--mut)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.track{transform:none}}
+</style>
+</head>
+<body>
+<a class="vh" href="#leistungen">Zum Inhalt springen</a>
+
+<header class="top" id="top">
+  <a class="mark" href="#start" aria-label="Duisdorfer Barbershop, zum Anfang">DUISDORFER BARBERSHOP</a>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a href="#leistungen">Leistungen</a><a href="#looks">Looks</a><a href="#laden">Laden</a><a href="#kontakt">Kontakt</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" id="menuBtn">Menü</button>
+    <button class="btn mag" type="button" data-book><span>Termin<span class="lg"> anfragen</span></span></button>
+  </nav>
+</header>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <button class="close" type="button" id="menuClose">Schließen</button>
+  <a href="#leistungen">Leistungen</a><a href="#looks">Looks</a><a href="#laden">Laden</a><a href="#kontakt">Kontakt</a>
+</div>
+
+<main>
+<section class="hero" id="start" aria-labelledby="h1">
+  <div class="ph" data-par="14"><img src="img/hero.jpg" alt="Schwarz-Weiß-Foto: Barber setzt die Maschine im Nacken eines Kunden an (Symbolbild)" width="1800" height="1200" fetchpriority="high"></div>
+  <h1 class="d" id="h1" data-split>
+    <span class="line"><span>SCHNITT</span></span>
+    <span class="line"><span>SITZT. BIS</span></span>
+    <span class="line"><span class="r">20 UHR.</span></span>
+  </h1>
+  <div class="hero-foot">
+    <div>
+      <p class="status" id="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="statusTxt">Öffnungszeiten werden geladen</span></p>
+      <p>Herrenhaarschnitt, Bart und Rasur an der Lessenicher Straße 7 in Bonn-Duisdorf. Montag bis Freitag bis 20 Uhr – auch nach Feierabend.</p>
+    </div>
+    <div class="cta">
+      <a class="btn ghost mag" href="tel:+4922862021313">0228 62021313</a>
+      <button class="btn mag" type="button" data-book>Termin anfragen <span class="arrow" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true">
+  <div class="track" id="track">
+    <span>FADE <i>/</i> BART <i>/</i> KOPFRASUR <i>/</i> HEISSTUCH <i>/</i> LESSENICHER STR. 7 <i>/</i></span>
+    <span>FADE <i>/</i> BART <i>/</i> KOPFRASUR <i>/</i> HEISSTUCH <i>/</i> LESSENICHER STR. 7 <i>/</i></span>
+  </div>
+</div>
+
+<section class="sec" id="leistungen" aria-labelledby="h-svc">
+  <div class="svc-head">
+    <h2 class="d h2" id="h-svc" data-split><span class="line"><span>WAS WIR</span></span><span class="line"><span>MACHEN.</span></span></h2>
+    <p>Vier Dinge, sauber gemacht. Tippen Sie eine Leistung an – Termin anfragen geht direkt von dort.</p>
+  </div>
+  <ul class="svc" id="svc"></ul>
+  <p class="note">Leistungen laut öffentlichem Verzeichniseintrag. Preise und Dauer veröffentlichen wir, sobald der Laden sie bestätigt hat – bis dahin gern telefonisch erfragen.</p>
+</section>
+<div class="float" id="float" aria-hidden="true"><img alt="" id="floatImg"></div>
+
+<section class="gal" id="looks" aria-labelledby="h-gal">
+  <div class="gal-intro">
+    <h2 class="d h2" id="h-gal" data-split><span class="line"><span>LOOKS ZUM</span></span><span class="line"><span>MITBRINGEN.</span></span></h2>
+    <p>Fade, Klassiker, Bart: Zeigen Sie im Laden, was Ihnen gefällt. Alle Fotos sind Symbolbilder als Inspiration – keine Arbeiten oder Mitarbeitenden des Duisdorfer Barbershops.</p>
+  </div>
+  <div class="pin" id="pin">
+    <div class="rail" id="rail" tabindex="0" aria-label="Galerie, mit Pfeiltasten blättern"></div>
+  </div>
+  <div class="gal-ctrl">
+    <small id="galPos">Wischen oder Pfeiltasten</small>
+    <div class="b"><button type="button" id="prev" aria-label="Vorheriges Bild">←</button><button type="button" id="next" aria-label="Nächstes Bild">→</button></div>
+  </div>
+</section>
+
+<section class="sec" id="laden" aria-labelledby="h-shop">
+  <div class="shop">
+    <h2 class="d big" id="h-shop" data-split><span class="line"><span>LESSENICHER</span></span><span class="line"><span>STRASSE</span></span><span class="line"><span class="r">SIEBEN.</span></span></h2>
+    <div class="ph reveal"><img src="img/shop.jpg" alt="Barbershop-Innenraum mit Stühlen und Spiegeln, schwarz-weiß (Symbolbild)" width="1800" height="1196" loading="lazy" data-par="10"></div>
+    <div class="txt">
+      <p><strong>Ein Barbershop für Duisdorf.</strong> Mitten im Hardtberg, zwei Minuten vom Duisdorfer Bahnhof, sechs Tage die Woche offen. Wer um 19 Uhr aus dem Büro kommt, bekommt hier noch seinen Schnitt.</p>
+      <p>[Platzhalter: Geschichte des Ladens, seit wann es ihn gibt, wer hinter dem Stuhl steht, welche Sprachen gesprochen werden – mit dem Inhaber ergänzen.]</p>
+      <p class="ph-note">Fotos: Symbolbilder (Unsplash). Für die fertige Website fotografieren wir Laden und Team vor Ort.</p>
+    </div>
+    <div class="wide reveal"><img src="img/tools.jpg" alt="Haarschneidemaschinen, Schere und Kamm auf schwarzem Tuch (Symbolbild)" width="1100" height="733" loading="lazy" data-par="12"></div>
+  </div>
+</section>
+
+<section class="sec contact" id="kontakt" aria-labelledby="h-ct">
+  <div class="ct">
+    <div>
+      <h2 class="d h2" id="h-ct" data-split><span class="line"><span>KOMM</span></span><span class="line"><span>VORBEI.</span></span></h2>
+      <address class="addr">Lessenicher Str. 7<br>53123 Bonn-Duisdorf</address>
+      <div class="links">
+        <a href="tel:+4922862021313"><span>Anrufen</span><span>0228 62021313</span></a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Lessenicher+Str.+7,+53123+Bonn" target="_blank" rel="noopener"><span>Route planen</span><span>Google Maps</span></a>
+        <a href="https://www.instagram.com/duisdorfer_barbershop/" target="_blank" rel="noopener"><span>Instagram</span><span>@duisdorfer_barbershop</span></a>
+      </div>
+      <button class="btn mag" type="button" data-book>Termin anfragen <span class="arrow" aria-hidden="true"></span></button>
+    </div>
+    <div>
+      <table id="hours"><caption>Öffnungszeiten</caption><tbody></tbody></table>
+      <p class="tbl-note">Laut Verzeichniseintrag, Stand Dezember 2026. Feiertage bitte telefonisch erfragen.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="d" aria-hidden="true">DUISDORF.</p>
+  <div class="row">
+    <span>Private Verkaufsdemo von SVBC Media für den Duisdorfer Barbershop. Nicht öffentlich, keine echten Buchungen.</span>
+    <span>[Impressum] · [Datenschutz]</span>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <div class="dlg">
+    <div class="dlg-h"><p class="d" id="dlgT">TERMIN</p><button class="x" type="button" id="dlgX" aria-label="Termin-Anfrage schließen">✕</button></div>
+    <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="dlg-b" id="dlgB" tabindex="-1"></div>
+    <div class="dlg-f"><button class="btn ghost" type="button" id="back">Zurück</button><button class="btn" type="button" id="fwd">Weiter</button></div>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(hover: hover) and (pointer: fine)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---- Daten (verifiziert: Verzeichniseintrag) ---- */
+const HOURS={1:[9,20],2:[9,20],3:[9,20],4:[9,20],5:[9,20],6:[9,18],0:null};
+const DN=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const SVC=[
+ {id:'schnitt',n:'Haarschnitt',img:'fade1',t:'Herrenhaarschnitt nach Ihrer Vorlage – vom Skin Fade bis zum klassischen Scherenschnitt, mit sauberer Kontur im Nacken und an den Schläfen.'},
+ {id:'bart',n:'Bart',img:'beard2',t:'Bart trimmen und in Form bringen: Linien an Wange und Hals gesetzt, Länge passend zum Haarschnitt.'},
+ {id:'kopf',n:'Kopfrasur',img:'classic3',t:'Komplette Kopfrasur für eine glatte, gleichmäßige Fläche – mit Klinge statt nur Maschine.'},
+ {id:'heiss',n:'Heißtuch-Rasur',img:'beard1',t:'Rasur mit heißem Tuch: Die Wärme öffnet die Haut, die Klinge gleitet ruhiger. Der langsamste Teil des Besuchs, mit Absicht.'}];
+const GAL=[
+ {tag:'FADE',p:'Kurz an den Seiten, Übergang ohne Kante.'},
+ {img:'fade1',c:'Mid Fade mit Kontur',w:1},{img:'fade2',c:'Skin Fade, Maschine am Nacken'},{img:'fade4',c:'High-Top mit Fade'},{img:'fade3',c:'Fade mit Linie und Vollbart'},
+ {tag:'KLASSIK',p:'Länge oben, Schere und Kamm.'},
+ {img:'classic1',c:'Zurückgekämmt, Kammstruktur',w:1},{img:'classic2',c:'Textur oben, kurze Seiten'},{img:'classic3',c:'Scherenschnitt mit Maschinenübergang'},
+ {tag:'BART',p:'Form, Linie, heißes Tuch.'},
+ {img:'beard1',c:'Bart schneiden mit Schere'},{img:'beard3',c:'Rasur mit Klinge',w:1},{img:'beard2',c:'Bart mit Pinsel einschäumen'},{img:'shave',c:'Nassrasur, Hals'}];
+
+/* ---- Berliner Zeit + Live-Status ---- */
+function berlin(d=new Date()){
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));
+ return {wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),m:(+p.hour)*60+(+p.minute),y:+p.year,mo:+p.month,d:+p.day};
+}
+function dur(min){const h=Math.floor(min/60),m=min%60;return (h?h+' Std ':'')+(m||!h?m+' Min':'').trim()}
+function status(){
+ const b=berlin(),h=HOURS[b.wd],el=$('#status'),tx=$('#statusTxt');let s,open=false;
+ if(h&&b.m>=h[0]*60&&b.m<h[1]*60){open=true;s='Jetzt geöffnet – noch '+dur(h[1]*60-b.m)}
+ else if(h&&b.m<h[0]*60){s='Geschlossen – öffnet heute um '+h[0]+' Uhr'}
+ else{let i=1;while(!HOURS[(b.wd+i)%7])i++;const n=(b.wd+i)%7;s='Geschlossen – öffnet '+(i===1?'morgen':DN[n])+' um '+HOURS[n][0]+' Uhr'}
+ tx.textContent=s;el.classList.toggle('open',open);
+}
+status();setInterval(status,30000);
+
+/* ---- Öffnungszeiten-Tabelle ---- */
+{const b=berlin();$('#hours tbody').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr${d===b.wd?' class="today"':''}><td>${DN[d]}${d===b.wd?' (heute)':''}</td><td>${HOURS[d]?HOURS[d][0]+' – '+HOURS[d][1]+' Uhr':'geschlossen'}</td></tr>`).join('')}
+
+/* ---- Leistungen ---- */
+const svcEl=$('#svc');
+svcEl.innerHTML=SVC.map((s,i)=>`<li data-img="img/${s.img}.jpg"><button type="button" aria-expanded="false" aria-controls="sv${i}" id="sb${i}"><span class="nm">${s.n.toUpperCase()}</span><span class="pr"><span class="t">Preis folgt</span><span class="pm" aria-hidden="true"></span></span></button>
+<div class="body" id="sv${i}" role="region" aria-labelledby="sb${i}"><div><div class="inner"><div><p>${s.t}</p><p class="note">Preis und Dauer: folgen nach Freigabe durch den Laden.</p><button class="btn" type="button" data-book="${s.id}">${s.n} anfragen</button></div><div class="im"><img src="img/${s.img}.jpg" alt="" loading="lazy" width="1100" height="733"></div></div></div></div></li>`).join('');
+svcEl.addEventListener('click',e=>{const b=e.target.closest('button[aria-expanded]');if(!b)return;const li=b.parentElement,o=b.getAttribute('aria-expanded')==='true';
+ $$('.svc li').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});
+ if(!o){li.classList.add('open');b.setAttribute('aria-expanded','true')}});
+if(FINE&&!RM){const f=$('#float'),fi=$('#floatImg');let x=0,y=0,tx=0,ty=0,raf=0;
+ const loop=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;f.style.transform=`translate(${x-150}px,${y-187}px) rotate(${(tx-x)*.03}deg)`;raf=requestAnimationFrame(loop)};
+ $$('.svc li').forEach(li=>{li.addEventListener('mouseenter',()=>{if(li.classList.contains('open'))return;fi.src=li.dataset.img;f.classList.add('on')});li.addEventListener('mouseleave',()=>f.classList.remove('on'))});
+ svcEl.addEventListener('mousemove',e=>{tx=e.clientX+40;ty=e.clientY;if(!raf)loop()});
+ svcEl.addEventListener('click',()=>f.classList.remove('on'));}
+
+/* ---- Galerie ---- */
+const rail=$('#rail');
+rail.innerHTML=GAL.map(g=>g.tag?`<div class="tag"><p class="d" aria-hidden="true">${g.tag}</p><p><strong>${g.tag==='FADE'?'Fade Cuts':g.tag==='KLASSIK'?'Klassische Schnitte':'Bartstyling'}.</strong> ${g.p}</p></div>`
+ :`<figure class="shot${g.w?' w':''}"><img src="img/${g.img}.jpg" alt="${esc(g.c)} (Symbolbild, schwarz-weiß)" loading="lazy"><figcaption>${esc(g.c)}</figcaption></figure>`).join('');
+const items=()=>[...rail.children];
+function cur(){const r=rail.getBoundingClientRect().left;let best=0,bd=1e9;items().forEach((c,i)=>{const d=Math.abs(c.getBoundingClientRect().left-r-parseFloat(getComputedStyle(rail).paddingLeft));if(d<bd){bd=d;best=i}});return best}
+function go(dir){const it=items(),i=Math.max(0,Math.min(it.length-1,cur()+dir));rail.scrollTo({left:it[i].offsetLeft-rail.offsetLeft-parseFloat(getComputedStyle(rail).paddingLeft),behavior:RM?'auto':'smooth'})}
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+const posUpd=()=>{$('#galPos').textContent=(cur()+1)+' / '+items().length};rail.addEventListener('scroll',()=>requestAnimationFrame(posUpd),{passive:true});posUpd();
+
+/* ---- Menü ---- */
+const sheet=$('#sheet'),mb=$('#menuBtn');
+const setMenu=o=>{sheet.classList.toggle('open',o);sheet.setAttribute('aria-hidden',!o);mb.setAttribute('aria-expanded',o);if(o)$('#menuClose').focus();else mb.focus()};
+mb.onclick=()=>setMenu(true);$('#menuClose').onclick=()=>setMenu(false);
+$$('.sheet a').forEach(a=>a.addEventListener('click',()=>{sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');mb.setAttribute('aria-expanded','false')}));
+
+/* ---- Kopfzeile ---- */
+const top=$('#top'),hero=$('#start');
+new IntersectionObserver(([e])=>top.classList.toggle('solid',!e.isIntersecting),{rootMargin:'-70px 0px 0px 0px'}).observe(hero);
+
+/* ---- Termin-Anfrage (Demo, sendet nichts) ---- */
+const dlg=$('#dlg'),B=$('#dlgB'),fwd=$('#fwd'),back=$('#back');let st={},step=0,opener=null;
+function days(){const out=[],now=new Date();for(let i=0;out.length<8&&i<14;i++){const d=new Date(now.getTime()+i*864e5),b=berlin(d),h=HOURS[b.wd];if(!h)continue;
+ if(i===0&&b.m>h[1]*60-60)continue;out.push({key:`${b.y}-${b.mo}-${b.d}`,wd:b.wd,lab:i===0?'Heute':i===1?'Morgen':DN[b.wd].slice(0,2),date:`${b.d}.${b.mo}.`,today:i===0,h})}return out}
+function slots(day){const r=[],b=berlin();for(let m=day.h[0]*60;m<=day.h[1]*60-45;m+=30){if(day.today&&m<b.m+60)continue;r.push(`${String(m/60|0).padStart(2,'0')}:${m%60?'30':'00'}`)}return r}
+function render(){
+ $$('.prog i').forEach((p,i)=>p.classList.toggle('on',i<=step));
+ back.hidden=step===0||step===4;fwd.textContent=step===3?'Anfrage prüfen':step===4?'Fertig':'Weiter';
+ if(step===0)B.innerHTML=`<h3>Was soll gemacht werden?</h3><div class="opts">${SVC.map(s=>`<button class="opt" type="button" aria-pressed="${st.svc===s.id}" data-v="${s.id}"><span>${s.n}</span><span>Preis folgt</span></button>`).join('')}</div><p class="err" id="e" role="alert"></p>`;
+ if(step===1){const ds=days();B.innerHTML=`<h3>An welchem Tag?</h3><div class="opts days">${ds.map(d=>`<button class="opt" type="button" aria-pressed="${st.day&&st.day.key===d.key}" data-v="${d.key}"><span>${d.lab}</span><small>${d.date}</small></button>`).join('')}</div><p class="err" id="e" role="alert"></p>`;B._ds=ds}
+ if(step===2){const sl=slots(st.day);B.innerHTML=`<h3>${st.day.lab}, ${st.day.date} – welche Uhrzeit?</h3>${sl.length?`<div class="opts times">${sl.map(t=>`<button class="opt" type="button" aria-pressed="${st.time===t}" data-v="${t}">${t}</button>`).join('')}</div>`:'<p class="empty">Für heute ist nichts mehr frei. Bitte einen anderen Tag wählen.</p>'}<p class="err" id="e" role="alert"></p>`}
+ if(step===3)B.innerHTML=`<h3>Wer kommt?</h3><form id="f" novalidate><div class="fld"><label for="nm">Name *</label><input id="nm" name="nm" autocomplete="name" required maxlength="80" value="${esc(st.nm||'')}"></div><div class="fld"><label for="tel">Telefon für Rückruf *</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" value="${esc(st.tel||'')}"></div><p class="err" id="e" role="alert"></p></form>`;
+ if(step===4){const s=SVC.find(x=>x.id===st.svc);B.innerHTML=`<h3>Ihre Anfrage</h3><div class="sum"><div><span>Leistung</span><span>${esc(s.n)}</span></div><div><span>Termin</span><span>${esc(DN[st.day.wd])}, ${st.day.date} um ${st.time} Uhr</span></div><div><span>Name</span><span>${esc(st.nm)}</span></div><div><span>Telefon</span><span>${esc(st.tel)}</span></div></div><p class="demo" role="status"><strong>Demo: Es wurde nichts gesendet.</strong> Diese Vorschau ist nicht mit dem Kalender des Ladens verbunden. Echte Termine: <a href="tel:+4922862021313">0228 62021313</a>.</p>`}
+ B.focus({preventScroll:true});B.scrollTop=0;
+}
+B.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;const v=o.dataset.v;
+ if(step===0)st.svc=v;if(step===1){st.day=B._ds.find(d=>d.key===v);st.time=null}if(step===2)st.time=v;
+ $$('#dlgB .opt').forEach(x=>x.setAttribute('aria-pressed',x===o));setTimeout(()=>{if(step<3){step++;render()}},RM?0:160)});
+function err(m,f){const e=$('#e');e.textContent=m;if(f){f.setAttribute('aria-invalid','true');f.focus()}}
+fwd.onclick=()=>{
+ if(step===0&&!st.svc)return err('Bitte eine Leistung wählen.');
+ if(step===1&&!st.day)return err('Bitte einen Tag wählen.');
+ if(step===2&&!st.time)return err('Bitte eine Uhrzeit wählen.');
+ if(step===3){const n=$('#nm'),t=$('#tel');n.removeAttribute('aria-invalid');t.removeAttribute('aria-invalid');st.nm=n.value.trim();st.tel=t.value.trim();
+  if(st.nm.length<2)return err('Bitte Ihren Namen eintragen.',n);
+  if(!/^[+\d][\d\s\/()-]{5,}$/.test(st.tel)||st.tel.replace(/\D/g,'').length<6)return err('Bitte eine Telefonnummer mit mindestens 6 Ziffern eintragen.',t)}
+ if(step===4)return close();
+ step++;render()};
+back.onclick=()=>{if(step>0){step--;render()}};
+B.addEventListener('submit',e=>{e.preventDefault();fwd.click()});
+function open(svc){opener=document.activeElement;st={svc:svc||null};step=svc?1:0;render();dlg.showModal();document.documentElement.style.overflow='hidden';if(window.__lenis)window.__lenis.stop()}
+function close(){dlg.close()}
+dlg.addEventListener('close',()=>{document.documentElement.style.overflow='';if(window.__lenis)window.__lenis.start();if(opener)opener.focus()});
+$('#dlgX').onclick=close;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b){e.preventDefault();open(b.dataset.book||null)}});
+
+/* ---- Motion (GSAP, Lenis) – nur wenn erlaubt und geladen ---- */
+function motion(){
+ if(RM||!window.gsap||!window.ScrollTrigger)return;
+ gsap.registerPlugin(ScrollTrigger);
+ if(window.Lenis&&FINE){const l=new Lenis({lerp:.11});window.__lenis=l;l.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();l.scrollTo(t,{offset:a.getAttribute('href')==='#start'?0:-72})}}))}
+ // Maskierte Zeilen
+ $$('[data-split]').forEach((h,i)=>{const ls=h.querySelectorAll('.line>span');
+  if(h.id==='h1')gsap.from(ls,{yPercent:110,duration:1.1,ease:'expo.out',stagger:.09,delay:.15});
+  else gsap.from(ls,{yPercent:110,duration:1,ease:'expo.out',stagger:.08,scrollTrigger:{trigger:h,start:'top 85%'}})});
+ gsap.from('.hero-foot>*',{y:30,opacity:0,duration:.9,ease:'expo.out',delay:.6,stagger:.1});
+ // Parallax
+ gsap.to('.hero .ph',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ $$('.shop img,.wide img').forEach(im=>gsap.fromTo(im,{yPercent:-10},{yPercent:0,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+ // Bildenthüllung
+ $$('.reveal').forEach(r=>gsap.fromTo(r,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.2,ease:'expo.inOut',scrollTrigger:{trigger:r,start:'top 80%'}}));
+ // Typografischer Übergang: Laufband folgt Scrollrichtung
+ const tr=$('#track');tr.style.animation='none';const tw=gsap.to(tr,{xPercent:-50,duration:24,ease:'none',repeat:-1});
+ ScrollTrigger.create({onUpdate:s=>{const d=s.direction,b=1+Math.min(4,Math.abs(s.getVelocity())/700);gsap.to(tw,{timeScale:d*b,duration:.25,overwrite:true});gsap.to(tw,{timeScale:d,duration:1.2,delay:.3})}});
+ // Horizontale Galerie (Desktop/Tablet quer)
+ const mm=gsap.matchMedia();
+ mm.add('(min-width: 900px)',()=>{const g=$('#looks');g.classList.add('pinned');
+  const dist=()=>rail.scrollWidth-innerWidth;
+  const t=gsap.to(rail,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#pin',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,invalidateOnRefresh:true,anticipatePin:1,
+   onUpdate:s=>{$('#galPos').textContent=Math.round(s.progress*100)+' %  ·  weiter scrollen'}}});
+  return()=>{g.classList.remove('pinned');gsap.set(rail,{x:0})}});
+ // Magnetische Buttons
+ if(FINE)$$('.mag').forEach(b=>{const qx=gsap.quickTo(b,'x',{duration:.4,ease:'power3'}),qy=gsap.quickTo(b,'y',{duration:.4,ease:'power3'});
+  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.3);qy((e.clientY-r.top-r.height/2)*.4)});
+  b.addEventListener('mouseleave',()=>{qx(0);qy(0)})});
+ addEventListener('load',()=>ScrollTrigger.refresh());
+}
+if(window.gsap)motion();else addEventListener('load',motion);
+});
+</script>
+</body>
+</html>
