@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aria Skin Care – Bonn-Duisdorf (Demo)</title>
+<meta name="claude:search" content="Private Demo eines Website-Relaunchs für ein Kosmetikstudio: Behandlungen, Preise, interaktiver Behandlungsberater mit vier Fragen, FAQ und Terminanfrage. Ruhiges Editorial-Layout in warmem Weiß, Naturstein, Salbeigrün und Espresso mit Makrofotografie von Pflegeprodukten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#F6F3EE,#16120F);
+  --tone:light-dark(#E8E1D6,#221C17);
+  --ink:light-dark(#2A211C,#F0E9DF);
+  --muted:light-dark(#5F534A,#BBAE9F);
+  --accent:light-dark(#46604C,#A3BFA6);
+  --field:light-dark(#2E4234,#24342A);
+  --on-field:#EEF0E8;
+  --panel:light-dark(#2A211C,#0E0B09);
+  --on-panel:#F0E9DF;
+  --display:Fraunces,Georgia,serif;
+  --text:Manrope,system-ui,sans-serif;
+  --gutter:clamp(20px,4vw,32px);
+  --section:clamp(112px,16vw,200px);
+  --max:1320px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box;min-width:0;border-radius:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped,html.menu-open{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--text);overflow-x:clip}
+[hidden]{display:none!important}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+button{font:inherit;color:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.h2{font:380 clamp(34px,5vw,56px)/1.04 var(--display);text-wrap:balance;hyphens:auto;overflow-wrap:break-word;margin-bottom:28px}
+.lead{font-size:17px;max-width:56ch}
+.small{font-size:15px}
+.muted{color:var(--muted)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 28px;background:var(--accent);color:var(--bg);font:600 17px/1 var(--text);text-decoration:none;border:0;cursor:pointer}
+.btn .arr{display:inline-block;transition:transform 200ms var(--ease)}
+.btn--ghost{background:var(--tone);color:var(--ink)}
+.linkbtn{background:none;border:0;padding:12px 0;min-height:48px;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
+
+/* Header */
+.hdr{position:fixed;inset:0 0 auto 0;height:72px;background:var(--bg);z-index:50;transition:transform 240ms var(--ease)}
+.hdr.is-hidden{transform:translateY(-100%)}
+.hdr .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{font:400 22px/1 var(--display);color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav{display:none;gap:32px;align-items:center}
+.nav a{color:var(--ink);font-weight:500}
+.hdr-right{display:flex;align-items:center;gap:12px}
+.hdr-cta{display:none}
+.menu-btn{min-height:48px;padding:0 20px;background:var(--tone);border:0;font-weight:600;cursor:pointer}
+@media(min-width:600px){.hdr-cta{display:inline-flex}}
+@media(min-width:900px){.nav{display:flex}.menu-btn{display:none}}
+
+.sheet{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;padding:0 var(--gutter) 40px;overflow-y:auto}
+.sheet-top{height:72px;flex:none;display:flex;align-items:center;justify-content:space-between}
+.sheet nav{display:flex;flex-direction:column;gap:8px;margin:32px 0}
+.sheet nav a{font:380 34px/1.2 var(--display);color:var(--ink);text-decoration:none;padding:8px 0}
+.sheet .btn{align-self:flex-start}
+@media(min-width:900px){.sheet{display:none!important}}
+
+/* Hero */
+.hero{position:relative;padding-top:72px}
+.hero-img-wrap{position:relative;width:100%;height:58svh;overflow:hidden}
+.hero-img{width:100%;height:100%;object-fit:cover}
+.hero-copy{padding:40px var(--gutter) 72px}
+.h1{font:380 clamp(46px,5.4vw,92px)/1.02 var(--display);margin-bottom:28px}
+.h1 .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.h1 .line>span{display:block}
+.hero .sub{font:380 22px/1.4 var(--display);max-width:30em;margin-bottom:32px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-bottom:28px}
+@media(min-width:900px){
+  .hero{min-height:100svh;display:flex;align-items:center;padding-top:0}
+  .hero-img-wrap{position:absolute;top:0;right:0;width:55%;height:100%}
+  .hero-copy{position:relative;width:45%;padding:120px 24px 80px max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)))}
+}
+
+/* Behandlungen */
+.treat{padding-block:var(--section)}
+.treat-grid{display:grid;margin-top:24px}
+.tframe{display:none}
+.trow{padding-block:40px 48px}
+.trow-img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:24px}
+.trow h3{font:380 clamp(34px,5vw,56px)/1.04 var(--display);margin-bottom:14px;overflow-wrap:break-word}
+.trow p{max-width:44ch;margin-bottom:18px}
+.trow-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px}
+.trow-price{font:380 22px/1.2 var(--display);color:var(--ink)}
+@media(min-width:900px){
+  .treat-grid{grid-template-columns:5fr 6fr;column-gap:clamp(40px,6vw,96px);margin-top:48px}
+  .tframe{display:block;position:sticky;top:96px;height:calc(100svh - 128px);max-height:760px;overflow:hidden;align-self:start;background:var(--tone)}
+  .tframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 520ms var(--ease),transform 700ms var(--ease)}
+  .tframe img.is-active{opacity:1;transform:none}
+  .trow-img{display:none}
+  .trow{min-height:44svh;display:flex;flex-direction:column;justify-content:center;color:var(--muted);transition:color 240ms var(--ease)}
+  .trow h3,.trow-price{color:inherit}
+  .trow.is-active{color:var(--ink)}
+}
+
+/* Editorial A */
+.ed-a{position:relative;background:var(--bg)}
+.ed-stage{position:relative;min-height:max(100svh,560px);overflow:hidden}
+.ed-frame{position:absolute;inset:0;overflow:hidden}
+.ed-frame img{width:100%;height:100%;object-fit:cover}
+.ed-panel{position:absolute;left:var(--gutter);bottom:var(--gutter);width:min(560px,calc(100% - 2*var(--gutter)));background:var(--panel);color:var(--on-panel);padding:clamp(24px,4vw,40px)}
+.stmts{display:grid}
+.stmt{grid-area:1/1;align-self:start;font:380 clamp(34px,5vw,56px)/1.04 var(--display);padding-bottom:20px}
+.ed-panel .cap{font-size:15px;color:#D2C7B9}
+.js-motion .ed-stage{height:100svh}
+@media(max-width:899px){.stmts{display:block}.js-motion .stmts{display:grid}}
+html:not(.js-motion) .stmt+.stmt{grid-area:auto}
+html:not(.js-motion) .stmts{display:block}
+
+/* Editorial B */
+.ed-b{padding-block:var(--section)}
+.ed-b-grid{display:grid;gap:48px;align-items:center}
+.edb-img{position:relative;overflow:hidden;aspect-ratio:2/3;background:var(--tone)}
+.edb-img img{position:absolute;left:0;top:-16%;width:100%;height:132%;object-fit:cover}
+.ed-b p+p{margin-top:18px}
+@media(min-width:900px){
+  .ed-b-grid{grid-template-columns:5fr 6fr;gap:clamp(48px,8vw,128px)}
+  .ed-b-text{padding-right:4vw}
+}
+
+/* Berater */
+.berater{background:var(--field);color:var(--on-field);padding-block:var(--section)}
+.berater a{color:var(--on-field)}
+.berater :focus-visible{outline-color:var(--on-field)}
+.b-grid{display:grid;gap:48px}
+.berater .btn{background:var(--on-field);color:var(--field)}
+.b-prog{font-weight:600;margin-bottom:16px}
+.bq h3{font:380 clamp(22px,2.4vw,30px)/1.25 var(--display);margin-bottom:24px;outline:none}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:56px;padding:14px 20px;font:500 17px/1.4 var(--text);color:var(--on-field);background:transparent;border:1px solid color-mix(in srgb,var(--on-field) 60%,var(--field));text-align:left;cursor:pointer;transition:background-color 180ms var(--ease),color 180ms var(--ease)}
+.opt[aria-checked=true]{background:var(--on-field);color:var(--field)}
+.opt[aria-checked=true]::after{content:"✓";font-weight:600}
+.b-nav{margin-top:16px}
+.b-res h3{font:380 clamp(22px,2.4vw,30px)/1.25 var(--display);margin-bottom:20px;outline:none}
+.b-res .note{margin-bottom:16px;font-weight:600}
+.res-list{margin-bottom:28px}
+.res-list li{padding:20px;background:color-mix(in srgb,var(--on-field) 9%,var(--field))}
+.res-list li:nth-child(even){background:color-mix(in srgb,var(--on-field) 15%,var(--field))}
+.res-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.res-name{font:380 22px/1.25 var(--display)}
+.res-price{font:380 22px/1.25 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.res-sub{font-size:15px;margin-top:6px}
+.disc{font-size:15px;margin-bottom:28px;max-width:60ch}
+.b-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+@media(min-width:900px){.b-grid{grid-template-columns:5fr 7fr;gap:clamp(48px,6vw,96px)}}
+@media(hover:hover){.opt:hover{background:color-mix(in srgb,var(--on-field) 14%,var(--field))}.opt[aria-checked=true]:hover{background:var(--on-field)}}
+
+/* Studio */
+.studio{background:var(--tone);padding-block:var(--section)}
+.studio-grid{display:grid;gap:96px}
+.portrait-col{position:relative;padding-bottom:56px}
+.portrait{aspect-ratio:4/5;background:var(--bg);display:flex;align-items:flex-start;justify-content:flex-start;text-align:center;padding:24px;color:var(--muted);font-size:15px;width:86%}
+.portrait-hands{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:2/3;object-fit:cover}
+.studio p+p{margin-top:18px}
+@media(min-width:900px){
+  .studio-grid{grid-template-columns:5fr 6fr;gap:clamp(64px,9vw,144px);align-items:center}
+}
+
+/* Preise */
+.preise{padding-block:var(--section)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:32px 0 24px;padding-bottom:4px;scrollbar-width:thin}
+.tab{flex:none;min-height:48px;padding:0 22px;background:var(--tone);color:var(--ink);border:0;font-weight:600;cursor:pointer}
+.tab[aria-selected=true]{background:var(--accent);color:var(--bg)}
+.ptitle{font:380 22px/1.3 var(--display);margin:40px 0 12px}
+.js-on .ptitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.ptable{width:100%;border-collapse:collapse;font-size:15px}
+.ptable th{text-align:left;font-weight:500;color:var(--muted);padding:8px 14px}
+.ptable th:last-child,.ptable td:last-child{text-align:right}
+.ptable td{padding:16px 14px;vertical-align:baseline;font-size:15px}
+.ptable tbody tr:nth-child(odd){background:var(--tone)}
+.ptable td:first-child{font-size:17px;font-weight:500;overflow-wrap:anywhere}
+.ptable .pr{font:380 22px/1.2 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ptable .pr.req{font-size:17px}
+.foot{margin-top:20px;font-size:15px;color:var(--muted);max-width:70ch}
+.pay{margin-top:32px;font-weight:500}
+
+/* FAQ */
+.faq{background:var(--tone);padding-block:var(--section)}
+.faq-list{margin-top:24px;max-width:860px;display:flex;flex-direction:column;gap:8px}
+details{background:var(--bg)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:12px 20px;font:380 22px/1.3 var(--display);cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary .plus{flex:none;font:400 28px/1 var(--text);transition:transform 220ms var(--ease)}
+details[open] summary .plus{transform:rotate(45deg)}
+details .ans{padding:0 20px 24px;max-width:62ch}
+
+/* Termin */
+.termin{padding-block:var(--section)}
+.termin-grid{display:grid;gap:64px}
+address{font-style:normal;margin-bottom:20px}
+.termin-info p{margin-bottom:6px}
+.termin-info .btn{margin-top:28px}
+.form{display:grid;gap:20px}
+.field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.field input,.field select,.field textarea{display:block;width:100%;min-height:52px;padding:12px 14px;font:400 17px/1.4 var(--text);color:var(--ink);background:var(--bg);border:1px solid var(--ink)}
+.field textarea{min-height:140px;resize:vertical}
+.field [aria-invalid=true]{border-width:2px}
+.err{font-size:15px;font-weight:600;margin-top:6px;color:var(--ink)}
+.check{display:flex;gap:14px;align-items:flex-start}
+.check input{flex:none;width:28px;height:28px;margin:0;accent-color:var(--accent)}
+.check label{font-size:15px;line-height:1.5;padding-top:3px}
+.errsum{padding:18px 20px;background:var(--tone);outline:2px solid var(--ink);outline-offset:-2px}
+.errsum p{font-weight:600;margin-bottom:6px}
+.errsum li{font-size:15px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{padding:32px;background:var(--tone);scroll-margin-top:96px;outline:none}
+.done .echo{overflow-wrap:anywhere}
+.done p{font:380 22px/1.4 var(--display);margin-bottom:20px}
+@media(min-width:900px){.termin-grid{grid-template-columns:5fr 6fr;gap:clamp(64px,9vw,144px)}}
+
+/* Footer */
+.foot-bar{background:var(--tone);padding-block:72px 56px}
+.foot-bar .mark{display:inline-block;margin-bottom:16px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 28px;margin:20px 0 32px}
+.foot-links a{min-height:44px;display:inline-flex;align-items:center}
+
+@media(hover:hover){
+  .btn:hover .arr{transform:translateX(4px)}
+  .tab:hover:not([aria-selected=true]){background:color-mix(in srgb,var(--ink) 12%,var(--tone))}
+  .menu-btn:hover{background:color-mix(in srgb,var(--ink) 12%,var(--tone))}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="mark" href="#top">Aria Skin Care</a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#behandlungen">Behandlungen</a>
+      <a href="#berater">Berater</a>
+      <a href="#preise">Preise</a>
+      <a href="#termin">Kontakt</a>
+    </nav>
+    <div class="hdr-right">
+      <a class="btn hdr-cta" href="#termin">Termin wählen <span class="arr" aria-hidden="true">→</span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet">Menü</button>
+    </div>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menü" hidden>
+  <div class="sheet-top">
+    <span class="mark">Aria Skin Care</span>
+    <button class="menu-btn" id="menuClose" type="button">Schließen</button>
+  </div>
+  <nav aria-label="Menü">
+    <a href="#behandlungen">Behandlungen</a>
+    <a href="#berater">Berater</a>
+    <a href="#preise">Preise</a>
+    <a href="#termin">Kontakt</a>
+  </nav>
+  <a class="btn" href="#termin">Termin wählen <span class="arr" aria-hidden="true">→</span></a>
+</div>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-img-wrap">
+    <img class="hero-img" src="img/hero.webp" width="933" height="1400" alt="Bernsteinfarbene Glaspipette auf einem Sockel, Palmenschatten an der Wand" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero-copy">
+    <h1 class="h1"><span class="line"><span>Haut, präzise</span></span> <span class="line"><span>behandelt.</span></span></h1>
+    <p class="sub" data-hero>Aqua Facial, Plasma Pen, Dermaplaning und sanfte Haarentfernung – in Bonn-Duisdorf, Rochusstraße 202.</p>
+    <div class="hero-actions" data-hero>
+      <a class="btn" href="#termin">Termin wählen <span class="arr" aria-hidden="true">→</span></a>
+      <a href="#berater">Passende Behandlung finden</a>
+    </div>
+    <p class="small muted" data-hero>Rochusstraße 202 · 53123 Bonn-Duisdorf</p>
+  </div>
+</section>
+
+<section class="treat" id="behandlungen" aria-labelledby="treat-h">
+  <div class="wrap">
+    <h2 class="h2" id="treat-h" data-rv>Das Angebot im Überblick.</h2>
+    <div class="treat-grid" id="treatGrid">
+      <div class="tframe" aria-hidden="true">
+        <img class="is-active" src="img/marble.webp" width="1400" height="934" alt="" decoding="async" loading="lazy">
+        <img src="img/hands.webp" width="933" height="1400" alt="" decoding="async" loading="lazy">
+        <img src="img/dropper.webp" width="1400" height="934" alt="" decoding="async" loading="lazy">
+        <img src="img/eucalyptus.webp" width="933" height="1400" alt="" decoding="async" loading="lazy">
+        <img src="img/stone.webp" width="1120" height="1400" alt="" decoding="async" loading="lazy">
+        <img src="img/leaves.webp" width="788" height="1400" alt="" decoding="async" loading="lazy">
+      </div>
+      <ul class="trows">
+        <li class="trow is-active">
+          <img class="trow-img" src="img/marble.webp" width="1400" height="934" alt="Weiße Pipettenflasche auf hellem Marmor" decoding="async" loading="lazy">
+          <h3>Aqua Facial</h3>
+          <p>Porentiefe Reinigung, Hydration und frischer Glow – in fünf Varianten von 50 bis 80 Minuten.</p>
+          <div class="trow-meta"><span class="trow-price">ab 129 €</span><a href="#preise">Preise ansehen</a></div>
+        </li>
+        <li class="trow">
+          <img class="trow-img" src="img/hands.webp" width="933" height="1400" alt="Hände halten ein Serumfläschchen, aus der Pipette fällt ein Tropfen" decoding="async" loading="lazy">
+          <h3>Dermaplaning</h3>
+          <p>Feines Abtragen abgestorbener Hautschüppchen und Flaumhärchen mit dem Skalpell; auch kombiniert mit Aqua Facial.</p>
+          <div class="trow-meta"><span class="trow-price">ab 89 €</span><a href="#preise">Preise ansehen</a></div>
+        </li>
+        <li class="trow">
+          <img class="trow-img" src="img/dropper.webp" width="1400" height="934" alt="Zwei Hände im Halbdunkel, aus einer Braunglasflasche fällt ein Tropfen" decoding="async" loading="lazy">
+          <h3>Plasma Pen</h3>
+          <p>Nicht-operative Behandlung für Ober- und Unterlid, Lippen- und Mundwinkelfalten bis zur Straffung von Gesicht und Hals.</p>
+          <div class="trow-meta"><span class="trow-price">ab 159 €</span><a href="#preise">Preise ansehen</a></div>
+        </li>
+        <li class="trow">
+          <img class="trow-img" src="img/eucalyptus.webp" width="933" height="1400" alt="Pipettenflasche auf einer Holzscheibe neben einem Eukalyptuszweig" decoding="async" loading="lazy">
+          <h3>BioRePeel</h3>
+          <p>Ein Peeling-Verfahren aus dem Behandlungsangebot des Studios. Details und Preis im persönlichen Gespräch.</p>
+          <div class="trow-meta"><span class="trow-price">Preis auf Anfrage</span><a href="#preise">Preise ansehen</a></div>
+        </li>
+        <li class="trow">
+          <img class="trow-img" src="img/stone.webp" width="1120" height="1400" alt="Gläserner Pflegetiegel mit cremiger Textur auf Naturstein" decoding="async" loading="lazy">
+          <h3>Microneedling</h3>
+          <p>Behandlung mit feinen Nadeln zur Anregung der Haut. Details und Preis im persönlichen Gespräch.</p>
+          <div class="trow-meta"><span class="trow-price">Preis auf Anfrage</span><a href="#preise">Preise ansehen</a></div>
+        </li>
+        <li class="trow">
+          <img class="trow-img" src="img/leaves.webp" width="788" height="1400" alt="Dunkelgrüne Blätter in Nahaufnahme" decoding="async" loading="lazy">
+          <h3>Sugaring &amp; Waxing</h3>
+          <p>Haarentfernung mit Zuckerpaste oder Wachs – von Achseln bis Beine komplett; Paketpreise auf Anfrage.</p>
+          <div class="trow-meta"><span class="trow-price">ab 21 €</span><a href="#preise">Preise ansehen</a></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="editorial" aria-label="Editorial">
+  <div class="ed-a" id="edA">
+    <div class="ed-stage">
+      <div class="ed-frame">
+        <img src="img/stone.webp" width="1120" height="1400" alt="Gläserner Pflegetiegel mit heller Textur auf Naturstein, daneben der weiße Deckel" loading="lazy" decoding="async">
+      </div>
+      <div class="ed-panel">
+        <div class="stmts">
+          <p class="stmt">Porentiefe Reinigung.</p>
+          <p class="stmt">Hydration.</p>
+          <p class="stmt">Frischer Glow.</p>
+        </div>
+        <p class="cap">Die drei Schritte des Aqua Facial.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ed-b">
+    <div class="wrap ed-b-grid">
+      <div class="edb-img">
+        <img src="img/eucalyptus.webp" width="933" height="1400" alt="Pipettenflasche mit goldgelbem Öl auf einer Holzscheibe, daneben ein Eukalyptuszweig auf weißem Leinen" loading="lazy" decoding="async">
+      </div>
+      <div class="ed-b-text">
+        <h2 class="h2" data-rv>Millimeterarbeit statt Skalpell.</h2>
+        <p data-rv>Der Plasma Pen ist eine nicht-operative Behandlung. Behandelt wird Zone für Zone – vom Unterlid über Mundwinkel- und Lippenfalten bis zur Straffung von Gesicht und Hals. Die Preise beginnen bei 159 € für das Unterlid und reichen bis 1.199 € für Gesicht und Hals.</p>
+        <p data-rv>Wie die Haut reagiert, ist individuell – deshalb steht vor jeder Plasma-Pen-Behandlung ein Gespräch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="berater" id="berater" aria-labelledby="b-h">
+  <div class="wrap b-grid">
+    <div>
+      <h2 class="h2" id="b-h" data-rv>Welche Behandlung passt?</h2>
+      <p class="lead" data-rv>Vier kurze Fragen, dann zeigen wir Ihnen bis zu drei Leistungen aus unserer Preisliste, die zu Ihren Angaben passen. Es dauert etwa eine Minute.</p>
+    </div>
+    <div>
+      <p id="bNojs">Der Behandlungsberater benötigt JavaScript. Alle Leistungen und Preise finden Sie weiter unten in der Preisliste.</p>
+      <div id="bMain" hidden>
+        <div id="bApp">
+          <p class="b-prog" id="bProg"></p>
+          <div id="bStage"></div>
+          <div class="b-nav"><button class="linkbtn" id="bBack" type="button">Zurück</button></div>
+        </div>
+        <div id="bResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="studio" id="studio" aria-labelledby="s-h">
+  <div class="wrap studio-grid">
+    <div class="portrait-col">
+      <div class="portrait">Porträt Nafiseh Koopmann folgt</div>
+      <img class="portrait-hands" src="img/hands.webp" width="933" height="1400" alt="Hände mit Serumfläschchen und Pipette vor hellem Hintergrund" loading="lazy" decoding="async">
+    </div>
+    <div>
+      <h2 class="h2" id="s-h" data-rv>Ein Studio. Eine Ansprechpartnerin.</h2>
+      <p data-rv>Aria Skin Care ist ein inhabergeführtes Studio in Bonn-Duisdorf. Inhaberin ist Nafiseh Koopmann. Sie werden von der Beratung bis zur Nachsorge von derselben Person behandelt.</p>
+      <p data-rv>Das Angebot reicht vom Aqua Facial über Dermaplaning und Plasma Pen bis zu Sugaring und Waxing. Bezahlt wird direkt nach der Behandlung, bar oder mit EC-Karte.</p>
+    </div>
+  </div>
+</section>
+
+<section class="preise" id="preise" aria-labelledby="p-h">
+  <div class="wrap">
+    <h2 class="h2" id="p-h" data-rv>Preise, offen gelegt.</h2>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Preiskategorien" hidden>
+      <button class="tab" role="tab" id="tab-aqua" aria-controls="panel-aqua" aria-selected="true" tabindex="0" type="button">Aqua Facial</button>
+      <button class="tab" role="tab" id="tab-derma" aria-controls="panel-derma" aria-selected="false" tabindex="-1" type="button">Dermaplaning</button>
+      <button class="tab" role="tab" id="tab-plasma" aria-controls="panel-plasma" aria-selected="false" tabindex="-1" type="button">Plasma Pen</button>
+      <button class="tab" role="tab" id="tab-hair" aria-controls="panel-hair" aria-selected="false" tabindex="-1" type="button">Haarentfernung</button>
+      <button class="tab" role="tab" id="tab-more" aria-controls="panel-more" aria-selected="false" tabindex="-1" type="button">Weitere</button>
+    </div>
+
+    <div role="tabpanel" id="panel-aqua" aria-labelledby="tab-aqua">
+      <h3 class="ptitle">Aqua Facial</h3>
+      <table class="ptable"><thead><tr><th scope="col">Leistung</th><th scope="col">Dauer</th><th scope="col">Preis</th></tr></thead><tbody>
+        <tr><td>Aqua Facial Classic</td><td>50 Min.</td><td class="pr req">auf Anfrage</td></tr>
+        <tr><td>Aqua Facial (Signature)</td><td>70 Min.</td><td class="pr">129 €</td></tr>
+        <tr><td>Aqua Facial Acne Special</td><td>70 Min.</td><td class="pr">169 €</td></tr>
+        <tr><td>Aqua Facial Anti Aging</td><td>70–80 Min.</td><td class="pr">179 €</td></tr>
+        <tr><td>Aqua Facial Luxus Treatment</td><td>80 Min.</td><td class="pr">199 €</td></tr>
+        <tr><td>Zusatz Hals &amp; Dekolleté</td><td>20 Min.</td><td class="pr">39 €</td></tr>
+      </tbody></table>
+    </div>
+    <div role="tabpanel" id="panel-derma" aria-labelledby="tab-derma">
+      <h3 class="ptitle">Dermaplaning</h3>
+      <table class="ptable"><thead><tr><th scope="col">Leistung</th><th scope="col">Dauer</th><th scope="col">Preis</th></tr></thead><tbody>
+        <tr><td>Dermaplaning Classic</td><td>ca. 50 Min.</td><td class="pr">89 €</td></tr>
+        <tr><td>Deep Detox &amp; Glow (Aqua Facial + Dermaplaning)</td><td>–</td><td class="pr">149 €</td></tr>
+      </tbody></table>
+    </div>
+    <div role="tabpanel" id="panel-plasma" aria-labelledby="tab-plasma">
+      <h3 class="ptitle">Plasma Pen</h3>
+      <table class="ptable"><thead><tr><th scope="col">Leistung</th><th scope="col">Dauer</th><th scope="col">Preis</th></tr></thead><tbody>
+        <tr><td>Plasma Pen Unterlidstraffung</td><td>ca. 60 Min.</td><td class="pr">ab 159 €</td></tr>
+        <tr><td>Plasma Pen Mundwinkelfalten</td><td>–</td><td class="pr">ab 159 €</td></tr>
+        <tr><td>Plasma Pen Lippenfalten</td><td>–</td><td class="pr">ab 209 €</td></tr>
+        <tr><td>Plasma Pen Oberlidstraffung</td><td>ca. 60 Min.</td><td class="pr">ab 359 €</td></tr>
+        <tr><td>Plasma Pen Gesichtsstraffung komplett</td><td>ca. 90 Min.</td><td class="pr">789 €</td></tr>
+        <tr><td>Plasma Pen Gesichts- &amp; Halsstraffung</td><td>ca. 120 Min.</td><td class="pr">1.199 €</td></tr>
+      </tbody></table>
+    </div>
+    <div role="tabpanel" id="panel-hair" aria-labelledby="tab-hair">
+      <h3 class="ptitle">Haarentfernung</h3>
+      <table class="ptable"><thead><tr><th scope="col">Leistung</th><th scope="col">Dauer</th><th scope="col">Preis</th></tr></thead><tbody>
+        <tr><td>Waxing Bikini klassisch</td><td>–</td><td class="pr">26 €</td></tr>
+        <tr><td>Waxing Bikini komplett</td><td>–</td><td class="pr">49 €</td></tr>
+        <tr><td>Beine komplett</td><td>–</td><td class="pr">34 €</td></tr>
+        <tr><td>Oberschenkel</td><td>–</td><td class="pr">24 €</td></tr>
+        <tr><td>Unterschenkel</td><td>–</td><td class="pr">24 €</td></tr>
+        <tr><td>Achseln</td><td>–</td><td class="pr">21 €*</td></tr>
+        <tr><td>Unterer Rücken</td><td>–</td><td class="pr">24 €*</td></tr>
+        <tr><td>Schultern</td><td>–</td><td class="pr">28 €*</td></tr>
+      </tbody></table>
+      <p class="foot">* Auf der Buchungsseite abweichend angegeben (Achseln 16 €, unterer Rücken 28 €, Schultern 38 €). Es gilt der Preis zum Zeitpunkt der Buchung.</p>
+    </div>
+    <div role="tabpanel" id="panel-more" aria-labelledby="tab-more">
+      <h3 class="ptitle">Weitere</h3>
+      <table class="ptable"><thead><tr><th scope="col">Leistung</th><th scope="col">Dauer</th><th scope="col">Preis</th></tr></thead><tbody>
+        <tr><td>BioRePeel</td><td>–</td><td class="pr req">auf Anfrage</td></tr>
+        <tr><td>Microneedling</td><td>–</td><td class="pr req">auf Anfrage</td></tr>
+      </tbody></table>
+    </div>
+
+    <p class="pay">Bezahlung direkt nach der Behandlung, bar oder mit EC-Karte.</p>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="f-h">
+  <div class="wrap">
+    <h2 class="h2" id="f-h" data-rv>Häufige Fragen</h2>
+    <div class="faq-list">
+      <details><summary>Wie buche ich einen Termin? <span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>Sie buchen online über die <a href="https://www.aria-skincare.de/book-online" target="_blank" rel="noopener">Buchungsseite des Studios</a>.</p></div></details>
+      <details><summary>Wie bezahle ich? <span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>Direkt nach der Behandlung, bar oder mit EC-Karte.</p></div></details>
+      <details><summary>Welcher Preis gilt? <span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>Es gilt der Preis, der zum Zeitpunkt der Buchung im Studio oder auf der Website angegeben ist.</p></div></details>
+      <details><summary>Gibt es Paketpreise für Waxing oder Sugaring? <span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>Ja, für regelmäßige Behandlungen auf Anfrage.</p></div></details>
+      <details><summary>Was ist der Unterschied zwischen Sugaring und Waxing? <span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>Sugaring arbeitet mit einer Paste aus Zucker, Wasser und Zitrone, Waxing mit Wachs. Welche Methode zu Ihnen passt, besprechen wir vor Ort.</p></div></details>
+      <details><summary>Ist der Behandlungsberater eine Hautanalyse? <span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>Nein. Der Berater gibt eine unverbindliche Orientierung anhand Ihrer Angaben und ersetzt kein Gespräch im Studio.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="termin" id="termin" aria-labelledby="t-h">
+  <div class="wrap termin-grid">
+    <div class="termin-info">
+      <h2 class="h2" id="t-h" data-rv>Termin wählen.</h2>
+      <address>Aria Skin Care<br>Rochusstraße 202<br>53123 Bonn-Duisdorf</address>
+      <p>Telefon: wird ergänzt</p>
+      <p>Öffnungszeiten: wird ergänzt</p>
+      <a class="btn" href="https://www.aria-skincare.de/book-online" target="_blank" rel="noopener">Zur Online-Buchung <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div>
+      <form class="form" id="reqForm" novalidate>
+        <p class="small muted">Demo-Formular: Es wird nichts gesendet. Mit * markierte Felder sind Pflichtfelder.</p>
+        <div class="errsum" id="errSum" role="alert" tabindex="-1" hidden></div>
+        <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" type="text" autocomplete="name" required><p class="err" id="err-name" hidden></p></div>
+        <div class="field"><label for="f-mail">E-Mail *</label><input id="f-mail" name="email" type="email" autocomplete="email" required><p class="err" id="err-mail" hidden></p></div>
+        <div class="field"><label for="f-tel">Telefon (optional)</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="f-treat">Behandlung</label>
+          <select id="f-treat" name="treatment">
+            <option value="unsure">Noch unsicher</option>
+            <optgroup label="Aqua Facial">
+              <option value="aqua_classic">Aqua Facial Classic</option>
+              <option value="aqua129">Aqua Facial (Signature)</option>
+              <option value="acne169">Aqua Facial Acne Special</option>
+              <option value="aa179">Aqua Facial Anti Aging</option>
+              <option value="lux199">Aqua Facial Luxus Treatment</option>
+            </optgroup>
+            <optgroup label="Dermaplaning">
+              <option value="derma89">Dermaplaning Classic</option>
+              <option value="detox149">Deep Detox &amp; Glow</option>
+            </optgroup>
+            <optgroup label="Plasma Pen">
+              <option value="pp_unter159">Plasma Pen Unterlidstraffung</option>
+              <option value="pp_mund159">Plasma Pen Mundwinkelfalten</option>
+              <option value="pp_lippe209">Plasma Pen Lippenfalten</option>
+              <option value="pp_ober359">Plasma Pen Oberlidstraffung</option>
+              <option value="pp_face789">Plasma Pen Gesichtsstraffung komplett</option>
+              <option value="pp_hals1199">Plasma Pen Gesichts- &amp; Halsstraffung</option>
+            </optgroup>
+            <optgroup label="Weitere">
+              <option value="bio">BioRePeel</option>
+              <option value="micro">Microneedling</option>
+              <option value="wax">Sugaring &amp; Waxing</option>
+            </optgroup>
+          </select></div>
+        <div class="field"><label for="f-when">Wunschzeitraum</label><input id="f-when" name="when" type="text"></div>
+        <div class="field"><label for="f-msg">Nachricht</label><textarea id="f-msg" name="message"></textarea></div>
+        <div class="field">
+          <div class="check"><input id="f-consent" name="consent" type="checkbox" required><label for="f-consent">Ich habe die Datenschutzhinweise gelesen. *</label></div>
+          <p class="err" id="err-consent" hidden></p>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div><button class="btn" type="submit">Anfrage prüfen <span class="arr" aria-hidden="true">→</span></button></div>
+      </form>
+      <div class="done" id="done" tabindex="-1" hidden>
+        <p id="doneText"></p>
+        <a class="btn" href="https://www.aria-skincare.de/book-online" target="_blank" rel="noopener">Zur Online-Buchung <span class="arr" aria-hidden="true">→</span></a>
+        <button class="linkbtn" id="again" type="button" style="margin-left:20px">Neue Demo-Anfrage</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot-bar">
+  <div class="wrap">
+    <a class="mark" href="#top">Aria Skin Care</a>
+    <address>Rochusstraße 202<br>53123 Bonn-Duisdorf</address>
+    <div class="foot-links">
+      <a href="https://www.aria-skincare.de/" target="_blank" rel="noopener">Impressum</a>
+      <a href="https://www.aria-skincare.de/" target="_blank" rel="noopener">Datenschutz</a>
+      <a href="https://www.aria-skincare.de/agb" target="_blank" rel="noopener">AGB</a>
+    </div>
+    <p class="small muted">Private Demo eines Relaunch-Konzepts · nicht indexiert · Fotos: Unsplash (illustrativ)</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const root=document.documentElement;
+root.classList.add('js-on');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const desk=matchMedia('(min-width: 900px)');
+const EASE='cubic-bezier(.2,.7,.2,1)';
+let lenis=null;
+
+function goTo(t){
+  const el=typeof t==='string'?$(t):t; if(!el)return;
+  if(lenis){lenis.scrollTo(el,{offset:-80});}
+  else el.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'});
+}
+
+/* ---------- Menu sheet ---------- */
+const sheet=$('#sheet'), menuBtn=$('#menuBtn'), menuClose=$('#menuClose');
+function focusables(){return $$('a[href],button:not([disabled])',sheet);}
+function openMenu(){
+  sheet.hidden=false; menuBtn.setAttribute('aria-expanded','true'); root.classList.add('menu-open');
+  if(lenis)lenis.stop(); menuClose.focus();
+}
+function closeMenu(ret=true){
+  if(sheet.hidden)return;
+  sheet.hidden=true; menuBtn.setAttribute('aria-expanded','false'); root.classList.remove('menu-open');
+  if(lenis)lenis.start(); if(ret)menuBtn.focus();
+}
+menuBtn.addEventListener('click',()=>menuBtn.getAttribute('aria-expanded')==='true'?closeMenu():openMenu());
+menuClose.addEventListener('click',()=>closeMenu());
+document.addEventListener('keydown',e=>{
+  if(sheet.hidden)return;
+  if(e.key==='Escape'){e.preventDefault();closeMenu();return;}
+  if(e.key==='Tab'){
+    const f=focusables(); if(!f.length)return;
+    const first=f[0], last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+});
+desk.addEventListener('change',()=>{if(desk.matches)closeMenu(false);});
+
+/* ---------- Anchor links ---------- */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a)return;
+  const id=a.getAttribute('href'); if(id.length<2)return;
+  const el=$(id); if(!el)return;
+  e.preventDefault();
+  closeMenu(false);
+  try{history.pushState(null,'',id);}catch(_){}
+  goTo(el);
+});
+
+/* ---------- Header hide on scroll ---------- */
+{
+  const hdr=$('#hdr'); let last=scrollY;
+  addEventListener('scroll',()=>{
+    const y=scrollY, d=y-last; last=y;
+    if(reduce.matches||y<120||!sheet.hidden||hdr.contains(document.activeElement)){hdr.classList.remove('is-hidden');return;}
+    if(d>4)hdr.classList.add('is-hidden'); else if(d<-4)hdr.classList.remove('is-hidden');
+  },{passive:true});
+}
+
+/* ---------- Behandlungen ---------- */
+const rows=$$('.trow'), frameImgs=$$('.tframe img');
+function setActive(i){
+  rows.forEach((r,k)=>r.classList.toggle('is-active',k===i));
+  frameImgs.forEach((im,k)=>im.classList.toggle('is-active',k===i));
+}
+rows.forEach((r,i)=>{
+  r.addEventListener('mouseenter',()=>{if(desk.matches&&matchMedia('(hover:hover)').matches)setActive(i);});
+  r.addEventListener('focusin',()=>{if(desk.matches)setActive(i);});
+  r.addEventListener('click',()=>{if(desk.matches)setActive(i);});
+});
+
+/* ---------- Preis-Tabs ---------- */
+{
+  const list=$('#tabs'), tabs=$$('[role=tab]',list), panels=tabs.map(t=>$('#'+t.getAttribute('aria-controls')));
+  list.hidden=false;
+  const sel=(i,focus)=>{
+    tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;panels[k].hidden=k!==i;});
+    if(focus)tabs[i].focus();
+    tabs[i].scrollIntoView({block:'nearest',inline:'nearest'});
+  };
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>sel(i)));
+  list.addEventListener('keydown',e=>{
+    const i=tabs.indexOf(document.activeElement); if(i<0)return;
+    let n=null;
+    if(e.key==='ArrowRight')n=(i+1)%tabs.length;
+    else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+    else if(e.key==='Home')n=0; else if(e.key==='End')n=tabs.length-1;
+    if(n!==null){e.preventDefault();sel(n,true);}
+  });
+  panels.forEach((p,k)=>p.hidden=k!==0);
+}
+
+/* ---------- Berater ---------- */
+{
+const S=[
+ {id:'aqua129',name:'Aqua Facial (Signature)',dur:'70 Min.',price:129,pl:'129 €',tags:['hydra','texture','gentle'],i:1},
+ {id:'acne169',name:'Aqua Facial Acne Special',dur:'70 Min.',price:169,pl:'169 €',tags:['acne','gentle','device'],i:1},
+ {id:'aa179',name:'Aqua Facial Anti Aging',dur:'70–80 Min.',price:179,pl:'179 €',tags:['aging','hydra','gentle'],i:1},
+ {id:'lux199',name:'Aqua Facial Luxus Treatment',dur:'80 Min.',price:199,pl:'199 €',tags:['aging','hydra','texture','device'],i:2},
+ {id:'derma89',name:'Dermaplaning Classic',dur:'ca. 50 Min.',price:89,pl:'89 €',tags:['texture','gentle'],i:1},
+ {id:'detox149',name:'Deep Detox & Glow',dur:'Aqua Facial + Dermaplaning',price:149,pl:'149 €',tags:['texture','hydra','acne','gentle'],i:1},
+ {id:'pp_unter159',name:'Plasma Pen Unterlidstraffung',dur:'ca. 60 Min.',price:159,pl:'ab 159 €',tags:['aging','zone','device'],i:3},
+ {id:'pp_mund159',name:'Plasma Pen Mundwinkelfalten',dur:'Dauer im Gespräch',price:159,pl:'ab 159 €',tags:['aging','zone','device'],i:3},
+ {id:'pp_lippe209',name:'Plasma Pen Lippenfalten',dur:'Dauer im Gespräch',price:209,pl:'ab 209 €',tags:['aging','zone','device'],i:3},
+ {id:'pp_ober359',name:'Plasma Pen Oberlidstraffung',dur:'ca. 60 Min.',price:359,pl:'ab 359 €',tags:['aging','zone','device'],i:3},
+ {id:'pp_face789',name:'Plasma Pen Gesichtsstraffung komplett',dur:'ca. 90 Min.',price:789,pl:'789 €',tags:['aging','device'],i:3},
+ {id:'bio',name:'BioRePeel',dur:'Dauer im Gespräch',price:null,pl:'Preis auf Anfrage',tags:['texture','acne','device'],i:2},
+ {id:'micro',name:'Microneedling',dur:'Dauer im Gespräch',price:null,pl:'Preis auf Anfrage',tags:['texture','aging','device'],i:2},
+ {id:'wax',name:'Sugaring & Waxing',dur:'je nach Zone',price:21,pl:'ab 21 €',tags:['hair'],i:1}
+];
+const Q=[
+ {k:'goal',t:'Was möchten Sie erreichen?',o:[['acne','Unreinheiten beruhigen'],['hydra','Mehr Feuchtigkeit und Frische'],['aging','Feine Linien und Spannkraft'],['texture','Ebeneres, feineres Hautbild'],['hair','Glatte Haut ohne Haare']]},
+ {k:'exp',t:'Wie viel Erfahrung haben Sie?',o:[['new','Das wäre meine erste professionelle Behandlung'],['some','Ich hatte schon einzelne Behandlungen'],['regular','Ich lasse regelmäßig behandeln']]},
+ {k:'interest',t:'Was interessiert Sie am meisten?',o:[['gentle','Eine pflegende Gesichtsbehandlung'],['device','Eine intensivere, apparative Behandlung'],['zone','Eine gezielte Zone, z. B. Augenlid oder Lippen'],['open','Ich lasse mich gern beraten']]},
+ {k:'budget',t:'Welchen Rahmen haben Sie im Blick?',o:[['100','Bis 100 €'],['200','Bis 200 €'],['400','Bis 400 €'],['any','Offen']]}
+];
+const GL={acne:'Unreinheiten',hydra:'Feuchtigkeit',aging:'Spannkraft',texture:'Hautbild'};
+const IL={gentle:'pflegend',device:'apparativ',zone:'gezielte Zone'};
+const st={step:0,a:{}};
+const main=$('#bMain'), app=$('#bApp'), stage=$('#bStage'), prog=$('#bProg'), back=$('#bBack'), res=$('#bResult');
+let busy=false;
+$('#bNojs').hidden=true; main.hidden=false;
+
+function compute(){
+  const a=st.a, budget=a.budget==='any'?Infinity:+a.budget;
+  const sc=s=>{let n=0;
+    if(s.tags.includes(a.goal))n+=3;
+    if(a.interest==='open')n+=1; else if(s.tags.includes(a.interest))n+=2;
+    if(a.exp==='new'&&s.i===3)n-=2;
+    if(a.exp==='regular'&&s.i>=2)n+=1;
+    return n;};
+  const ok=s=>s.price==null||s.price<=budget;
+  const cmp=(x,y)=>y.sc-x.sc||(x.price??1e9)-(y.price??1e9);
+  const pool=S.filter(s=>a.goal==='hair'?s.id==='wax':(s.id!=='wax'&&s.tags.includes(a.goal))).map(s=>({...s,sc:sc(s)}));
+  let list=pool.filter(ok).sort(cmp).slice(0,3), over=false;
+  if(!list.length){list=pool.slice().sort((x,y)=>x.price-y.price||cmp(x,y)).slice(0,3);over=true;}
+  else if(list.length<2){const extra=pool.filter(s=>!ok(s)).sort((x,y)=>x.price-y.price||cmp(x,y)).slice(0,3-list.length).map(s=>({...s,ov:true}));list=list.concat(extra);}
+  return {list,over,hair:a.goal==='hair'};
+}
+function reason(s){
+  const a=st.a, p=[];
+  if(a.goal!=='hair'&&s.tags.includes(a.goal))p.push(GL[a.goal]);
+  if(a.interest!=='open'&&s.tags.includes(a.interest))p.push(IL[a.interest]);
+  if(a.exp==='new'&&s.i<=1)p.push('guter Einstieg');
+  if(s.price==null)p.push('Preis im Gespräch');
+  else if(a.budget!=='any'&&s.price<=+a.budget)p.push('im Budget');
+  if(a.goal==='hair')p.push('Methode im Gespräch');
+  return p.length?'Passt zu: '+p.join(' · '):'Passt zu Ihren Angaben';
+}
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function renderQ(focus){
+  const q=Q[st.step], cur=st.a[q.k];
+  prog.textContent='Frage '+(st.step+1)+' von '+Q.length;
+  back.hidden=st.step===0;
+  const hid='bq-h';
+  stage.innerHTML='<div class="bq"><h3 id="'+hid+'" tabindex="-1">'+esc(q.t)+'</h3><div class="opts" role="radiogroup" aria-labelledby="'+hid+'"></div></div>';
+  const g=$('.opts',stage);
+  q.o.forEach(([v,l],i)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='opt'; b.setAttribute('role','radio'); b.dataset.v=v;
+    b.setAttribute('aria-checked',cur===v?'true':'false');
+    b.tabIndex=(cur?cur===v:i===0)?0:-1;
+    const s=document.createElement('span'); s.textContent=l; b.appendChild(s);
+    g.appendChild(b);
+  });
+  if(focus)$('#bq-h').focus({preventScroll:true});
+}
+function renderResult(){
+  const {list,over,hair}=compute();
+  let h='<div class="b-res"><h3 id="bres-h" tabindex="-1">Ihre Orientierung</h3>';
+  if(over)h+='<p class="note">Knapp über Ihrem Rahmen: Diese Leistungen liegen etwas oberhalb Ihres Budgets.</p>';
+  if(hair)h+='<p class="note">Für regelmäßige Behandlungen gibt es Paketpreise auf Anfrage.</p>';
+  h+='<ul class="res-list">';
+  list.forEach(s=>{h+='<li><div class="res-top"><span class="res-name">'+esc(s.name)+'</span><span class="res-price">'+esc(s.pl)+'</span></div><p class="res-sub">'+esc(s.dur)+' · '+esc(s.ov?'Knapp über Ihrem Rahmen':reason(s))+'</p></li>';});
+  h+='</ul><p class="disc">Unverbindliche Orientierung, keine Diagnose. Ob eine Behandlung für Ihre Haut geeignet ist, klärt das persönliche Gespräch im Studio.</p>';
+  h+='<div class="b-actions"><button class="btn" id="bReq" type="button">Diese Auswahl anfragen <span class="arr" aria-hidden="true">→</span></button><button class="linkbtn" id="bRestart" type="button">Neu starten</button><button class="linkbtn" id="bBack2" type="button">Zurück</button></div></div>';
+  res.innerHTML=h; app.hidden=true;
+  $('#bres-h').focus({preventScroll:true});
+  $('#bReq').addEventListener('click',()=>{
+    const sel=$('#f-treat'); if(list[0]&&sel)sel.value=list[0].id;
+    goTo('#termin');
+  });
+  $('#bRestart').addEventListener('click',()=>swap(()=>{st.step=0;st.a={};res.innerHTML='';app.hidden=false;renderQ(true);}));
+  $('#bBack2').addEventListener('click',()=>swap(()=>{st.step=Q.length-1;res.innerHTML='';app.hidden=false;renderQ(true);}));
+}
+async function swap(fn){
+  if(busy)return; busy=true;
+  const anim=!reduce.matches&&main.animate;
+  try{
+    if(anim)await main.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-16px)'}],{duration:220,easing:EASE,fill:'forwards'}).finished;
+    fn();
+    if(anim){main.getAnimations().forEach(x=>x.cancel());main.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:240,easing:EASE});}
+  }catch(_){main.getAnimations().forEach(x=>x.cancel());fn();}
+  busy=false;
+}
+function choose(btn){
+  const q=Q[st.step]; st.a[q.k]=btn.dataset.v;
+  $$('.opt',stage).forEach(o=>{const c=o===btn;o.setAttribute('aria-checked',c?'true':'false');o.tabIndex=c?0:-1;});
+  setTimeout(()=>swap(()=>{
+    if(st.step<Q.length-1){st.step++;renderQ(true);}
+    else renderResult();
+  }),260);
+}
+stage.addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!busy)choose(b);});
+stage.addEventListener('keydown',e=>{
+  const b=e.target.closest('.opt'); if(!b)return;
+  const opts=$$('.opt',stage), i=opts.indexOf(b); let n=null;
+  if(e.key==='ArrowDown'||e.key==='ArrowRight')n=(i+1)%opts.length;
+  else if(e.key==='ArrowUp'||e.key==='ArrowLeft')n=(i-1+opts.length)%opts.length;
+  else if(e.key==='Home')n=0; else if(e.key==='End')n=opts.length-1;
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!busy)choose(b);return;}
+  if(n!==null){e.preventDefault();opts.forEach(o=>o.tabIndex=-1);opts[n].tabIndex=0;opts[n].focus();}
+});
+back.addEventListener('click',()=>{if(st.step>0)swap(()=>{st.step--;renderQ(true);});});
+renderQ(false);
+}
+
+/* ---------- Formular ---------- */
+{
+const form=$('#reqForm'), sum=$('#errSum'), done=$('#done'), txt=$('#doneText');
+const fields={
+  name:{el:$('#f-name'),err:$('#err-name'),msg:'Bitte geben Sie Ihren Namen an.',test:v=>v.trim().length>0},
+  email:{el:$('#f-mail'),err:$('#err-mail'),msg:'Bitte geben Sie eine gültige E-Mail-Adresse an.',test:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())},
+  consent:{el:$('#f-consent'),err:$('#err-consent'),msg:'Bitte bestätigen Sie, dass Sie die Datenschutzhinweise gelesen haben.',test:(v,el)=>el.checked}
+};
+const labels={name:'Name',email:'E-Mail',consent:'Datenschutzhinweise'};
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(form.elements.website.value)return;
+  const bad=[];
+  Object.entries(fields).forEach(([k,f])=>{
+    const good=f.test(f.el.value,f.el);
+    f.el.setAttribute('aria-invalid',good?'false':'true');
+    if(good){f.el.removeAttribute('aria-describedby');f.err.hidden=true;}
+    else{f.err.textContent=f.msg;f.err.hidden=false;f.el.setAttribute('aria-describedby',f.err.id);bad.push(k);}
+  });
+  if(bad.length){
+    sum.innerHTML='<p>Bitte prüfen Sie diese Angaben:</p><ul>'+bad.map(k=>'<li><a href="#'+fields[k].el.id+'" data-f="'+k+'">'+labels[k]+'</a></li>').join('')+'</ul>';
+    sum.hidden=false;
+    fields[bad[0]].el.focus();
+    return;
+  }
+  sum.hidden=true; sum.innerHTML='';
+  txt.textContent='';
+  const nm=document.createElement('span'); nm.className='echo'; nm.textContent=form.elements.name.value.trim();
+  txt.append('Danke, ',nm,'. Dies ist eine Demo – es wurde nichts gesendet. Für einen echten Termin nutzen Sie bitte die Online-Buchung.');
+  form.hidden=true; done.hidden=false;
+  done.focus({preventScroll:true}); goTo(done);
+});
+sum.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-f]'); if(!a)return;
+  e.preventDefault(); e.stopPropagation(); fields[a.dataset.f].el.focus();
+});
+$('#again').addEventListener('click',()=>{
+  form.reset(); Object.values(fields).forEach(f=>{f.el.setAttribute('aria-invalid','false');f.err.hidden=true;});
+  done.hidden=true; form.hidden=false; fields.name.el.focus();
+});
+}
+
+/* ---------- Motion (GSAP / ScrollTrigger / Lenis) ---------- */
+let ctx=null;
+try{
+  if(!reduce.matches&&window.gsap&&window.ScrollTrigger&&window.Lenis){
+    gsap.registerPlugin(ScrollTrigger);
+    root.classList.add('js-motion');
+    lenis=new Lenis({lerp:.1});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));
+    gsap.ticker.lagSmoothing(0);
+    ctx=gsap.context(()=>{
+      // Hero
+      const tl=gsap.timeline();
+      tl.fromTo('.hero-img-wrap',{clipPath:'inset(0% 0% 100% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.3,ease:'power3.inOut'},0)
+        .from('.h1 .line>span',{yPercent:105,duration:1.1,ease:'power3.out',stagger:.14},0.25)
+        .from('[data-hero]',{y:20,opacity:0,duration:.8,ease:'power3.out',stagger:.1},0.75);
+      gsap.fromTo('.hero-img',{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+      // Reveals
+      gsap.utils.toArray('[data-rv]').forEach(el=>{
+        gsap.from(el,{y:28,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+      });
+
+      // Treatments: active row by scroll
+      rows.forEach((r,i)=>{
+        ScrollTrigger.create({trigger:r,start:'top 58%',end:'bottom 58%',onToggle:s=>{if(s.isActive&&desk.matches)setActive(i);}});
+      });
+
+      // Editorial A: pinned scale + statements
+      const st2=gsap.timeline({scrollTrigger:{trigger:'#edA',start:'top top',end:'+=280%',pin:true,scrub:.6,anticipatePin:1}});
+      st2.fromTo('.ed-frame',{clipPath:'inset(17% 19% 17% 19%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',duration:1},0)
+         .fromTo('.ed-frame img',{scale:1.18},{scale:1,ease:'none',duration:3.6},0)
+         .fromTo('.ed-panel',{autoAlpha:0},{autoAlpha:1,duration:.3},.9);
+      const sm=gsap.utils.toArray('.stmt');
+      sm.forEach((s,i)=>{
+        const at=1+i*1.2;
+        st2.fromTo(s,{autoAlpha:0,y:28},{autoAlpha:1,y:0,duration:.35,ease:'power2.out'},at);
+        if(i<sm.length-1)st2.to(s,{autoAlpha:0,y:-28,duration:.35,ease:'power2.in'},at+.85);
+      });
+      st2.to({},{duration:.4});
+
+      // Editorial B: parallax
+      gsap.fromTo('.edb-img img',{yPercent:-12},{yPercent:12,ease:'none',scrollTrigger:{trigger:'.edb-img',start:'top bottom',end:'bottom top',scrub:true}});
+    });
+    addEventListener('load',()=>ScrollTrigger.refresh());
+  }
+}catch(err){
+  console.warn('Motion deaktiviert:',err);
+  try{ctx&&ctx.revert();}catch(_){}
+  try{lenis&&lenis.destroy();}catch(_){}
+  lenis=null; root.classList.remove('js-motion');
+}
+}
+</script>
+</body>
+</html>
