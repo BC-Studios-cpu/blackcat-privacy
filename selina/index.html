@@ -119,7 +119,7 @@ button{font-family:inherit;touch-action:manipulation}
 .stage img[data-k="lips"]{object-position:50% 60%}
 .stage img[data-k="henna"]{object-position:50% 40%}
 .wipe{position:absolute;top:0;bottom:0;left:-20%;width:140%;background:var(--field);transform:translateX(-105%) skewX(-14deg);pointer-events:none}
-.tabs{display:flex;flex-wrap:wrap;gap:6px 28px;margin-bottom:24px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px 28px;margin-bottom:24px;padding-left:16px}
 .tab{position:relative;background:none;border:0;padding:8px 0 8px 0;color:var(--muted);font:400 clamp(28px,3.6vw,52px)/1.08 var(--display);text-align:left;cursor:pointer}
 .tab::before{content:"";position:absolute;left:-14px;top:50%;width:2px;height:.7em;margin-top:-.35em;background:var(--accent);opacity:0;transform:rotate(-14deg);transition:opacity .2s var(--ease)}
 .tab[aria-selected=true]{color:var(--ink)}
@@ -153,7 +153,7 @@ html:not(.js) .panel[hidden]{display:block!important}
  .js .d-stage{position:sticky;top:0;height:100svh;overflow:hidden;padding:0}
  .js .d-item{position:absolute;inset:0;margin:0;padding:0;max-width:none;display:block;opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
  .js .d-item.on{opacity:1}
- .js .d-item img{position:absolute;left:12%;right:0;top:calc(var(--nav) + 12px);width:88%;height:46svh;aspect-ratio:auto;transform-origin:50% 50%;will-change:transform}
+ .js .d-item img{position:absolute;left:12%;right:0;top:calc(var(--nav) + 12px);width:88%;height:46svh;aspect-ratio:auto;transform-origin:100% 50%;will-change:transform}
  .js .d-item figcaption{position:absolute;left:var(--edge);width:calc(100% - var(--edge) * 2 - 12%);top:calc(var(--nav) + 12px + 46svh - 36px);font-size:clamp(26px,7.2vw,34px);padding:20px 20px 20px 0}
  @media (max-width:899px){.js .d-track{height:260vh}}
  @media (min-width:900px){
@@ -295,6 +295,8 @@ footer{background:var(--bg);padding-block:48px;border-top:1px solid var(--line)}
  .js .flow-line{transform:none}
 }
 .demo-bar{position:fixed;left:0;right:0;bottom:0;z-index:150;background:var(--ink);color:var(--bg);font-size:15px;line-height:1.4;padding:10px var(--edge);text-align:center}body{padding-bottom:64px}
+html{overflow-x:hidden}@supports (overflow:clip){html{overflow-x:clip}}
+.scroller{overscroll-behavior-x:contain}.hero,.stage,.d-stage{contain:paint}
 </style>
 </head>
 <body id="top">
