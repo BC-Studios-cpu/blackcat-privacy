@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espresso Galerie · Werkstatt Duisdorf</title>
+<meta name="description" content="Verkaufsdemo von SVBC Media: Lösungsvorschlag für die Espresso Galerie, Reparaturannahme, Statusverfolgung und Werkstatt-Dashboard. Alle Daten fiktiv.">
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){try{var o=JSON.parse(localStorage.getItem('eg-demo-v1')||'null');if(o&&(o.theme==='light'||o.theme==='dark'))document.documentElement.setAttribute('data-theme',o.theme)}catch(e){}document.documentElement.classList.add('js')})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#F4EFE7;--tone:#E9E1D5;--tone2:#DDD3C4;--text:#211814;--muted:#5C534C;--accent:#6A3A22;
+  --field:#241A15;--onField:#F1E8DC;--steel:#8E9296;--ok:#2F5D3A;--warn:#8A4B0F;--onAccent:#F4EFE7;
+  --bar-h:104px;--gut:20px;--sec:88px;--nav-h:0px;--ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#15110E;--tone:#1F1915;--tone2:#2A221D;--text:#EFE7DC;--muted:#B5AA9E;--accent:#D3A577;
+    --field:#0E0B09;--onField:#F1E8DC;--steel:#6E7276;--ok:#8CC79A;--warn:#E2A866;--onAccent:#15110E;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#15110E;--tone:#1F1915;--tone2:#2A221D;--text:#EFE7DC;--muted:#B5AA9E;--accent:#D3A577;
+  --field:#0E0B09;--onField:#F1E8DC;--steel:#6E7276;--ok:#8CC79A;--warn:#E2A866;--onAccent:#15110E;color-scheme:dark;
+}
+@media (min-width:900px){:root{--bar-h:64px;--gut:32px;--sec:144px}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ground);color:var(--text);font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;font-weight:400;font-variant-numeric:tabular-nums;padding-top:var(--bar-h);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{margin:0;font-weight:720;line-height:1.12;letter-spacing:-.01em;font-stretch:108%;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,44px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px;line-height:1.25}
+h4{font-size:17px;font-weight:720;line-height:1.3}
+p{margin:0 0 16px}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--accent);text-underline-offset:3px}
+button{font-family:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.field :focus-visible{outline-color:var(--onField)}
+main{display:block;scroll-margin-top:var(--bar-h)}
+main:focus,h1:focus,h2:focus{outline:none}
+[id]{scroll-margin-top:calc(var(--bar-h) + 16px)}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:var(--onAccent);padding:12px 16px;z-index:100}
+.skip:focus{left:8px}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 var(--gut)}
+.muted{color:var(--muted)}
+.small{font-size:15px}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+
+/* Leiste */
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--bar-h);background:var(--tone)}
+.bar-in{height:100%;display:grid;grid-template-columns:1fr auto;grid-template-rows:56px 48px;align-items:center;column-gap:12px;padding:0 var(--gut);max-width:1600px;margin:0 auto}
+.brand{display:block;text-decoration:none;color:var(--text);line-height:1.15;min-height:44px;padding-top:2px}
+.brand b{display:block;font-weight:720;font-size:17px;font-stretch:100%;letter-spacing:-.01em;white-space:nowrap}
+@media (min-width:900px){.brand b{font-size:19px;font-stretch:112%}}
+.brand span{display:block;font-size:15px;color:var(--muted)}
+.ctrl{display:flex;gap:6px;align-items:center}
+.seg{grid-column:1/-1;display:flex;gap:2px}
+.seg a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:var(--tone2);color:var(--text);text-decoration:none;font-weight:560;touch-action:manipulation}
+.seg a[aria-current="page"]{background:var(--accent);color:var(--onAccent)}
+@media (min-width:900px){
+  .bar-in{grid-template-columns:auto 1fr auto;grid-template-rows:64px;column-gap:32px}
+  .seg{grid-column:2;grid-row:1;justify-self:start;gap:2px}
+  .ctrl{grid-column:3;grid-row:1}
+  .seg a{flex:none;min-width:168px}
+}
+
+/* Buttons und Eingaben */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:0;background:var(--accent);color:var(--onAccent);font-family:inherit;font-size:17px;font-weight:560;line-height:1.2;text-decoration:none;cursor:pointer;touch-action:manipulation;text-align:center}
+.btn.sec{background:var(--tone2);color:var(--text)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+.field .btn.sec{background:rgba(241,232,220,.16);color:var(--onField)}
+.field .btn{background:var(--onField);color:var(--field)}
+.field .btn.sec{background:rgba(241,232,220,.16);color:var(--onField)}
+.bar .btn{min-height:44px;padding:0 12px;font-size:15px;white-space:nowrap}
+.bar .btn.sec{background:var(--tone2)}
+@media (hover:hover){
+  .btn:hover{background:var(--text);color:var(--ground)}
+  .btn.sec:hover{background:var(--accent);color:var(--onAccent)}
+  .field .btn:hover{background:var(--accent);color:var(--onAccent)}
+  .field .btn.sec:hover{background:var(--onField);color:var(--field)}
+  .seg a:hover{background:var(--tone2);filter:none;text-decoration:underline}
+  .seg a[aria-current="page"]:hover{background:var(--accent);text-decoration:none}
+}
+.linkbtn{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;touch-action:manipulation}
+input[type=text],input[type=email],input[type=tel],input[type=search],input[type=number],input[type=date],input[type=time],select,textarea{display:block;width:100%;min-height:48px;padding:12px 16px;background:var(--tone2);color:var(--text);border:0;border-radius:0;font-family:inherit;font-size:17px;line-height:1.4;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+select{background-image:none;padding-right:44px;cursor:pointer;position:relative}
+.selw{position:relative}
+.selw::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:rotate(45deg);pointer-events:none}
+textarea{min-height:140px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;margin:0;accent-color:var(--accent);flex:none}
+[aria-invalid="true"]{outline:2px solid var(--warn)}
+.fld{margin:0 0 24px}
+.fld>label,.fld>.lbl,legend{display:block;font-weight:560;margin:0 0 8px;padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.hint{color:var(--muted);font-size:15px;margin:6px 0 0}
+.err{color:var(--warn);font-weight:560;font-size:15px;margin:8px 0 0}
+.err:empty{display:none}
+.err::before{content:"";display:inline-block;width:10px;height:10px;background:var(--warn);margin-right:8px}
+.chk{display:flex;gap:16px;align-items:flex-start;min-height:52px;padding:12px 16px;background:var(--tone);cursor:pointer;margin:0 0 2px}
+.chk span{flex:1}
+.chk:has(input:checked){background:var(--tone2)}
+.row2{display:grid;gap:0 24px;grid-template-columns:1fr}
+@media (min-width:700px){.row2{grid-template-columns:1fr 1fr}}
+
+/* Status */
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:560;white-space:nowrap}
+.st i{display:inline-block;width:10px;height:10px;background:var(--c,var(--steel));flex:none}
+.s0{--c:var(--steel)}.s1{--c:var(--accent)}.s2{--c:var(--warn)}.s3{--c:var(--ok)}.s4{--c:var(--accent)}.s5{--c:var(--ok)}.s6{--c:var(--muted)}.s7{--c:var(--warn)}
+
+/* Reveal */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity 200ms var(--ease),transform 200ms var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+
+/* Hinweis */
+.notice{background:var(--tone2);color:var(--muted);font-size:15px;line-height:1.45;padding:12px var(--gut)}
+.notice>div{max-width:1320px;margin:0 auto}
+
+/* Farbfeld */
+.field{background:var(--field);color:var(--onField)}
+.field a{color:var(--onField)}
+.field .muted{color:#C9BEB1}
+.sect{padding:var(--sec) 0}
+.g12{display:grid;grid-template-columns:1fr;gap:40px var(--gut)}
+@media (min-width:900px){.g12{grid-template-columns:repeat(12,1fr);gap:0 24px}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;min-height:max(560px,calc(100svh - var(--bar-h) - 72px));display:flex;align-items:flex-end}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52}
+.hero-in{position:relative;padding-top:80px;padding-bottom:48px}
+@media (min-width:900px){.hero-in{padding-bottom:96px}}
+.display{font-size:clamp(44px,8vw,104px);font-stretch:112%;font-weight:760;letter-spacing:-.02em;line-height:.98;margin:0 0 24px;text-wrap:balance}
+@media (max-width:600px){.display{font-stretch:88%;font-size:34px}}
+.lead{font-size:22px;line-height:1.4;max-width:34em;margin:0 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Abschnitte Startseite */
+.sect h2{margin-bottom:24px}
+.flow{list-style:none;margin:0;padding:0 0 0 28px;position:relative}
+.flow::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:8px;background:var(--steel)}
+.flow li{position:relative;padding:0 0 40px}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:"";position:absolute;left:-28px;top:8px;width:20px;height:20px;background:var(--accent);margin-left:-6px}
+.flow h3{font-size:clamp(26px,3.4vw,38px);font-stretch:112%;margin-bottom:8px}
+.flow p{max-width:36em;margin:0}
+.tone{background:var(--tone)}
+.brands{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:0}
+@media (min-width:760px){.brands{grid-template-columns:1fr 1fr;column-gap:var(--gut)}}
+.brands li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 16px;min-height:60px}
+.brands li:nth-child(odd){background:var(--tone2)}
+@media (min-width:760px){.brands li:nth-child(odd){background:transparent}.brands li:nth-child(4n+1),.brands li:nth-child(4n+2){background:var(--tone2)}}
+.brands b{font-size:clamp(26px,3.6vw,40px);font-stretch:112%;font-weight:720;letter-spacing:-.01em;line-height:1.1}
+.brands span{color:var(--muted);font-size:15px;text-align:right}
+.split{display:grid;gap:40px;grid-template-columns:1fr}
+@media (min-width:900px){.split{grid-template-columns:7fr 5fr;gap:48px;align-items:center}.split.rev{grid-template-columns:5fr 7fr}}
+.ill{width:100%;height:auto;color:var(--text);display:block;background:var(--tone);padding:16px}
+.ill .part{cursor:pointer;color:var(--text)}
+.ill .part path,.ill .part rect,.ill .part circle,.ill .part line,.ill .part polyline{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:miter;stroke-linecap:butt;vector-effect:non-scaling-stroke}
+.ill .part rect.hit{fill:transparent;stroke:none}
+.ill .part.on{color:var(--accent)}
+.ill .part.on path,.ill .part.on rect,.ill .part.on circle,.ill .part.on line,.ill .part.on polyline{stroke-width:4}
+.ill .part:focus{outline:none}
+.ill .part:focus-visible rect.hit{stroke:var(--accent);stroke-width:2px}
+.ill .guide{stroke:var(--muted);stroke-width:1.5;fill:none;vector-effect:non-scaling-stroke}
+.legend{list-style:none;margin:0;padding:0}
+.legend button{display:flex;width:100%;text-align:left;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 16px;border:0;background:var(--tone);color:var(--text);font-size:17px;font-weight:560;cursor:pointer;touch-action:manipulation;margin-bottom:2px}
+.legend button[aria-pressed="true"]{background:var(--tone2);color:var(--accent)}
+.legend button span{font-weight:400;color:var(--muted);font-size:15px}
+.legend button[aria-pressed="true"] span{color:var(--text)}
+@media (hover:hover){.legend button:hover{background:var(--tone2)}}
+.partinfo{margin-top:16px;min-height:132px}
+.photo{aspect-ratio:3/2;width:100%;object-fit:cover;background:var(--tone2)}
+.photo.wide{aspect-ratio:21/9}
+.photo.tall{aspect-ratio:4/5}
+.mosaic{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.mosaic .a{grid-column:1/-1}
+@media (min-width:900px){.mosaic{grid-template-columns:5fr 4fr 3fr;align-items:end}.mosaic .a{grid-column:auto}}
+.dl{margin:0;display:grid;grid-template-columns:1fr;gap:0}
+.dl dt{font-weight:560;color:var(--muted);font-size:15px;margin-top:12px}
+.dl dd{margin:0}
+@media (min-width:600px){.dl{grid-template-columns:200px 1fr;column-gap:24px}.dl dt{margin-top:0;padding:10px 0}.dl dd{padding:10px 0}}
+.hours{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 24px}
+.hours dd{margin:0}
+.cta{padding:var(--sec) 0}
+.cta h2{font-size:clamp(34px,5vw,64px);font-stretch:112%;max-width:14em;margin-bottom:32px}
+@media (max-width:600px){.cta h2{font-stretch:92%}}
+footer{background:var(--tone);padding:48px 0;font-size:15px}
+footer .cols{display:grid;gap:32px;grid-template-columns:1fr}
+@media (min-width:760px){footer .cols{grid-template-columns:2fr 2fr 3fr}}
+footer p{margin:0 0 8px}
+
+/* Seiten (Assistent, Status) */
+.page{padding:48px 0 96px}
+.page.narrow .in{max-width:760px}
+.page h1{margin-bottom:24px}
+.ca{}
+@media (min-width:900px){.ca{grid-column:1/6}.cb{grid-column:7/13}}
+.prog{margin:0 0 40px}
+.prog .track{height:12px;background:var(--tone2);overflow:hidden}
+.prog .fill{height:100%;background:var(--steel);transform-origin:left center;transition:transform 200ms var(--ease)}
+.prog p{margin:8px 0 0;font-weight:560}
+@media (prefers-reduced-motion:reduce){.prog .fill{transition:none}}
+.choices{display:grid;gap:2px;margin:0 0 24px}
+.choice{display:flex;align-items:center;gap:16px;width:100%;min-height:56px;padding:12px 16px;border:0;background:var(--tone);color:var(--text);font-family:inherit;font-size:22px;font-weight:560;text-align:left;cursor:pointer;touch-action:manipulation}
+.choice::before{content:"";width:10px;height:10px;background:var(--tone2);flex:none}
+.choice[aria-pressed="true"]{background:var(--tone2)}
+.choice[aria-pressed="true"]::before{background:var(--accent)}
+@media (hover:hover){.choice:hover{background:var(--tone2)}}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.sugg button{min-height:44px;padding:0 16px;border:0;background:var(--tone2);color:var(--text);font-family:inherit;font-size:15px;font-weight:560;cursor:pointer;touch-action:manipulation}
+.sugg button[aria-pressed="true"]{background:var(--accent);color:var(--onAccent)}
+.navrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.drop{display:block;padding:32px 20px;background:var(--tone);text-align:left;cursor:pointer}
+.drop.over{background:var(--tone2);outline:2px solid var(--accent)}
+.drop b{display:block;font-size:22px;margin-bottom:4px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.thumbs li{background:var(--tone)}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover}
+.thumbs .btn{width:100%;border-radius:0}
+.sum{margin:0 0 24px}
+.sum>div{display:grid;gap:4px 16px;padding:14px 16px;grid-template-columns:1fr}
+.sum>div:nth-child(odd){background:var(--tone)}
+.sum dt{font-weight:560;color:var(--muted);font-size:15px}
+.sum dd{margin:0;overflow-wrap:anywhere}
+@media (min-width:600px){.sum>div{grid-template-columns:190px 1fr auto;align-items:baseline}}
+
+/* Schein */
+.schein{padding:32px var(--gut)}
+@media (min-width:600px){.schein{padding:40px}}
+.schein .nr{font-size:clamp(40px,8vw,88px);font-stretch:112%;font-weight:760;letter-spacing:-.02em;line-height:1;margin:0 0 24px;overflow-wrap:anywhere}
+.schein dl{margin:0;display:grid;grid-template-columns:1fr;gap:12px 32px}
+@media (min-width:600px){.schein dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.schein dt{font-size:15px;color:#C9BEB1}
+.schein dd{margin:0;font-size:17px;font-weight:560;overflow-wrap:anywhere}
+.field .st{--ok:#8CC79A;--warn:#E2A866;--accent:#D3A577;--steel:#B7BABD;--muted:#C9BEB1}
+.schein .ttl{font-size:22px;font-weight:720;font-stretch:112%;margin:0 0 8px}
+
+/* Zeitleiste Status */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:28px 1fr;gap:0 12px;padding:12px 16px;min-height:56px;align-items:start}
+.tl li i{width:20px;height:20px;background:var(--tone2);margin-top:3px}
+.tl li.done i{background:var(--steel)}
+.tl li.cur{background:var(--tone2)}
+.tl li.cur i{background:var(--accent)}
+.tl li.cur b{font-size:19px}
+.tl .t{display:block;color:var(--muted);font-size:15px}
+.tl li.skip .t{font-style:normal}
+
+/* Tabellen */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+.tbl th{text-align:left;font-weight:720;padding:12px 16px;white-space:nowrap;background:var(--ground);vertical-align:bottom}
+.tbl th button{background:none;border:0;padding:0;margin:0;font:inherit;font-weight:720;color:var(--text);cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px;touch-action:manipulation}
+.tbl td{padding:12px 16px;vertical-align:top}
+.tbl td:first-child,.tbl td:first-child a{white-space:nowrap}
+.tbl tbody tr:nth-child(even){background:var(--tone)}
+.tbl tr.hl,.rl.hl{background:var(--tone2)!important;outline:2px solid var(--accent);outline-offset:-2px}
+.tbl tr[data-href]{cursor:pointer}
+@media (hover:hover){.tbl tbody tr[data-href]:hover{background:var(--tone2)}.rl:hover{background:var(--tone2)}}
+.tbl td.r,.tbl th.r{text-align:right}
+.tbl tfoot td{font-weight:720}
+.rlist{list-style:none;margin:0;padding:0}
+.rl{display:block;padding:14px 16px;color:var(--text);text-decoration:none;min-height:56px;touch-action:manipulation}
+.rlist li:nth-child(even) .rl{background:var(--tone)}
+.rl b{font-weight:720}
+.rl .l1{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.rl .l2{color:var(--muted);font-size:15px;margin-top:2px}
+.only-narrow{display:block}.only-wide{display:none}
+@media (min-width:760px){.only-narrow{display:none}.only-wide{display:block}}
+.low{color:var(--warn);font-weight:720}
+.lowmark{display:inline-flex;align-items:center;gap:8px;color:var(--warn);font-weight:720}
+.lowmark i{width:10px;height:10px;background:var(--warn);display:inline-block}
+
+/* Dashboard */
+.dash{display:block}
+.dmain{padding:32px var(--gut) calc(var(--nav-h) + 48px);min-width:0}
+.dmain>h1{margin-bottom:8px}
+.dmain>.sub{color:var(--muted);margin:0 0 32px;max-width:48em}
+.side{display:none}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:45;height:56px;background:var(--tone2);display:flex;overflow-x:auto;scrollbar-width:none}
+.bnav::-webkit-scrollbar{display:none}
+.bnav a{flex:1 0 auto;min-width:88px;display:flex;align-items:center;justify-content:center;padding:0 12px;color:var(--text);text-decoration:none;font-size:15px;font-weight:560;touch-action:manipulation}
+.bnav a[aria-current="page"]{background:var(--accent);color:var(--onAccent)}
+body[data-view="dash"]{--nav-h:56px}
+@media (min-width:900px){
+  body[data-view="dash"]{--nav-h:0px}
+  .bnav{display:none}
+  .dash{display:grid;grid-template-columns:248px minmax(0,1fr);align-items:start}
+  .side{display:flex;flex-direction:column;position:sticky;top:var(--bar-h);height:calc(100vh - var(--bar-h));overflow-y:auto;background:var(--tone);padding:24px 16px}
+  .side a{display:flex;align-items:center;min-height:48px;padding:0 16px;color:var(--text);text-decoration:none;font-weight:560;margin-bottom:2px}
+  .side a[aria-current="page"]{background:var(--accent);color:var(--onAccent)}
+  .side .who{margin-top:auto;padding:16px 16px 0;font-size:15px;color:var(--muted)}
+  .dmain{padding:48px var(--gut) 96px}
+}
+@media (hover:hover){.side a:hover:not([aria-current]),.bnav a:hover:not([aria-current]){background:var(--tone2)}}
+.statline{font-size:clamp(24px,3.4vw,40px);font-stretch:108%;line-height:1.35;font-weight:560;margin:0;max-width:30em}
+.statline a{color:var(--text);text-decoration:none;display:inline-block;min-height:44px}
+.statline b{color:var(--accent);font-weight:760;font-size:1.25em}
+@media (hover:hover){.statline a:hover{text-decoration:underline}}
+body[data-view="dash"] footer{padding-bottom:calc(48px + var(--nav-h))}
+.stats{list-style:none;margin:0 0 48px;padding:0;display:flex;flex-wrap:wrap;gap:8px 40px}
+.stats li{display:block}
+.stats a{display:block;text-decoration:none;color:var(--text);min-height:44px}
+.stats b{font-size:clamp(40px,6vw,72px);font-stretch:112%;font-weight:760;line-height:1;letter-spacing:-.02em;display:block}
+.stats span{font-size:17px;color:var(--muted)}
+.todo{list-style:none;margin:0;padding:0}
+.todo li:nth-child(odd){background:var(--tone)}
+.todo a{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between;padding:14px 16px;min-height:56px;color:var(--text);text-decoration:none}
+.todo b{font-weight:720}
+@media (hover:hover){.todo a:hover{background:var(--tone2)}}
+.tools{display:grid;gap:12px 16px;grid-template-columns:1fr;margin:0 0 24px;align-items:end}
+@media (min-width:700px){.tools{grid-template-columns:2fr 1fr 1fr 1fr auto}}
+.tools .fld{margin:0}
+.panel{background:var(--tone);padding:24px var(--gut);margin:0 0 32px}
+@media (min-width:600px){.panel{padding:32px}}
+.panel h3{margin-bottom:16px}
+.sec2{margin:0 0 56px}
+.sec2>h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:16px}
+.kvhead{display:none}
+.kvrow{display:grid;gap:8px 12px;grid-template-columns:1fr 1fr 48px;align-items:end;padding:12px 0}
+.kvrow:nth-of-type(odd){background:transparent}
+.kvrow .lbl{grid-column:1/-1;font-weight:560}
+.kvrow label{font-size:15px;color:var(--muted);display:block;margin-bottom:4px}
+.kvrow .sumline{grid-column:1/-1;text-align:right;font-weight:560}
+@media (min-width:760px){
+  .kvhead,.kvrow{grid-template-columns:1fr 100px 130px 120px 48px;align-items:center}
+  .kvhead{display:grid;gap:8px 12px;font-weight:720;font-size:15px;padding:8px 0}
+  .kvhead span:nth-child(n+2){text-align:left}
+  .kvrow .lbl{grid-column:1;grid-row:1}.kvrow .q{grid-column:2;grid-row:1}.kvrow .pr{grid-column:3;grid-row:1}.kvrow .sumline{grid-column:4;grid-row:1}.kvrow .del{grid-column:5;grid-row:1}
+  .kvrow label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
+.addrow{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 12px}
+@media (min-width:760px){.addrow{grid-template-columns:1fr auto}}
+.tot{display:grid;grid-template-columns:1fr auto;gap:4px 24px;max-width:420px;margin-left:auto;margin-top:16px}
+.tot dt{margin:0}
+.tot dd{margin:0;text-align:right}
+.tot .gross{font-weight:720;font-size:22px}
+.cols2{display:grid;gap:32px;grid-template-columns:1fr}
+@media (min-width:1100px){.cols2{grid-template-columns:1fr 1fr;gap:48px}}
+.log{list-style:none;margin:0;padding:0}
+.log li{padding:10px 16px;display:grid;gap:2px}
+.log li:nth-child(odd){background:var(--tone)}
+.log .t{color:var(--muted);font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--tone2)}
+.wk{display:none}
+@media (min-width:1000px){.wk{display:block}.dayview{display:none}}
+.wk table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+.wk th{padding:10px 8px;text-align:left;font-weight:720;background:var(--ground)}
+.wk th.today{color:var(--accent)}
+.wk td{padding:2px;vertical-align:top;height:56px;background:var(--tone)}
+.wk td.tm{background:transparent;width:96px;padding:8px 8px 0 0;font-weight:560;color:var(--muted)}
+.wk td.pm{height:auto;min-height:80px}
+.wk td.off{background:var(--ground)}
+.wk td button.cell{display:block;width:100%;height:100%;min-height:52px;background:transparent;border:0;cursor:pointer;color:var(--muted);font-size:15px;text-align:left;padding:4px 6px}
+@media (hover:hover){.wk td button.cell:hover{background:var(--tone2)}}
+.ap{display:block;width:100%;text-align:left;border:0;background:var(--accent);color:var(--onAccent);padding:6px 8px;font-family:inherit;font-size:15px;line-height:1.3;cursor:pointer;margin:0 0 2px;touch-action:manipulation;min-height:44px}
+.ap.t-Annahme{background:#9A9EA2;color:#14100d}
+.ap.t-Rückgabe{background:var(--ok);color:var(--onAccent)}
+.ap.t-Vor-Ort{background:var(--warn);color:var(--onAccent)}
+:root[data-theme="dark"] .ap.t-Rückgabe,:root[data-theme="dark"] .ap.t-Vor-Ort{color:#15110E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ap.t-Rückgabe,:root:not([data-theme="light"]) .ap.t-Vor-Ort{color:#15110E}}
+.ap.sel{outline:2px solid var(--text);outline-offset:1px}
+.dtabs{display:flex;gap:2px;margin:0 0 16px;overflow-x:auto}
+.dtabs button{flex:1 0 auto;min-width:56px;min-height:48px;border:0;background:var(--tone2);color:var(--text);font-family:inherit;font-size:15px;font-weight:560;cursor:pointer;touch-action:manipulation;padding:0 8px}
+.dtabs button[aria-pressed="true"]{background:var(--accent);color:var(--onAccent)}
+.wknav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 24px}
+.wknav strong{font-size:19px;margin:0 8px}
+.bars{list-style:none;margin:0;padding:0}
+.bars li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:8px 0}
+.bars .b{grid-column:1/-1;height:16px;background:var(--tone2)}
+.bars .b i{display:block;height:100%;background:var(--accent)}
+.chartw{position:relative;overflow-x:auto;background:var(--tone);padding:16px}
+.chartw svg{display:block;min-width:680px;width:100%;height:auto}
+.chartw text{fill:var(--text);font-family:Archivo,system-ui,sans-serif;font-size:17px}
+.chartw .ax{fill:var(--muted)}
+.chartw .bg{cursor:pointer}
+.chartw .bg:focus{outline:none}
+.chartw .bg:focus-visible rect.hov{stroke:var(--accent);stroke-width:2px}
+.tip{position:absolute;z-index:3;background:var(--field);color:var(--onField);padding:10px 12px;font-size:15px;line-height:1.4;pointer-events:none;min-width:150px}
+.lg{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 12px}
+.lg span{display:inline-flex;align-items:center;gap:8px}
+.lg i{width:10px;height:10px;display:inline-block}
+.banner{background:var(--tone2);padding:16px var(--gut);margin:0 0 32px;font-weight:560;border-left:8px solid var(--warn)}
+.kv-stat{display:flex;flex-wrap:wrap;gap:8px 48px;margin:32px 0}
+.kv-stat b{display:block;font-size:clamp(32px,4vw,52px);font-stretch:112%;line-height:1.05}
+
+/* Tour, Toast */
+.tour{position:fixed;z-index:60;right:20px;bottom:20px;width:400px;max-width:calc(100vw - 40px);background:var(--tone2);color:var(--text);padding:20px;border-left:8px solid var(--accent)}
+.tour h2{font-size:22px;margin-bottom:8px;font-stretch:108%}
+.tour p{margin:0 0 12px;font-size:15px;line-height:1.5}
+.tour .mini{height:8px;background:var(--tone);margin:0 0 12px}
+.tour .mini i{display:block;height:100%;background:var(--steel);transform-origin:left;transition:transform 200ms var(--ease)}
+.tour .btns{gap:8px}
+@media (max-width:899px){.tour{left:0;right:0;width:auto;max-width:none;bottom:var(--nav-h);padding:16px var(--gut)}}
+body.tour-on main{padding-bottom:260px}
+@media (max-width:899px){body.tour-on main{padding-bottom:300px}}
+.toasts{position:fixed;z-index:70;top:calc(var(--bar-h) + 8px);right:12px;left:12px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+.toast{background:var(--text);color:var(--ground);padding:12px 16px;font-size:15px;font-weight:560;max-width:520px;transform:translateY(0);opacity:1;transition:opacity 200ms var(--ease),transform 200ms var(--ease)}
+.toast.out{opacity:0;transform:translateY(-12px)}
+.thm{min-width:64px}
+.noscript{padding:24px;background:var(--tone2)}
+
+@media print{
+  .bar,.notice,footer,.noprint,.toasts,.tour,.bnav,.skip{display:none!important}
+  body{background:#fff;color:#000;padding:0}
+  .schein{background:#fff!important;color:#000!important;border:3px solid #000;padding:24px}
+  .schein dt{color:#333}
+  .page{padding:0}
+}
+</style>
+</head>
+<body data-view="public">
+<a class="skip" href="#app">Zum Inhalt springen</a>
+<header class="bar" id="bar">
+  <div class="bar-in">
+    <a class="brand" href="#/" aria-label="Espresso Galerie, Werkstatt Duisdorf, zur Startseite"><b>Espresso Galerie</b><span>Werkstatt Duisdorf</span></a>
+    <div class="ctrl">
+      <button type="button" class="btn sec thm" id="themeBtn" data-act="theme" aria-label="Farbschema wechseln">Dunkel</button>
+      <button type="button" class="btn" id="tourBtn" data-act="tour-open">Demo-Ablauf</button>
+    </div>
+    <nav class="seg" aria-label="Ansicht wählen">
+      <a href="#/" id="segPub">Kundenansicht</a>
+      <a href="#/werkstatt" id="segDash">Werkstatt</a>
+    </nav>
+  </div>
+</header>
+<div class="notice" role="note"><div>Verkaufsdemo von SVBC Media · Lösungsvorschlag für die Espresso Galerie · alle Daten fiktiv, nichts wird versendet</div></div>
+<main id="app" tabindex="-1"><noscript><div class="noscript">Diese Demo benötigt JavaScript.</div></noscript></main>
+<footer id="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <p><strong>Espresso Galerie</strong></p>
+        <p>Am Burgweiher 15<br>53123 Bonn-Duisdorf</p>
+        <p class="muted">Werkstatt für Siebträger, Vollautomaten und Mühlen, gegründet 1984.</p>
+      </div>
+      <div>
+        <p><strong>Öffnungszeiten</strong></p>
+        <p>Mo–Fr 9:30–13:00<br>Sa 9:30–12:30</p>
+        <p class="muted">Laut Verzeichnis, bitte bestätigen.</p>
+      </div>
+      <div>
+        <p><strong>Zu dieser Demo</strong></p>
+        <p>Verkaufsdemo von SVBC Media, Lösungsvorschlag für die Espresso Galerie. Alle Personen, Aufträge und Zahlen sind fiktiv. Es wird nichts versendet, alles bleibt in diesem Browser.</p>
+        <p class="muted">Foto: Unsplash</p>
+        <p><button type="button" class="linkbtn" data-act="reset">Demo zurücksetzen</button></p>
+      </div>
+    </div>
+  </div>
+</footer>
+<aside class="tour" id="tour" role="region" aria-label="Demo-Ablauf" hidden></aside>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+/* ========== Hilfsfunktionen ========== */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+class Safe{constructor(s){this.s=s}}
+const raw=s=>new Safe(String(s));
+const val=v=>v instanceof Safe?v.s:Array.isArray(v)?v.map(val).join(''):(v==null||v===false)?'':esc(v);
+const h=(st,...v)=>{let o=st[0];for(let i=0;i<v.length;i++)o+=val(v[i])+st[i+1];return new Safe(o)};
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+const EUR=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
+const eur=n=>EUR.format(Number(n)||0);
+const eur0=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(n)||0);
+const DF=new Intl.DateTimeFormat('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
+const DTF=new Intl.DateTimeFormat('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const DLONG=new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const DSHORT=new Intl.DateTimeFormat('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
+const MON=new Intl.DateTimeFormat('de-DE',{month:'short'});
+const MONL=new Intl.DateTimeFormat('de-DE',{month:'long',year:'numeric'});
+const fd=t=>t?DF.format(t):'–';
+const fdt=t=>t?DTF.format(t):'–';
+const DAY=864e5;
+const ymd=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const fromYmd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12,0,0)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const mondayOf=d=>{const x=new Date(d);x.setHours(12,0,0,0);const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x};
+const isoWeek=d=>{const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-n);const y0=new Date(Date.UTC(x.getUTCFullYear(),0,1));return Math.ceil(((x-y0)/DAY+1)/7)};
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss');
+const r2=n=>Math.round((Number(n)||0)*100)/100;
+const plural=(n,a,b)=>n===1?a:b;
+
+/* ========== Konstanten ========== */
+const LS_KEY='eg-demo-v1';
+const STATUS=['Eingegangen','In Diagnose','Kostenvoranschlag liegt vor','Freigegeben','In Reparatur','Fertig zur Abholung','Abgeholt'];
+const REJ='Abgelehnt';
+const ALLST=STATUS.concat([REJ]);
+const stClass=s=>'s'+(s===REJ?7:Math.max(0,STATUS.indexOf(s)));
+const NEXT={'Eingegangen':['In Diagnose'],'In Diagnose':[],'Kostenvoranschlag liegt vor':['Freigegeben',REJ],'Freigegeben':['In Reparatur'],'In Reparatur':['Fertig zur Abholung'],'Fertig zur Abholung':['Abgeholt'],'Abgeholt':[],[REJ]:['Fertig zur Abholung']};
+const BRANDS=['Jura','Saeco','De\'Longhi','Gaggia','Bezzera','La San Marco','La Cimbali','La Pavoni','Mahlkönig','Rancilio','ECM','Lelit'];
+const BRAND_TYPE={'Jura':'Vollautomat','Saeco':'Vollautomat','Mahlkönig':'Mühle','Gaggia':'Siebträger','Bezzera':'Siebträger','La San Marco':'Siebträger','La Cimbali':'Siebträger','La Pavoni':'Siebträger','Rancilio':'Siebträger','ECM':'Siebträger','Lelit':'Siebträger'};
+const BRAND_SUG={
+  'Jura':['E8','Z10','ENA 8','S8','E6','GIGA 10'],
+  'Saeco':['Xelsis','Lirika','PicoBaristo','Aulika'],
+  'De\'Longhi':['Magnifica S','Dinamica','Eletta Explore','Dedica EC 685','La Specialista'],
+  'Gaggia':['Classic Pro','Anima Prestige','Cadorna Prestige','Brera'],
+  'Bezzera':['Unica','BZ13','Magica','Strega'],
+  'La San Marco':['85 Sprint','100 E','80 Sprint'],
+  'La Cimbali':['M21 Junior','M24','M23 UP'],
+  'La Pavoni':['Europiccola','Professional','Lusso'],
+  'Mahlkönig':['X54','Vario','E65S','K30'],
+  'Rancilio':['Silvia','Rocky','Classe 5'],
+  'ECM':['Synchronika','Mechanika','Classika'],
+  'Lelit':['Anna','Bianca','Mara X','Victoria']
+};
+const TYPES=['Siebträger','Vollautomat','Mühle'];
+const CATS=['Kein Wasserdurchlauf','Undicht / tropft','Heizt nicht','Mahlwerk blockiert','Fehlermeldung im Display','Kaffee schmeckt bitter / sauer','Dampflanze ohne Druck','Entkalkung / Wartung','Sonstiges'];
+const SINCE=['Seit heute','Seit einigen Tagen','Seit mehreren Wochen','Seit Monaten','Schleichend, Dauer unbekannt'];
+const LABOR=[
+  {label:'Diagnose pauschal',price:29},
+  {label:'Arbeitszeit Reparatur (je 15 Min.)',price:17},
+  {label:'Prüfung und Dichtheitstest',price:19},
+  {label:'Entkalkung und Wartung pauschal',price:59},
+  {label:'Vor-Ort-Pauschale Bonn und Umgebung',price:35}
+];
+const APPT_TYPES=['Annahme','Abholung','Rückgabe','Vor-Ort'];
+const TIMES=['9:30','10:00','10:30','11:00','11:30','12:00','12:30','13:00','14:00','15:00','16:00','17:00'];
+const SLOTS=['9:30','10:00','10:30','11:00','11:30','12:00','12:30'];
+const STAFF=[{n:'M. Kessler',r:'Werkstatt'},{n:'S. Jansen',r:'Werkstatt'},{n:'A. Brandenburg',r:'Tresen'}];
+const HOURS_NOTE='laut Verzeichnis, bitte bestätigen';
+const IMG=(id,w)=>'https://images.unsplash.com/'+id+'?w='+w+'&q=75&auto=format&fit=crop';
+const PHOTOS={
+  hero:['photo-1497935586351-b67a49e012bf','Zwei Siebträger mit frisch gezogenem Espresso auf dunklem Holz'],
+  laden:['photo-1453614512568-c4024d13c247','Tresen eines Cafés mit Siebträgermaschine'],
+  sieb:['photo-1511920170033-f8396924c348','Siebträger von oben gesehen, gefüllt mit Kaffeebohnen'],
+  espresso:['photo-1510591509098-f4fdc6d0ff04','Espresso in einer Tasse auf dunklem Stein'],
+  latte:['photo-1514066558159-fc8c737ef259','Milchkaffee wird aus der Kanne in die Tasse gegossen'],
+  bohnen:['photo-1524350876685-274059332603','Sack mit gerösteten Kaffeebohnen']
+};
+const imgTag=(k,sizes,cls,eager)=>{const [id,alt]=PHOTOS[k];return raw('<img class="'+esc(cls||'')+'" src="'+IMG(id,1400)+'" srcset="'+IMG(id,800)+' 800w, '+IMG(id,1400)+' 1400w, '+IMG(id,2200)+' 2200w" sizes="'+esc(sizes)+'" alt="'+esc(alt)+'" '+(eager?'fetchpriority="high" decoding="async"':'loading="lazy" decoding="async"')+' width="1400" height="933">')};
+
+/* ========== Seed ========== */
+function seed(){
+  const now=Date.now();
+  const t0=new Date();t0.setHours(0,0,0,0);const today0=t0.getTime();
+  const at=(ago,hh,mm)=>today0-ago*DAY+((hh*60)+(mm||0))*6e4;
+  const customers=[
+    ['c1','Katharina Brandt','0228 555 0143','katharina.brandt@beispiel.de','Rochusstraße 12','53123','Bonn-Duisdorf'],
+    ['c2','Thomas Hellwig','0228 555 0178','thomas.hellwig@beispiel.de','Hardtweg 7','53123','Bonn-Duisdorf'],
+    ['c3','Sabine Krämer','0228 555 0112','sabine.kraemer@beispiel.de','Villestraße 4','53125','Bonn-Röttgen'],
+    ['c4','Jürgen Opitz','0228 555 0165','juergen.opitz@beispiel.de','Rüngsdorfer Straße 21','53173','Bonn-Bad Godesberg'],
+    ['c5','Elif Demir','0228 555 0190','elif.demir@beispiel.de','Lessenicher Straße 14','53123','Bonn-Lessenich'],
+    ['c6','Friedrich Aumüller','02241 555 0134','friedrich.aumueller@beispiel.de','Hauptstraße 40','53757','Sankt Augustin'],
+    ['c7','Marlene Schott','0228 555 0127','marlene.schott@beispiel.de','Gerhart-Hauptmann-Straße 9','53125','Bonn-Ückesdorf'],
+    ['c8','Peter Vollmer','0228 555 0151','peter.vollmer@beispiel.de','Poppelsdorfer Allee 18','53115','Bonn-Poppelsdorf'],
+    ['c9','Nadine Kowalski','0228 555 0186','nadine.kowalski@beispiel.de','Adolfstraße 6','53111','Bonn-Zentrum'],
+    ['c10','Hans-Werner Esser','0228 555 0109','hw.esser@beispiel.de','Neustraße 33','53225','Bonn-Beuel'],
+    ['c11','Ralf Dahmen','0228 555 0172','ralf.dahmen@beispiel.de','Rheinaue 2','53175','Bonn-Plittersdorf','Bistro Rheinblick'],
+    ['c12','Ingrid Pohl','0221 555 0148','ingrid.pohl@beispiel.de','Venloer Straße 210','50823','Köln-Ehrenfeld'],
+    ['c13','Markus Teichert','02222 555 0161','markus.teichert@beispiel.de','Bornheimer Straße 5','53347','Alfter'],
+    ['c14','Laura Sommer','02222 555 0119','laura.sommer@beispiel.de','Kölnstraße 71','53332','Bornheim']
+  ].map(a=>({id:a[0],name:a[1],phone:a[2],email:a[3],street:a[4],zip:a[5],city:a[6],company:a[7]||''}));
+  const devices=[
+    ['d1','c1','Jura','E8','Vollautomat','JU-E8-30417'],
+    ['d2','c2','Gaggia','Classic Pro','Siebträger','GA-CP-71193'],
+    ['d3','c3','De\'Longhi','Magnifica S','Vollautomat','DL-MS-55820'],
+    ['d4','c4','La Pavoni','Europiccola','Siebträger','LP-EU-20468'],
+    ['d5','c5','Bezzera','Unica','Siebträger','BZ-UN-48215'],
+    ['d6','c6','Saeco','Xelsis','Vollautomat','SA-XE-93076'],
+    ['d7','c7','Mahlkönig','X54','Mühle','MK-X5-16642'],
+    ['d8','c8','Jura','ENA 8','Vollautomat','JU-E8-77134'],
+    ['d9','c9','Rancilio','Silvia','Siebträger','RA-SI-30981'],
+    ['d10','c10','ECM','Synchronika','Siebträger','EC-SY-84459'],
+    ['d11','c11','La San Marco','85 Sprint','Siebträger','SM-85-12740'],
+    ['d12','c11','La Cimbali','M21 Junior','Siebträger','CI-M2-66028'],
+    ['d13','c12','Lelit','Bianca','Siebträger','LE-BI-52397'],
+    ['d14','c13','Jura','Z10','Vollautomat','JU-Z1-41873'],
+    ['d15','c14','Saeco','Lirika','Vollautomat','SA-LI-27905'],
+    ['d16','c2','De\'Longhi','Dinamica','Vollautomat','DL-DI-60314'],
+    ['d17','c11','Mahlkönig','E65S','Mühle','MK-E6-88251'],
+    ['d18','c3','Gaggia','Anima Prestige','Vollautomat','GA-AP-35609']
+  ].map(a=>({id:a[0],customerId:a[1],brand:a[2],model:a[3],type:a[4],serial:a[5]}));
+  const partsRaw=[
+    ['BG-E61-01','Brühgruppendichtung E61','E61-Gruppen (ECM, Bezzera, La San Marco)',3,5,6.9],
+    ['ST-85-02','Siebträgerdichtung 8,5 mm','Siebträger 58 mm',14,6,5.5],
+    ['TB-JU-03','Thermoblock Jura','Jura E-Serie, ENA',1,2,64.9],
+    ['DV-GEN-04','Drainageventil','Jura, Saeco',6,3,18.5],
+    ['MS-64-05','Mahlscheiben 64 mm (Paar)','Mahlkönig, ECM-Mühlen',1,2,79],
+    ['PU-UL5-06','Pumpe Ulka EX5','Siebträger, universal',5,3,39.9],
+    ['HE-1200-07','Heizelement 1200 W','Gaggia Classic, Rancilio Silvia',4,2,34.5],
+    ['MA-16-08','Manometer 0 bis 16 bar','Siebträger, universal',3,2,22.9],
+    ['DS-58-09','Duschensieb 58 mm','Siebträger 58 mm',12,5,7.9],
+    ['AV-GEN-10','Antivakuumventil','Siebträger, universal',2,3,11.9],
+    ['OR-SET-11','O-Ringe-Set Brüheinheit','Jura, Saeco, De\'Longhi',18,8,12.9],
+    ['DE-SA-12','Durchlauferhitzer Saeco','Saeco Xelsis, Lirika',2,2,58],
+    ['BE-DL-13','Brüheinheit De\'Longhi','De\'Longhi Magnifica, Dinamica',3,2,69],
+    ['BE-SA-14','Brüheinheit Saeco','Saeco Xelsis, Lirika, PicoBaristo',2,2,74],
+    ['BE-JU-15','Brüheinheit Jura (komplett)','Jura E-Serie, ENA',2,2,119],
+    ['DA-GA-16','Dampfventil Gaggia','Gaggia Classic, Brera',5,3,16.5],
+    ['DL-RA-17','Dampflanze Rancilio Silvia','Rancilio Silvia',2,1,29.9],
+    ['FI-JU-18','Wasserfilter Claris Smart','Jura',20,10,9.9],
+    ['EN-FL-19','Entkalker, Flasche 500 ml','Universal',15,6,8.9],
+    ['RE-TA-20','Reinigungstabletten, 6 Stück','Vollautomaten',22,10,6.5],
+    ['DS-LP-21','Dichtungssatz La Pavoni','La Pavoni Europiccola, Professional',4,3,14.9],
+    ['KD-LP-22','Kolbendichtung La Pavoni','La Pavoni Hebelmaschinen',3,3,9.9],
+    ['SV-GEN-23','Sicherheitsventil 9 bar','Siebträger, universal',4,2,17.5],
+    ['TH-BZ-24','Thermostat Bezzera','Bezzera Unica, Magica',2,2,31.9],
+    ['KO-MK-25','Betriebskondensator Mühle','Mahlkönig',4,2,13.9],
+    ['PR-GEN-26','Pressostat','Siebträger, universal',3,2,26.5],
+    ['WS-DL-27','Wassertank-Sensor','De\'Longhi, Saeco',5,3,12.5],
+    ['MW-SA-28','Mahlwerk komplett','Saeco, De\'Longhi',3,2,84],
+    ['MW-JU-29','Mahlwerk Jura','Jura E-Serie, ENA',2,2,96],
+    ['MT-MK-30','Motor Mühle','Mahlkönig X54, Vario',1,1,139],
+    ['SB-58-31','Siebkorb 18 g, 58 mm','Siebträger 58 mm',9,4,11.5],
+    ['ST-GRIFF-32','Siebträgergriff mit Aufnahme','Siebträger 58 mm',3,2,28.9],
+    ['PU-JU-33','Pumpe Jura','Jura E-Serie, ENA, Z-Serie',3,2,52],
+    ['SL-ST-34','Silikonschlauch 4 mm, Meter','Universal',25,10,3.9],
+    ['TA-GEN-35','Tropfschale mit Gitter','De\'Longhi, Saeco',3,2,21.9],
+    ['WT-JU-36','Wassertank Jura','Jura',2,2,24.9],
+    ['KN-GEN-37','Dampfknebel','Siebträger, universal',6,3,8.5],
+    ['LE-E61-38','Hebel E61 komplett','E61-Gruppen',1,1,89],
+    ['SC-GEN-39','Schwimmerschalter','Siebträger mit Tank',3,2,14.5],
+    ['DI-GEN-40','Dichtungsset Dampfhahn','Siebträger, universal',8,4,6.9]
+  ];
+  const parts=partsRaw.map((a,i)=>({id:'p'+(i+1),sku:a[0],name:a[1],fits:a[2],stock:a[3],min:a[4],price:a[5],reserved:0,ordered:0}));
+  const PS=sku=>parts.find(p=>p.sku===sku);
+  const p=(sku,q)=>({sku,q:q||1});
+  const l=(label,q,price)=>({label,q,price});
+  const orders=[];
+  function O(nr,c,d,cats,problem,status,age,o){
+    o=o||{};
+    const id='EG-26-'+String(nr).padStart(4,'0');
+    let created=at(age,9+(nr%3),(nr*7)%50);
+    created=Math.min(created,now-36e5);
+    const idx=status===REJ?2:STATUS.indexOf(status);
+    let endT=o.pick!=null?at(o.pick,11,15):now-((nr%4)+1)*36e5*2;
+    endT=Math.max(endT,created);
+    const times={};
+    for(let i=0;i<=idx;i++)times[STATUS[i]]=Math.round(created+(endT-created)*(idx?i/(idx):0)*(status===REJ?0.7:1));
+    if(status===REJ)times[REJ]=endT;
+    const items=(o.items||[]).map(x=>x.sku?(function(){const pp=PS(x.sku);return{id:uid('i'),partId:pp.id,label:pp.name,qty:x.q,price:pp.price,kind:'part'}})():{id:uid('i'),partId:null,label:x.label,qty:x.q,price:x.price,kind:'labor'});
+    const hist=Object.keys(times).map(k=>({ts:times[k],text:k===STATUS[0]?(nr%2?'Reparaturschein angelegt (Online-Annahme)':'Reparaturschein angelegt (Annahme am Tresen)'):k===REJ?'Kostenvoranschlag vom Kunden abgelehnt, Gerät wird unrepariert bereitgestellt':'Status: '+k,who:k===STATUS[0]?'System':(k===REJ?'Kunde':STAFF[nr%2].n)})).sort((a,b)=>a.ts-b.ts);
+    const kind=(cats.length===1&&cats[0]==='Entkalkung / Wartung')?'Wartung':'Reparatur';
+    const ord={id,customerId:c,deviceId:d,categories:cats,problem,since:o.since||'Seit einigen Tagen',status,created,statusTimes:times,history:hist,diagnosis:o.diag||'',items,kvSent:idx>=2,notes:(o.notes||[]).map((t,i)=>({ts:created+(i+1)*36e5*5,author:STAFF[(nr+i)%2].n,text:t})),images:[],handover:nr%3?'Bringe ich vorbei':'Abholung gewünscht',wish:'',reserved:false,booked:false,rejected:status===REJ,pickedAt:status==='Abgeholt'?times['Abgeholt']:0,kind};
+    if(!REJ_NO_STOCK(status)){
+      if(idx>=3&&idx<5){ord.reserved=true;items.forEach(it=>{if(it.partId){const pp=parts.find(x=>x.id===it.partId);pp.reserved+=it.qty}})}
+      if(idx>=5)ord.booked=true;
+    }
+    orders.push(ord);return ord;
+  }
+  function REJ_NO_STOCK(s){return s===REJ}
+  O(399,'c8','d8',['Entkalkung / Wartung'],'Vollautomat verlangt seit Wochen nach Entkalkung, Wartung gewünscht.','Abgeholt',74,{pick:68,items:[l('Entkalkung und Wartung pauschal',1,59),p('EN-FL-19',1)],diag:'Kalk im Durchlauferhitzer, Brüheinheit gereinigt und gefettet.'});
+  O(400,'c10','d10',['Undicht / tropft'],'Wasser tropft an der Brühgruppe, auch ohne Bezug.','Abgeholt',62,{pick:54,items:[p('BG-E61-01',1),p('ST-85-02',1),l('Arbeitszeit Reparatur (je 15 Min.)',3,17)],diag:'Gruppendichtung verhärtet, Siebträgerdichtung eingelaufen.',notes:['Dichtungen getauscht, Dichtheitstest bei 9 bar bestanden.']});
+  O(401,'c2','d2',['Heizt nicht'],'Maschine bleibt kalt, Kontrollleuchte geht an.','Abgeholt',52,{pick:44,items:[p('HE-1200-07',1),l('Arbeitszeit Reparatur (je 15 Min.)',4,17),l('Prüfung und Dichtheitstest',1,19)],diag:'Heizelement durchgebrannt.'});
+  O(402,'c3','d3',['Mahlwerk blockiert'],'Mahlwerk blockiert, Fehlermeldung beim Bohnen mahlen.','Abgeholt',46,{pick:39,items:[p('MW-SA-28',1),l('Arbeitszeit Reparatur (je 15 Min.)',3,17)],diag:'Fremdkörper im Mahlwerk, Mahlscheiben beschädigt.'});
+  O(403,'c9','d9',['Dampflanze ohne Druck'],'Dampf kommt nur schwach.','Abgelehnt',34,{items:[p('DL-RA-17',1),p('DA-GA-16',1),l('Arbeitszeit Reparatur (je 15 Min.)',3,17)],diag:'Dampflanze verkalkt, Ventil defekt.'});
+  O(404,'c14','d15',['Kaffee schmeckt bitter / sauer'],'Kaffee schmeckt sauer, Crema fehlt.','Abgeholt',30,{pick:22,items:[l('Entkalkung und Wartung pauschal',1,59),p('OR-SET-11',1)],diag:'Brüheinheit verschmutzt, Dichtungen ausgetauscht.'});
+  O(405,'c6','d6',['Fehlermeldung im Display'],'Display zeigt Fehler wegen Brüheinheit.','Abgeholt',26,{pick:15,items:[p('DE-SA-12',1),p('OR-SET-11',1),l('Arbeitszeit Reparatur (je 15 Min.)',5,17)],diag:'Durchlauferhitzer verkalkt, Dichtungen porös.'});
+  O(406,'c13','d14',['Entkalkung / Wartung'],'Wartung nach zwei Jahren.','Abgeholt',17,{pick:9,items:[l('Entkalkung und Wartung pauschal',1,59),p('FI-JU-18',1)],diag:'Wartung durchgeführt, Filter getauscht.'});
+  O(407,'c5','d5',['Undicht / tropft','Dampflanze ohne Druck'],'Wasser unter der Maschine, Dampf schwach.','Abgeholt',12,{pick:4,items:[p('DI-GEN-40',1),p('KN-GEN-37',1),l('Arbeitszeit Reparatur (je 15 Min.)',3,17)],diag:'Dampfhahn undicht, Dichtungen ersetzt.'});
+  O(408,'c4','d4',['Undicht / tropft'],'Hebelmaschine verliert Wasser am Kolben.','Fertig zur Abholung',11,{items:[p('KD-LP-22',1),p('DS-LP-21',1),l('Arbeitszeit Reparatur (je 15 Min.)',2,17)],diag:'Kolbendichtung verschlissen.',notes:['Kunde per Telefon informiert, holt am Samstag ab.']});
+  O(409,'c12','d13',['Kein Wasserdurchlauf'],'Kein Wasserdurchlauf, Pumpe brummt.','Fertig zur Abholung',9,{items:[p('PU-UL5-06',1),p('SV-GEN-23',1),l('Arbeitszeit Reparatur (je 15 Min.)',3,17)],diag:'Pumpe fördert nicht, Sicherheitsventil hängt.'});
+  O(410,'c11','d11',['Heizt nicht'],'Dampfdruck baut sich nicht mehr auf.','Fertig zur Abholung',8,{items:[p('PR-GEN-26',1),p('TH-BZ-24',1),l('Arbeitszeit Reparatur (je 15 Min.)',4,17),l('Prüfung und Dichtheitstest',1,19)],diag:'Pressostat defekt.'});
+  O(411,'c7','d7',['Mahlwerk blockiert'],'Mühle läuft nicht mehr an.','In Reparatur',7,{items:[p('KO-MK-25',1),l('Arbeitszeit Reparatur (je 15 Min.)',2,17)],diag:'Betriebskondensator defekt.',notes:['Kondensator liegt bereit, Reparatur läuft.']});
+  O(412,'c1','d1',['Kein Wasserdurchlauf','Fehlermeldung im Display'],'Kaffee läuft nur tröpfchenweise, im Display erscheint ein Hinweis zur Brüheinheit.','Kostenvoranschlag liegt vor',6,{since:'Seit mehreren Wochen',items:[p('PU-JU-33',1),p('OR-SET-11',1),l('Arbeitszeit Reparatur (je 15 Min.)',6,17),l('Prüfung und Dichtheitstest',1,19)],diag:'Pumpe fördert unregelmäßig, Dichtungen der Brüheinheit porös. Reparatur empfohlen.',notes:['Kunde möchte vor Freigabe den Gesamtbetrag sehen.']});
+  O(413,'c3','d18',['Heizt nicht'],'Gerät wird nicht mehr heiß.','Freigegeben',6,{items:[p('TB-JU-03',1),l('Arbeitszeit Reparatur (je 15 Min.)',4,17)],diag:'Heizung defekt.'});
+  O(414,'c10','d10',['Entkalkung / Wartung'],'Jährliche Wartung.','Fertig zur Abholung',5,{items:[l('Entkalkung und Wartung pauschal',1,59),p('ST-85-02',1)]});
+  O(415,'c13','d14',['Kaffee schmeckt bitter / sauer'],'Geschmack ist seit dem Filterwechsel flach.','In Reparatur',5,{items:[p('OR-SET-11',1),l('Arbeitszeit Reparatur (je 15 Min.)',2,17)],diag:'Brüheinheit undicht.'});
+  O(416,'c2','d16',['Mahlwerk blockiert'],'Mahlwerk macht laute Geräusche.','In Reparatur',4,{items:[p('MW-SA-28',1),l('Arbeitszeit Reparatur (je 15 Min.)',3,17)],diag:'Mahlwerk verschlissen.'});
+  O(417,'c8','d8',['Undicht / tropft'],'Wasser tritt unten aus dem Gerät aus.','Freigegeben',3,{items:[p('DV-GEN-04',1),p('OR-SET-11',1),l('Arbeitszeit Reparatur (je 15 Min.)',3,17)],diag:'Drainageventil undicht.'});
+  O(418,'c14','d15',['Fehlermeldung im Display'],'Display meldet Fehler beim Aufheizen.','Kostenvoranschlag liegt vor',3,{items:[p('DE-SA-12',1),l('Arbeitszeit Reparatur (je 15 Min.)',4,17),l('Prüfung und Dichtheitstest',1,19)],diag:'Durchlauferhitzer verkalkt.'});
+  O(419,'c11','d12',['Undicht / tropft'],'Brühgruppe tropft nach dem Bezug.','In Diagnose',2,{diag:'',notes:['Gerät steht in der Werkbank, Dichtungen prüfen.']});
+  O(420,'c9','d9',['Entkalkung / Wartung'],'Entkalkung und Wartung gewünscht.','In Diagnose',1,{});
+  O(421,'c12','d13',['Sonstiges'],'Komisches Klappern beim Aufheizen.','Eingegangen',0,{});
+  O(422,'c6','d6',['Kein Wasserdurchlauf'],'Kein Wasser, Tank wird nicht erkannt.','Eingegangen',0,{});
+  // Termine
+  const mon=mondayOf(new Date());
+  const appts=[];
+  const ap=(off,time,type,title,orderId,who)=>appts.push({id:uid('a'),date:ymd(addDays(mon,off)),time,type,title,orderId:orderId||'',who:who||STAFF[0].n});
+  ap(0,'10:00','Abholung','Abholung Hebelmaschine','EG-26-0408','A. Brandenburg');
+  ap(1,'11:30','Annahme','Anmeldung Siebträger, Bezzera',null,'A. Brandenburg');
+  ap(2,'9:30','Rückgabe','Rückgabe nach Wartung','EG-26-0414','A. Brandenburg');
+  ap(2,'15:00','Vor-Ort','Wartung Espressomaschine im Bistro','','M. Kessler');
+  ap(3,'12:00','Abholung','Abholung Siebträger','EG-26-0410','A. Brandenburg');
+  ap(4,'10:30','Annahme','Neuer Auftrag, Vollautomat',null,'A. Brandenburg');
+  ap(7,'9:30','Abholung','Abholung Pumpe getauscht','EG-26-0409','A. Brandenburg');
+  ap(8,'11:00','Rückgabe','Rückgabe Mühle','EG-26-0411','S. Jansen');
+  ap(9,'15:00','Vor-Ort','Mühle einstellen vor Ort','','M. Kessler');
+  const td=(new Date().getDay()+6)%7;
+  if(new Date().getDay()!==0){
+    const todayYmd=ymd(new Date());
+    if(!appts.some(a=>a.date===todayYmd)){ap(td,'10:00','Abholung','Abholung Hebelmaschine','EG-26-0408','A. Brandenburg');ap(td,'11:30','Annahme','Anmeldung Vollautomat',null,'A. Brandenburg')}
+    else if(appts.filter(a=>a.date===todayYmd).length<2)ap(td,'12:00','Annahme','Anmeldung Mühle',null,'A. Brandenburg');
+  }
+  return {v:1,theme:'auto',seq:423,user:STAFF[0].n,customers,devices,parts,orders,appts,wizard:{step:0,d:blankDraft(),doneId:null},tour:{active:false,step:0,orderId:null,custName:null},createdAt:now};
+}
+function blankDraft(){return{brand:'',brandOther:'',model:'',type:'',problem:'',since:SINCE[1],cats:[],images:[],name:'',phone:'',email:'',contact:'Telefon',handover:'Bringe ich vorbei',wish:'',consent:false,hp:''}}
+
+/* ========== State ========== */
+let S=null;
+function load(){try{const j=localStorage.getItem(LS_KEY);if(j){const o=JSON.parse(j);if(o&&o.v===1&&Array.isArray(o.orders))return o}}catch(e){}return null}
+let saveTimer=0;
+function save(){clearTimeout(saveTimer);try{localStorage.setItem(LS_KEY,JSON.stringify(S))}catch(e){toast('Speicher des Browsers ist voll. Bitte Demo zurücksetzen oder Bilder entfernen.')}}
+function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(save,250)}
+window.addEventListener('pagehide',()=>{if(S)save()});
+
+/* ========== Domäne ========== */
+const cust=id=>S.customers.find(c=>c.id===id);
+const dev=id=>S.devices.find(d=>d.id===id);
+const ord=id=>S.orders.find(o=>o.id===id);
+const part=id=>S.parts.find(p=>p.id===id);
+const lastName=n=>String(n||'').trim().split(/\s+/).pop()||'';
+const totals=o=>{const net=r2((o.items||[]).reduce((s,i)=>s+(Number(i.qty)||0)*(Number(i.price)||0),0));const vat=r2(net*0.19);return{net,vat,gross:r2(net+vat)}};
+const gross=o=>totals(o).gross;
+const devLabel=o=>{const d=dev(o.deviceId);return d?d.brand+' '+d.model:'Gerät'};
+const custOf=o=>cust(o.customerId)||{name:'Unbekannt',zip:'',phone:'',email:'',city:'',street:''};
+function log(o,text,who){o.history.push({ts:Date.now(),text,who:who||S.user})}
+function setStatus(o,to,text,who){
+  if(o.status===to)return false;
+  const from=o.status;
+  o.status=to;o.statusTimes[to]=Date.now();
+  if(to==='Freigegeben'||to==='In Reparatur')o.rejected=false;
+  if(to===REJ)o.rejected=true;
+  log(o,text||('Status: '+to),who);
+  stockEffects(o,from,to);
+  if(to==='Abgeholt')o.pickedAt=Date.now();
+  save();
+  return true;
+}
+function stockEffects(o,from,to){
+  const lines=o.items.filter(i=>i.partId&&i.qty>0);
+  const lbl=()=>lines.map(i=>i.qty+'× '+i.label).join(', ');
+  if(to===REJ){
+    if(o.reserved&&!o.booked){lines.forEach(i=>{const p=part(i.partId);if(p)p.reserved=Math.max(0,(p.reserved||0)-i.qty)});o.reserved=false;log(o,'Reservierung aufgehoben: '+lbl(),'System')}
+    return;
+  }
+  if(from===REJ&&(to==='Fertig zur Abholung'||to==='Abgeholt'))return;
+  if(['Freigegeben','In Reparatur','Fertig zur Abholung','Abgeholt'].includes(to)&&!o.reserved&&!o.booked&&lines.length){
+    lines.forEach(i=>{const p=part(i.partId);if(p)p.reserved=(p.reserved||0)+i.qty});o.reserved=true;log(o,'Teile reserviert: '+lbl(),'System');
+  }
+  if((to==='Fertig zur Abholung'||to==='Abgeholt')&&!o.booked){
+    if(lines.length){lines.forEach(i=>{const p=part(i.partId);if(p){p.stock=Math.max(0,p.stock-i.qty);p.reserved=Math.max(0,(p.reserved||0)-i.qty)}});log(o,'Teile abgebucht: '+lbl(),'System')}
+    o.reserved=false;o.booked=true;
+  }
+}
+function ensureStatus(o,target,who){
+  // geht Schritt für Schritt bis zum Ziel, überspringt nichts Sinnvolles
+  const path=['Eingegangen','In Diagnose','Kostenvoranschlag liegt vor','Freigegeben','In Reparatur','Fertig zur Abholung','Abgeholt'];
+  const ti=path.indexOf(target);let ci=path.indexOf(o.status);
+  if(o.status===REJ)ci=2;
+  while(ci<ti){ci++;setStatus(o,path[ci],null,who)}
+}
+function newOrderNo(){const n=S.seq++;return 'EG-26-'+String(n).padStart(4,'0')}
+function createOrderFromDraft(d){
+  const brand=d.brand==='__other'?d.brandOther.trim():d.brand;
+  let c=S.customers.find(x=>norm(x.email)===norm(d.email));
+  if(!c){c={id:uid('c'),name:d.name.trim(),phone:d.phone.trim(),email:d.email.trim(),street:'',zip:'',city:'',company:''};S.customers.push(c)}
+  const dv={id:uid('d'),customerId:c.id,brand,model:d.model.trim(),type:d.type,serial:'SN-'+String(Math.floor(10000+Math.random()*89999))};
+  S.devices.push(dv);
+  const now=Date.now();
+  const id=newOrderNo();
+  const o={id,customerId:c.id,deviceId:dv.id,categories:d.cats.slice(),problem:d.problem.trim(),since:d.since,status:'Eingegangen',created:now,statusTimes:{'Eingegangen':now},history:[{ts:now,text:'Reparaturschein angelegt (Online-Annahme)',who:'Kunde'}],diagnosis:'',items:[],kvSent:false,notes:[],images:d.images.map(x=>({name:x.name,data:x.data})),handover:d.handover,wish:d.wish||'',reserved:false,booked:false,rejected:false,pickedAt:0,kind:(d.cats.length===1&&d.cats[0]==='Entkalkung / Wartung')?'Wartung':'Reparatur',contactPref:d.contact};
+  S.orders.push(o);
+  save();
+  return o;
+}
+function addAppt(a){const x=Object.assign({id:uid('a'),date:'',time:'10:00',type:'Annahme',title:'',orderId:'',who:S.user},a);S.appts.push(x);save();return x}
+function monthKey(t){const d=new Date(t);return d.getFullYear()*12+d.getMonth()}
+function lastService(deviceId){
+  const list=S.orders.filter(o=>o.deviceId===deviceId&&o.categories.includes('Entkalkung / Wartung')&&o.status!==REJ&&STATUS.indexOf(o.status)>=5).sort((a,b)=>(b.pickedAt||b.statusTimes[o.status]||b.created)-(a.pickedAt||a.statusTimes[a.status]||a.created));
+  return list[0]||null;
+}
+function revenueModel(){
+  const now=new Date();const cur=now.getFullYear()*12+now.getMonth();
+  const base={rep:[3120,2840,3560,3010,2690,2430,2210,2760,3340,3890,4120,2150],war:[620,540,710,580,490,430,380,520,640,780,810,410],cnt:[31,28,36,30,27,24,22,27,33,39,41,19]};
+  const months=[];
+  for(let i=11;i>=0;i--){const k=cur-i;const y=Math.floor(k/12),m=k%12;months.push({k,label:MON.format(new Date(y,m,1)).replace('.',''),long:MONL.format(new Date(y,m,1)),rep:base.rep[11-i],war:base.war[11-i],cnt:base.cnt[11-i],live:0})}
+  S.orders.forEach(o=>{
+    if(o.status!=='Abgeholt'||!o.pickedAt)return;
+    const mk=monthKey(o.pickedAt);const row=months.find(m=>m.k===mk);
+    if(row&&mk===cur){const g=gross(o);if(o.kind==='Wartung')row.war+=g;else row.rep+=g;row.cnt+=1;row.live+=1}
+  });
+  return months;
+}
+function resetDemo(){
+  const theme=S&&S.theme||'auto';
+  S=seed();S.theme=theme;save();
+}
+
+/* ========== Toast ========== */
+function toast(msg){
+  const box=$('#toasts');if(!box)return;
+  const t=document.createElement('div');t.className='toast';t.textContent=msg;box.appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),260)},4600);
+}
+
+/* ========== UI-Zustand (flüchtig) ========== */
+const ui={statusOrder:null,statusFill:{nr:'',key:''},statusErr:'',highlight:null,
+  f:{q:'',status:'',brand:'',type:'',sort:'created',dir:-1},cq:'',gq:'',pq:'',lowOnly:false,
+  week:0,day:'',apptSel:'',apptForm:{},wizErr:{},partSel:'bruehgruppe',tip:null};
+
+/* ========== Router ========== */
+function routeParts(){return location.hash.replace(/^#\/?/,'').split('?')[0].split('/').filter(Boolean).map(s=>{try{return decodeURIComponent(s)}catch(e){return s}})}
+let lastKey=null,firstRender=true,io=null;
+const DASH_NAV=[['uebersicht','Übersicht'],['auftraege','Aufträge'],['kunden','Kunden'],['geraete','Geräte'],['termine','Termine'],['teile','Ersatzteile'],['umsatz','Umsatz']];
+function render(){
+  const p=routeParts();const first=p[0]||'';
+  const key=p.join('/');
+  const app=$('#app');
+  let view,title='Espresso Galerie · Werkstatt Duisdorf',dash=false;
+  if(first===''){view=vHome()}
+  else if(first==='annahme'){view=vWizard();title='Reparatur anmelden · Espresso Galerie'}
+  else if(first==='status'){view=vStatus();title='Status abfragen · Espresso Galerie'}
+  else if(first==='werkstatt'){dash=true;const r=vDash(p.slice(1));view=r.html;title=r.title+' · Werkstatt · Espresso Galerie'}
+  else{view=h`<section class="page"><div class="wrap"><h1>Seite nicht gefunden</h1><p>Diese Adresse gibt es in der Demo nicht.</p><a class="btn" href="#/">Zur Startseite</a></div></section>`}
+  document.body.dataset.view=dash?'dash':'public';
+  document.body.classList.toggle('tour-on',!!(S.tour&&S.tour.active));
+  document.title=title;
+  const sp=$('#segPub'),sd=$('#segDash');
+  if(dash){sd.setAttribute('aria-current','page');sp.removeAttribute('aria-current')}else{sp.setAttribute('aria-current','page');sd.removeAttribute('aria-current')}
+  $('#foot').hidden=dash&&false;
+  app.innerHTML=view.s;
+  themeBtn();
+  if(key!==lastKey){window.scrollTo(0,0);if(!firstRender){const h1=$('h1',app);if(h1){h1.setAttribute('tabindex','-1');h1.focus({preventScroll:true})}}}
+  lastKey=key;firstRender=false;
+  initReveal();
+  const cur=$('.bnav a[aria-current="page"]');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest',inline:'center'});
+  const hl=$('.hl',app);if(hl&&ui.highlight&&hl.scrollIntoView)hl.scrollIntoView({block:'center'});
+  postRender();
+}
+function initReveal(){
+  const els=$$('.rv:not(.in)');
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.05});
+  els.forEach(e=>io.observe(e));
+}
+function themeBtn(){
+  const b=$('#themeBtn');if(!b)return;
+  const t=effectiveTheme();b.textContent=t==='dark'?'Hell':'Dunkel';b.setAttribute('aria-label',t==='dark'?'Zum hellen Farbschema wechseln':'Zum dunklen Farbschema wechseln');
+}
+function effectiveTheme(){const a=document.documentElement.getAttribute('data-theme');if(a)return a;return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+function applyTheme(){if(S.theme==='light'||S.theme==='dark')document.documentElement.setAttribute('data-theme',S.theme);else document.documentElement.removeAttribute('data-theme')}
+
+/* ========== Gemeinsame Bausteine ========== */
+const stMark=s=>h`<span class="st ${stClass(s)}"><i aria-hidden="true"></i>${s}</span>`;
+const selOpts=(arr,cur,empty)=>h`${empty!=null?h`<option value="">${empty}</option>`:''}${arr.map(a=>{const v=Array.isArray(a)?a[0]:a,t=Array.isArray(a)?a[1]:a;return h`<option value="${v}"${v===cur?raw(' selected'):''}>${t}</option>`})}`;
+function schein(o,extra){
+  const c=custOf(o),d=dev(o.deviceId);
+  return h`<section class="field schein" aria-label="Reparaturschein ${o.id}">
+    <p class="ttl">Reparaturschein</p>
+    <p class="nr num">${o.id}</p>
+    <dl>
+      <div><dt>Gerät</dt><dd>${d?d.brand+' '+d.model+' ('+d.type+')':'–'}</dd></div>
+      <div><dt>Kunde</dt><dd>${c.name}</dd></div>
+      <div><dt>Fehlerart</dt><dd>${o.categories.join(', ')||'–'}</dd></div>
+      <div><dt>Eingang</dt><dd>${fd(o.created)}</dd></div>
+      <div><dt>Status</dt><dd>${stMark(o.status)}</dd></div>
+      ${extra||''}
+    </dl>
+  </section>`;
+}
+function kvTable(o,wide){
+  const t=totals(o);
+  return h`<div class="tw"><table class="tbl" style="min-width:520px"><thead><tr><th>Position</th><th class="r">Menge</th><th class="r">Einzelpreis</th><th class="r">Summe</th></tr></thead><tbody>
+    ${o.items.map(i=>h`<tr><td>${i.label}</td><td class="r num">${i.qty}</td><td class="r num">${eur(i.price)}</td><td class="r num">${eur(i.qty*i.price)}</td></tr>`)}
+  </tbody></table></div>
+  <dl class="tot"><dt>Netto</dt><dd class="num">${eur(t.net)}</dd><dt>MwSt. 19 %</dt><dd class="num">${eur(t.vat)}</dd><dt><strong>Gesamt brutto</strong></dt><dd class="gross num">${eur(t.gross)}</dd></dl>`;
+}
+
+/* ========== Startseite ========== */
+const PART_INFO=[
+  {k:'bruehgruppe',n:'Brühgruppe',cat:'Undicht / tropft',t:'Die Dichtungen an der Gruppe altern. Dann tropft Wasser am Siebträger oder neben der Gruppe, auch ohne Bezug.'},
+  {k:'kessel',n:'Kessel und Heizung',cat:'Heizt nicht',t:'Bleibt die Maschine kalt oder baut sich kein Dampfdruck auf, sind Heizelement, Thermostat oder Pressostat die ersten Kandidaten.'},
+  {k:'siebtraeger',n:'Siebträger',cat:'Kaffee schmeckt bitter / sauer',t:'Sieb, Dichtung und Duschensieb bestimmen, wie das Wasser durch das Kaffeemehl läuft. Verstopfte oder verschlissene Teile verändern den Geschmack.'},
+  {k:'dampflanze',n:'Dampflanze',cat:'Dampflanze ohne Druck',t:'Kommt nur wenig Dampf, sind Düse, Ventil oder Dichtung am Dampfhahn verkalkt oder defekt.'},
+  {k:'manometer',n:'Manometer',cat:'Kein Wasserdurchlauf',t:'Zeigt das Manometer keinen Druck, fördert die Pumpe nicht oder ein Ventil sitzt fest.'},
+  {k:'gehaeuse',n:'Gehäuse und Wassertank',cat:'Entkalkung / Wartung',t:'Wartung und Entkalkung verhindern viele Defekte. Bei Vollautomaten kommen Tank, Filter und Tropfschale dazu.'}
+];
+function partInfoHtml(k){
+  const p=PART_INFO.find(x=>x.k===k)||PART_INFO[0];
+  return h`<h3>${p.n}: ${p.cat}</h3><p>${p.t}</p><a class="btn sm sec" href="#/annahme" data-act="new-wizard" data-cat="${p.cat}">Reparatur mit diesem Fehler anmelden</a>`;
+}
+function illustration(){
+  return raw(`<svg class="ill" viewBox="0 0 640 420" role="group" aria-label="Technische Zeichnung einer Siebträgermaschine in Explosionsdarstellung, die Bauteile sind anwählbar">
+  <g class="part" data-part="gehaeuse" tabindex="0" role="button" aria-label="Gehäuse und Wassertank" aria-pressed="false">
+    <rect class="hit" x="100" y="16" width="400" height="56"/><rect class="hit" x="100" y="72" width="50" height="280"/><rect class="hit" x="450" y="72" width="50" height="280"/><rect class="hit" x="90" y="350" width="420" height="40"/>
+    <path d="M110 70 V34 H490 V70 Z"/><path d="M110 70 V340"/><path d="M490 70 V340"/><path d="M96 352 H504 V384 H96 Z"/>
+    <path d="M124 352 V384 M160 352 V384 M196 352 V384 M232 352 V384 M268 352 V384 M304 352 V384 M340 352 V384 M376 352 V384 M412 352 V384 M448 352 V384 M484 352 V384"/>
+  </g>
+  <path class="guide" d="M424 130 H540 V116"/><path class="guide" d="M300 277 V303"/><path class="guide" d="M300 160 V205"/>
+  <g class="part" data-part="kessel" tabindex="0" role="button" aria-label="Kessel und Heizung" aria-pressed="false">
+    <rect class="hit" x="170" y="80" width="260" height="85"/>
+    <rect x="190" y="100" width="220" height="60"/><rect x="176" y="108" width="14" height="44"/><rect x="410" y="108" width="14" height="44"/>
+    <polyline points="205,130 220,112 235,148 250,112 265,148 280,112 295,148 310,112 325,148 340,112 355,148 380,130"/>
+    <path d="M300 100 V84 H322"/>
+  </g>
+  <g class="part" data-part="bruehgruppe" tabindex="0" role="button" aria-label="Brühgruppe" aria-pressed="false">
+    <rect class="hit" x="215" y="200" width="170" height="82"/>
+    <path d="M240 205 H360 L382 255 H218 Z"/><rect x="272" y="255" width="56" height="22"/>
+  </g>
+  <g class="part" data-part="siebtraeger" tabindex="0" role="button" aria-label="Siebträger" aria-pressed="false">
+    <rect class="hit" x="240" y="300" width="332" height="62"/>
+    <path d="M246 305 H354 L344 342 H256 Z"/><rect x="276" y="342" width="14" height="16"/><rect x="310" y="342" width="14" height="16"/>
+    <path d="M354 312 L566 322 V346 L348 332"/>
+  </g>
+  <g class="part" data-part="dampflanze" tabindex="0" role="button" aria-label="Dampflanze" aria-pressed="false">
+    <rect class="hit" x="515" y="80" width="60" height="230"/>
+    <circle cx="540" cy="100" r="16"/><path d="M540 116 V250 L556 300"/><path d="M552 300 H562"/>
+  </g>
+  <g class="part" data-part="manometer" tabindex="0" role="button" aria-label="Manometer" aria-pressed="false">
+    <rect class="hit" x="24" y="110" width="156" height="120"/>
+    <circle cx="70" cy="170" r="38"/><circle cx="70" cy="170" r="28"/><path d="M70 170 L88 148"/>
+    <path d="M70 134 V142 M40 170 H48 M100 170 H92"/><path d="M108 170 H150 V140 H176"/>
+  </g>
+</svg>`);
+}
+function vHome(){
+  const flow=[
+    ['Annahme','Sie melden das Gerät hier an oder bringen es vorbei. Marke, Modell und Fehlerbild stehen danach auf Ihrem Reparaturschein.'],
+    ['Diagnose','In der Werkstatt prüfen wir das Gerät und halten fest, was defekt ist.'],
+    ['Kostenvoranschlag','Sie erhalten die Positionen mit Teilen und Arbeitszeit und entscheiden selbst, ob repariert wird.'],
+    ['Reparatur','Nach Ihrer Freigabe tauschen wir die Teile und prüfen das Gerät auf Dichtheit und Temperatur.'],
+    ['Abholung','Sobald das Gerät fertig ist, sehen Sie das im Status. Abgeholt wird zu den Öffnungszeiten.']
+  ];
+  const brandNote={'Jura':'Vollautomaten','Saeco':'Vollautomaten','De\'Longhi':'Vollautomaten, Siebträger','Gaggia':'Siebträger, Vollautomaten','Bezzera':'Siebträger','La San Marco':'Siebträger','La Cimbali':'Siebträger','La Pavoni':'Hebelmaschinen','Mahlkönig':'Mühlen','Rancilio':'Siebträger, Mühlen','ECM':'Siebträger','Lelit':'Siebträger'};
+  return h`
+  <section class="field hero" aria-labelledby="hero-h">
+    ${imgTag('hero','100vw','',true)}
+    <div class="wrap hero-in">
+      <h1 class="display" id="hero-h">Ihre Maschine.<br>Unsere Werkbank.</h1>
+      <p class="lead">Seit 1984 reparieren wir in Duisdorf Siebträger, Vollautomaten und Mühlen. Melden Sie Ihr Gerät an, bevor Sie vorbeikommen.</p>
+      <div class="btns"><a class="btn" href="#/annahme" data-act="new-wizard">Reparatur anmelden</a><a class="btn sec" href="#/status">Status abfragen</a></div>
+    </div>
+  </section>
+  <section class="sect" id="ablauf" aria-labelledby="ablauf-h"><div class="wrap g12">
+    <div class="ca rv"><h2 id="ablauf-h">Wie die Reparatur läuft</h2><p class="muted" style="max-width:26em">Jede Station steht auf Ihrem Reparaturschein. Sie sehen online, wo Ihr Gerät gerade ist.</p></div>
+    <ol class="flow cb rv">${flow.map(f=>h`<li><h3>${f[0]}</h3><p>${f[1]}</p></li>`)}</ol>
+  </div></section>
+  <section class="sect tone" id="marken" aria-labelledby="marken-h"><div class="wrap">
+    <h2 id="marken-h" class="rv">Marken, die wir kennen</h2>
+    <ul class="brands rv">${BRANDS.map(b=>h`<li><b>${b}</b><span>${brandNote[b]||''}</span></li>`)}</ul>
+    <p class="muted small" style="margin-top:24px">Steht Ihre Marke nicht dabei, fragen Sie trotzdem an. Im Assistenten können Sie jede Marke eintragen.</p>
+  </div></section>
+  <section class="sect" id="werkstatt" aria-labelledby="werk-h"><div class="wrap">
+    <div class="split">
+      <div class="rv">${illustration()}</div>
+      <div class="rv">
+        <h2 id="werk-h">Die Werkstatt</h2>
+        <p style="margin-top:16px">Tippen Sie ein Bauteil an. Wir zeigen, welche Fehler dort typisch sind, und übernehmen die Fehlerart auf Wunsch in Ihre Anmeldung.</p>
+        <ul class="legend" aria-label="Bauteile der Siebträgermaschine">${PART_INFO.map(p=>h`<li><button type="button" data-part="${p.k}" aria-pressed="${ui.partSel===p.k?'true':'false'}">${p.n}<span>${p.cat}</span></button></li>`)}</ul>
+        <div class="partinfo" id="partinfo" aria-live="polite">${partInfoHtml(ui.partSel)}</div>
+      </div>
+    </div>
+    <div class="rv" style="margin-top:56px">${imgTag('sieb','(min-width:1320px) 1320px, 100vw','photo wide')}</div>
+  </div></section>
+  <section class="sect tone" id="laden" aria-labelledby="laden-h"><div class="wrap">
+    <div class="split rev">
+      <div class="rv">${imgTag('laden','(min-width:900px) 52vw, 100vw','photo')}</div>
+      <div class="rv">
+        <h2 id="laden-h">Laden und Kaffee</h2>
+        <p style="margin-top:16px">Neben der Werkstatt gibt es am Burgweiher Kaffee und Zubehör. Wer sein Gerät abgibt, kann gleich ein Päckchen mitnehmen.</p>
+        <dl class="dl" style="margin-top:24px"><dt>Adresse</dt><dd>Am Burgweiher 15<br>53123 Bonn-Duisdorf</dd><dt>Öffnungszeiten</dt><dd>Mo–Fr 9:30–13:00<br>Sa 9:30–12:30<br><span class="muted small">${HOURS_NOTE}</span></dd></dl>
+      </div>
+    </div>
+    <div class="mosaic rv" style="margin-top:56px">
+      <div class="a">${imgTag('espresso','(min-width:900px) 40vw, 100vw','photo')}</div>
+      <div>${imgTag('latte','(min-width:900px) 30vw, 50vw','photo tall')}</div>
+      <div>${imgTag('bohnen','(min-width:900px) 24vw, 50vw','photo tall')}</div>
+    </div>
+  </div></section>
+  <section class="field cta" aria-labelledby="cta-h"><div class="wrap rv">
+    <h2 id="cta-h">Gerät defekt? Jetzt anmelden.</h2>
+    <a class="btn" href="#/annahme" data-act="new-wizard">Reparatur anmelden</a>
+  </div></section>`;
+}
+
+/* ========== Annahme-Assistent ========== */
+const WSTEPS=['Marke','Modell','Problem','Fehlerart','Bilder','Kontakt','Zusammenfassung','Bestätigung'];
+const VALID={
+  brand:d=>d.brand?'':'Bitte wählen Sie eine Marke.',
+  brandOther:d=>d.brand==='__other'&&d.brandOther.trim().length<2?'Bitte geben Sie den Namen der Marke ein.':'',
+  model:d=>d.model.trim().length<2?'Bitte geben Sie das Modell ein. Es steht meist auf dem Typenschild.':'',
+  type:d=>d.type?'':'Bitte wählen Sie den Gerätetyp.',
+  problem:d=>d.problem.trim().length<10?'Bitte beschreiben Sie das Problem in mindestens 10 Zeichen.':'',
+  cats:d=>d.cats.length?'':'Bitte wählen Sie mindestens eine Fehlerart.',
+  name:d=>d.name.trim().length<2?'Bitte geben Sie Ihren Namen ein.':'',
+  phone:d=>(/^[+()\d\s\/-]{6,}$/.test(d.phone.trim())&&d.phone.replace(/\D/g,'').length>=6)?'':'Bitte geben Sie eine gültige Telefonnummer ein, zum Beispiel 0228 555 0143.',
+  email:d=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())?'':'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+  consent:d=>d.consent?'':'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.'
+};
+const STEPV=[['brand','brandOther'],['model','type'],['problem'],['cats'],[],['name','phone','email','consent'],[]];
+function validateStep(step){
+  const d=S.wizard.d;ui.wizErr={};let first=null;
+  (STEPV[step]||[]).forEach(k=>{const m=VALID[k](d);if(m){ui.wizErr[k]=m;if(!first)first=k}});
+  return first;
+}
+const FOCUSID={brand:'f-brand',cats:'f-cats',type:'f-type'};
+const wErr=k=>h`<p class="err" id="e-${k}">${ui.wizErr[k]||''}</p>`;
+const wIn=(k,type,extra)=>raw('<input type="'+type+'" id="f-'+k+'" data-on="w" data-k="'+k+'" value="'+esc(S.wizard.d[k]||'')+'" aria-invalid="'+(ui.wizErr[k]?'true':'false')+'" aria-describedby="e-'+k+'" '+(extra||'')+'>');
+function progress(step){
+  const pct=Math.round((step+1)/WSTEPS.length*100);
+  return h`<div class="prog"><div class="track" role="progressbar" aria-label="Fortschritt der Annahme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-valuetext="${WSTEPS[step]}"><div class="fill" style="transform:scaleX(${pct/100})"></div></div><p>${WSTEPS[step]}</p></div>`;
+}
+function vWizard(){
+  const W=S.wizard,d=W.d;
+  if(W.doneId&&ord(W.doneId))return vConfirm(ord(W.doneId));
+  const st=W.step;
+  let body;
+  if(st===0){
+    const opts=BRANDS.concat(['__other']);
+    body=h`<h1>Welche Marke hat Ihr Gerät?</h1>
+    <div class="choices" role="group" aria-label="Marke">${opts.map((b,i)=>h`<button type="button" class="choice" ${i===0?raw('id="f-brand" '):''}data-act="w-pick" data-k="brand" data-v="${b}" aria-pressed="${d.brand===b?'true':'false'}">${b==='__other'?'Andere Marke':b}</button>`)}</div>
+    ${wErr('brand')}
+    ${d.brand==='__other'?h`<div class="fld" style="margin-top:16px"><label for="f-brandOther">Name der Marke</label>${wIn('brandOther','text','autocomplete="off"')}${wErr('brandOther')}</div>`:''}`;
+  }else if(st===1){
+    const b=d.brand==='__other'?'':d.brand;const sug=BRAND_SUG[b]||[];
+    body=h`<h1>Welches Modell ist es?</h1>
+    <div class="fld"><label for="f-model">Modell oder Bezeichnung</label>${wIn('model','text','autocomplete="off" placeholder="zum Beispiel '+(sug[0]||'Typenschild')+'"')}<p class="hint">Das Modell steht meist auf dem Typenschild an der Unterseite oder Rückseite.</p>${wErr('model')}
+    ${sug.length?h`<div class="sugg" role="group" aria-label="Vorschläge für ${b}">${sug.map(s=>h`<button type="button" data-act="w-sugg" data-v="${s}" aria-pressed="${d.model===s?'true':'false'}">${s}</button>`)}</div>`:''}</div>
+    <fieldset class="fld"><legend>Gerätetyp</legend><div class="choices" role="group" aria-label="Gerätetyp">${TYPES.map((t,i)=>h`<button type="button" class="choice" ${i===0?raw('id="f-type" '):''}data-act="w-pick" data-k="type" data-v="${t}" aria-pressed="${d.type===t?'true':'false'}">${t}</button>`)}</div>${wErr('type')}</fieldset>`;
+  }else if(st===2){
+    body=h`<h1>Was funktioniert nicht?</h1>
+    <div class="fld"><label for="f-problem">Beschreibung des Problems</label><textarea id="f-problem" data-on="w" data-k="problem" maxlength="600" aria-invalid="${ui.wizErr.problem?'true':'false'}" aria-describedby="e-problem c-problem" placeholder="Was passiert, wann tritt es auf, gibt es eine Fehlermeldung?">${d.problem}</textarea><p class="hint" id="c-problem" aria-live="off"><span id="cnt">${d.problem.length}</span> von 600 Zeichen</p>${wErr('problem')}</div>
+    <div class="fld"><label for="f-since">Seit wann besteht das Problem?</label><div class="selw"><select id="f-since" data-on="w" data-k="since">${selOpts(SINCE,d.since)}</select></div></div>`;
+  }else if(st===3){
+    body=h`<h1>Welche Fehlerart passt?</h1>
+    <fieldset class="fld"><legend class="sr">Fehlerart, Mehrfachauswahl möglich</legend><p class="hint" style="margin:0 0 12px">Mehrfachauswahl ist möglich.</p>
+    ${CATS.map((c,i)=>h`<label class="chk"><input type="checkbox" ${i===0?raw('id="f-cats" '):''}data-on="w-cat" data-v="${c}"${d.cats.includes(c)?raw(' checked'):''} aria-describedby="e-cats"><span>${c}</span></label>`)}
+    ${wErr('cats')}</fieldset>`;
+  }else if(st===4){
+    body=h`<h1>Haben Sie Bilder vom Fehler?</h1>
+    <p>Ein Foto vom Display, vom Typenschild oder von der undichten Stelle hilft bei der Diagnose. Das ist freiwillig.</p>
+    <label class="drop" data-drop="1" for="f-files"><b>Bilder auswählen oder hierher ziehen</b><span class="muted">Höchstens 6 Bilder. Bilder bleiben auf diesem Gerät, in dieser Demo wird nichts hochgeladen.</span></label>
+    <input class="sr" type="file" id="f-files" accept="image/*" multiple data-on="files" aria-describedby="filehint">
+    <p class="hint" id="filehint">${d.images.length} von 6 Bildern ausgewählt. Die Bilder werden auf 900 Pixel Kantenlänge verkleinert.</p>
+    ${d.images.length?h`<ul class="thumbs">${d.images.map((im,i)=>h`<li><img src="${im.data}" alt="Vorschau: ${im.name}"><button type="button" class="btn sec sm" data-act="w-rmimg" data-i="${i}" aria-label="Bild entfernen: ${im.name}">Entfernen</button></li>`)}</ul>`:''}`;
+  }else if(st===5){
+    body=h`<h1>Wie erreichen wir Sie?</h1>
+    <div class="fld"><label for="f-name">Name *</label>${wIn('name','text','autocomplete="name" required')}${wErr('name')}</div>
+    <div class="row2"><div class="fld"><label for="f-phone">Telefon *</label>${wIn('phone','tel','autocomplete="tel" inputmode="tel" required')}${wErr('phone')}</div>
+    <div class="fld"><label for="f-email">E-Mail *</label>${wIn('email','email','autocomplete="email" inputmode="email" required')}${wErr('email')}</div></div>
+    <div class="fld"><label for="f-contact">Bevorzugter Kontaktweg</label><div class="selw"><select id="f-contact" data-on="w" data-k="contact">${selOpts(['Telefon','E-Mail','Egal'],d.contact)}</select></div></div>
+    <fieldset class="fld"><legend>Abgabe des Geräts</legend>
+      <label class="chk"><input type="radio" name="handover" data-on="w" data-k="handover" value="Bringe ich vorbei"${d.handover==='Bringe ich vorbei'?raw(' checked'):''}><span>Bringe ich vorbei</span></label>
+      <label class="chk"><input type="radio" name="handover" data-on="w" data-k="handover" value="Abholung gewünscht"${d.handover==='Abholung gewünscht'?raw(' checked'):''}><span>Abholung gewünscht<br><span class="hint">Der Termin wird mit der Werkstatt abgestimmt.</span></span></label>
+    </fieldset>
+    <div class="fld"><label for="f-wish">Wunschtermin (freiwillig)</label>${wIn('wish','date','min="'+ymd(new Date())+'"')}</div>
+    <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" data-on="w" data-k="hp" value=""></label></div>
+    <div class="fld"><label class="chk" style="margin:0"><input type="checkbox" id="f-consent" data-on="w" data-k="consent" aria-describedby="e-consent" aria-invalid="${ui.wizErr.consent?'true':'false'}"${d.consent?raw(' checked'):''}><span>Ich willige ein, dass meine Angaben zur Bearbeitung dieser Reparaturanfrage verwendet werden. Pflichtangabe. In dieser Demo wird nichts versendet. *</span></label>${wErr('consent')}</div>
+    <p class="hint">* Pflichtfelder</p>`;
+  }else{
+    const brand=d.brand==='__other'?d.brandOther:d.brand;
+    const row=(t,v,s,l)=>h`<div><dt>${t}</dt><dd>${v}</dd><button type="button" class="linkbtn" data-act="w-goto" data-v="${s}" aria-label="Ändern: ${t}">Ändern</button></div>`;
+    body=h`<h1>Bitte prüfen Sie Ihre Angaben</h1>
+    <dl class="sum">
+      ${row('Marke',brand,0)}${row('Modell',d.model,1)}${row('Gerätetyp',d.type,1)}
+      ${row('Problem',d.problem,2)}${row('Seit wann',d.since,2)}${row('Fehlerart',d.cats.join(', '),3)}
+      ${row('Bilder',d.images.length?d.images.length+' '+plural(d.images.length,'Bild','Bilder')+', bleiben auf diesem Gerät':'keine',4)}
+      ${row('Name',d.name,5)}${row('Telefon',d.phone,5)}${row('E-Mail',d.email,5)}${row('Kontaktweg',d.contact,5)}
+      ${row('Abgabe',d.handover+(d.wish?', Wunschtermin '+fd(fromYmd(d.wish).getTime()):''),5)}
+    </dl>`;
+  }
+  const last=st===6;
+  return h`<section class="page narrow" aria-label="Reparaturannahme"><div class="wrap"><div class="in">
+    ${progress(st)}
+    <form data-form="wiz" novalidate>
+      ${body}
+      <div class="navrow">
+        ${st>0?h`<button type="button" class="btn sec" data-act="w-back">Zurück</button>`:''}
+        <button type="submit" class="btn">${last?'Anfrage absenden':'Weiter'}</button>
+      </div>
+    </form>
+  </div></div></section>`;
+}
+function vConfirm(o){
+  const dv=dev(o.deviceId);
+  const next=h`<div style="grid-column:1/-1"><dt>Nächster Schritt</dt><dd>${o.handover==='Abholung gewünscht'?'Wir stimmen die Abholung mit Ihnen ab und melden uns telefonisch oder per E-Mail.':'Bringen Sie das Gerät zu den Öffnungszeiten vorbei (Mo–Fr 9:30–13:00, Sa 9:30–12:30, '+HOURS_NOTE+'). Nach der Diagnose erhalten Sie einen Kostenvoranschlag.'}</dd></div>`;
+  return h`<section class="page" aria-label="Bestätigung"><div class="wrap">
+    <div class="prog"><div class="track" role="progressbar" aria-label="Fortschritt der Annahme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Bestätigung"><div class="fill" style="transform:scaleX(1)"></div></div><p>Bestätigung</p></div>
+    <h1 style="margin-bottom:24px">Ihre Anfrage ist eingegangen</h1>
+    ${schein(o,next)}
+    <div class="navrow noprint"><a class="btn" href="#/status" data-act="status-open" data-id="${o.id}">Status verfolgen</a><button type="button" class="btn sec" data-act="print">Schein drucken</button><a class="btn sec" href="#/werkstatt/auftrag/${encodeURIComponent(o.id)}">Im Dashboard ansehen</a></div>
+    <p class="muted small noprint" style="margin-top:24px">Der Auftrag ist sofort im Werkstatt-Dashboard sichtbar, Status Eingegangen. ${o.images.length?o.images.length+' '+plural(o.images.length,'Bild bleibt','Bilder bleiben')+' auf diesem Gerät.':''}</p>
+    <p class="noprint"><button type="button" class="linkbtn" data-act="w-new">Weiteres Gerät anmelden</button></p>
+  </div></section>`;
+}
+function startWizard(cat){
+  S.wizard={step:0,d:blankDraft(),doneId:null};ui.wizErr={};
+  if(cat&&CATS.includes(cat))S.wizard.d.cats=[cat];
+  save();
+}
+function wizSubmit(){
+  const W=S.wizard,d=W.d;
+  for(let s=0;s<6;s++){const f=validateStep(s);if(f){W.step=s;render();focusField(f);return null}}
+  ui.wizErr={};
+  if(d.hp){toast('Anfrage wurde nicht angenommen.');return null}
+  const o=createOrderFromDraft(d);
+  W.doneId=o.id;W.step=7;
+  if(S.tour&&S.tour.active&&S.tour.step===0)S.tour.orderId=o.id;
+  save();render();
+  toast('Anfrage '+o.id+' ist eingegangen.');
+  return o;
+}
+function focusField(k){
+  const el=document.getElementById(FOCUSID[k]||('f-'+k));
+  if(el){el.focus();if(el.scrollIntoView)el.scrollIntoView({block:'center'})}
+}
+function liveValidate(k){
+  const d=S.wizard.d,fn=VALID[k];if(!fn)return;
+  const el=document.getElementById('f-'+k),er=document.getElementById('e-'+k);
+  if(!er)return;
+  if(ui.wizErr[k]){const m=fn(d);ui.wizErr[k]=m;er.textContent=m;if(el)el.setAttribute('aria-invalid',m?'true':'false')}
+}
+function resizeImage(file){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file);const im=new Image();
+    im.onload=()=>{const max=900;let w=im.naturalWidth,hh=im.naturalHeight;const k=Math.min(1,max/Math.max(w,hh));w=Math.max(1,Math.round(w*k));hh=Math.max(1,Math.round(hh*k));const c=document.createElement('canvas');c.width=w;c.height=hh;c.getContext('2d').drawImage(im,0,0,w,hh);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.7))};
+    im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('Bild nicht lesbar'))};
+    im.src=url;
+  });
+}
+async function addFiles(files){
+  const d=S.wizard.d;let added=0,skipped=0;
+  for(const f of Array.from(files)){
+    if(d.images.length>=6){skipped++;continue}
+    if(!/^image\//.test(f.type)){skipped++;continue}
+    try{const data=await resizeImage(f);d.images.push({name:f.name,data});added++}catch(e){skipped++}
+  }
+  save();
+  if(routeParts()[0]==='annahme'&&S.wizard.step===4&&!S.wizard.doneId)render();
+  if(added)toast(added+' '+plural(added,'Bild','Bilder')+' hinzugefügt. Bilder bleiben auf diesem Gerät.');
+  if(skipped)toast(skipped+' '+plural(skipped,'Datei wurde','Dateien wurden')+' nicht übernommen (nur Bilder, höchstens 6).');
+}
+
+/* ========== Statusverfolgung ========== */
+function findOrder(nr,key){
+  const m=String(nr).match(/(\d{1,4})\s*$/);if(!m)return null;
+  const id='EG-26-'+m[1].padStart(4,'0');
+  const o=ord(id);if(!o)return null;
+  const c=cust(o.customerId);if(!c)return null;
+  const k=norm(key).replace(/\s+/g,'');if(!k)return null;
+  if(k===c.zip||k===norm(lastName(c.name))||k===norm(c.name).replace(/\s+/g,''))return o;
+  return null;
+}
+function vStatus(){
+  const o=ui.statusOrder?ord(ui.statusOrder):null;
+  return h`<section class="page"><div class="wrap">
+    <div style="max-width:760px">
+    <h1>Status Ihrer Reparatur</h1>
+    <p style="margin-top:16px">Geben Sie Ihre Auftragsnummer und Ihre Postleitzahl oder Ihren Nachnamen ein.</p>
+    <form data-form="status" novalidate>
+      <div class="row2"><div class="fld"><label for="s-nr">Auftragsnummer</label><input type="text" id="s-nr" autocomplete="off" placeholder="EG-26-0412" value="${ui.statusFill.nr}" aria-describedby="s-err"></div>
+      <div class="fld"><label for="s-key">Postleitzahl oder Nachname</label><input type="text" id="s-key" autocomplete="off" value="${ui.statusFill.key}" aria-describedby="s-err"></div></div>
+      <p class="err" id="s-err" role="alert">${ui.statusErr}</p>
+      <div class="navrow" style="margin-top:8px"><button type="submit" class="btn">Status abfragen</button><button type="button" class="btn sec" data-act="status-example">Beispiel EG-26-0412 einsetzen</button></div>
+      <p class="hint" style="margin-top:12px">Demo: Mit EG-26-0412 und der Postleitzahl 53123 oder dem Nachnamen Brandt sehen Sie einen Auftrag mit offenem Kostenvoranschlag. Neue Anträge aus dem Assistenten finden Sie mit der vergebenen Nummer und Ihrer Postleitzahl oder Ihrem Namen.</p>
+    </form>
+    </div>
+    ${o?statusResult(o):''}
+  </div></section>`;
+}
+function statusResult(o){
+  const cur=o.status===REJ?2:STATUS.indexOf(o.status);
+  const items=[];
+  STATUS.forEach((s,i)=>{
+    const ts=o.statusTimes[s];
+    let cls=ts?'done':'',t=ts?fdt(ts):'ausstehend';
+    if(o.status===s){cls='cur'}
+    else if(!ts&&i<cur){cls='skip';t='übersprungen'}
+    else if(!ts&&o.status===REJ&&(s==='Freigegeben'||s==='In Reparatur')){cls='skip';t='entfällt'}
+    items.push({s,cls,t});
+    if(s==='Kostenvoranschlag liegt vor'&&o.status===REJ)items.push({s:'Kostenvoranschlag abgelehnt, Gerät wird unrepariert bereitgestellt',cls:'cur',t:fdt(o.statusTimes[REJ])});
+  });
+  if(o.status===REJ)items.forEach(x=>{if(x.cls==='cur'&&x.s==='Kostenvoranschlag liegt vor')x.cls='done'});
+  const ap=S.appts.filter(a=>a.orderId===o.id).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  const msg={
+    'Eingegangen':'Wir haben Ihre Anfrage erhalten. Bringen Sie das Gerät zu den Öffnungszeiten vorbei, falls noch nicht geschehen.',
+    'In Diagnose':'Ihr Gerät wird in der Werkstatt geprüft. Danach erhalten Sie einen Kostenvoranschlag.',
+    'Kostenvoranschlag liegt vor':'Der Kostenvoranschlag liegt vor. Bitte geben Sie ihn frei oder lehnen Sie ihn ab.',
+    'Freigegeben':'Danke für die Freigabe. Die Reparatur wird eingeplant, Teile sind für Ihren Auftrag reserviert.',
+    'In Reparatur':'Ihr Gerät wird gerade repariert.',
+    'Fertig zur Abholung':'Ihr Gerät ist fertig. Sie können es zu den Öffnungszeiten abholen.',
+    'Abgeholt':'Das Gerät wurde abgeholt. Vielen Dank.',
+    [REJ]:'Sie haben den Kostenvoranschlag abgelehnt. Das Gerät wird unrepariert zur Abholung bereitgestellt.'
+  }[o.status];
+  return h`<div style="margin-top:48px" id="ergebnis">
+    ${schein(o)}
+    <div class="cols2" style="margin-top:40px;max-width:1100px">
+      <div><h2 style="font-size:28px;margin-bottom:12px">Verlauf</h2><p aria-live="polite">${msg}</p>
+      <ol class="tl">${items.map(x=>h`<li class="${x.cls}"${x.cls==='cur'?raw(' aria-current="step"'):''}><i aria-hidden="true"></i><div><b>${x.s}</b><span class="t">${x.t}</span></div></li>`)}</ol></div>
+      <div>
+        ${o.kvSent&&o.items.length?h`<h2 style="font-size:28px;margin-bottom:12px">Kostenvoranschlag</h2>${kvTable(o)}`:''}
+        ${o.status==='Kostenvoranschlag liegt vor'?h`<div class="navrow"><button type="button" class="btn" data-act="kv-approve" data-id="${o.id}">Kostenvoranschlag freigeben</button><button type="button" class="btn sec" data-act="kv-reject" data-id="${o.id}">Ablehnen und Gerät unrepariert abholen</button></div>`:''}
+        ${ap.length?h`<h3 style="margin-top:32px">Termine</h3><ul class="log">${ap.map(a=>h`<li><b>${a.type}: ${DLONG.format(fromYmd(a.date))}, ${a.time} Uhr</b></li>`)}</ul>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ========== Dashboard ========== */
+const ACTIVE_MAP={uebersicht:'uebersicht',auftraege:'auftraege',auftrag:'auftraege',kunden:'kunden',kunde:'kunden',geraete:'geraete',geraet:'geraete',termine:'termine',teile:'teile',umsatz:'umsatz'};
+function dashShell(active,inner){
+  const nav=DASH_NAV.map(a=>h`<a href="#/werkstatt/${a[0]}"${a[0]===active?raw(' aria-current="page"'):''}>${a[1]}</a>`);
+  return h`<div class="dash"><nav class="side" aria-label="Werkstatt-Bereiche">${nav}<div class="who">Angemeldet als ${S.user} (Demo)<br><button type="button" class="linkbtn" data-act="reset">Demo zurücksetzen</button></div></nav><div class="dmain">${inner}</div></div><nav class="bnav" aria-label="Werkstatt-Bereiche">${nav}</nav>`;
+}
+function vDash(sub){
+  const k=sub[0]||'uebersicht';
+  const active=ACTIVE_MAP[k]||'uebersicht';
+  let inner,title='Werkstatt';
+  if(k==='auftraege'){inner=dOrders();title='Aufträge'}
+  else if(k==='auftrag'){const o=ord(sub[1]);inner=o?dOrder(o):notFound('Auftrag','auftraege');title=o?o.id:'Auftrag'}
+  else if(k==='kunden'){inner=dCustomers();title='Kunden'}
+  else if(k==='kunde'){const c=cust(sub[1]);inner=c?dCustomer(c):notFound('Kunde','kunden');title=c?c.name:'Kunde'}
+  else if(k==='geraete'){inner=dDevices();title='Geräte'}
+  else if(k==='geraet'){const d=dev(sub[1]);inner=d?dDevice(d):notFound('Gerät','geraete');title=d?d.brand+' '+d.model:'Gerät'}
+  else if(k==='termine'){inner=dAppts();title='Termine'}
+  else if(k==='teile'){inner=dParts();title='Ersatzteile'}
+  else if(k==='umsatz'){inner=dRevenue();title='Umsatz (Beispieldaten)'}
+  else{inner=dOverview();title='Übersicht'}
+  return {html:dashShell(active,inner),title};
+}
+const notFound=(w,back)=>h`<h1>${w} nicht gefunden</h1><p>Den Eintrag gibt es nicht (mehr). <a href="#/werkstatt/${back}">Zur Liste</a></p>`;
+const custLink=c=>h`<a href="#/werkstatt/kunde/${c.id}">${c.name}</a>`;
+
+/* --- Übersicht --- */
+function todoList(){
+  const L=[];const now=Date.now();
+  S.orders.forEach(o=>{
+    const c=custOf(o);const sub=c.name+' · '+devLabel(o);
+    const link='#/werkstatt/auftrag/'+encodeURIComponent(o.id);
+    const age=Math.floor((now-(o.statusTimes[o.status]||o.created))/DAY);
+    if(o.status==='Freigegeben')L.push({p:1,t:'Reparatur beginnen',o:o.id,s:sub,l:link});
+    else if(o.status==='Eingegangen')L.push({p:2,t:'Diagnose starten',o:o.id,s:sub,l:link});
+    else if(o.status==='In Diagnose')L.push({p:3,t:'Kostenvoranschlag erstellen',o:o.id,s:sub,l:link});
+    else if(o.status==='In Reparatur')L.push({p:4,t:'Fertig melden, wenn die Reparatur abgeschlossen ist',o:o.id,s:sub,l:link});
+    else if(o.status==='Kostenvoranschlag liegt vor'&&age>=2)L.push({p:5,t:'Beim Kunden nachfassen, Kostenvoranschlag seit '+age+' Tagen offen',o:o.id,s:sub,l:link});
+    else if(o.status==='Fertig zur Abholung'&&age>=5)L.push({p:6,t:'Kunden an die Abholung erinnern, fertig seit '+age+' Tagen',o:o.id,s:sub,l:link});
+    else if(o.status===REJ)L.push({p:7,t:'Gerät unrepariert zur Abholung bereitstellen',o:o.id,s:sub,l:link});
+  });
+  S.parts.filter(p=>p.stock<p.min&&!p.ordered).forEach(p=>L.push({p:8,t:'Nachbestellen: '+p.name,o:p.sku,s:'Bestand '+p.stock+', Mindestbestand '+p.min,l:'#/werkstatt/teile'}));
+  return L.sort((a,b)=>a.p-b.p).slice(0,12);
+}
+function dOverview(){
+  const open=S.orders.filter(o=>o.status!=='Abgeholt').length;
+  const wait=S.orders.filter(o=>o.status==='Kostenvoranschlag liegt vor').length;
+  const ready=S.orders.filter(o=>o.status==='Fertig zur Abholung').length;
+  const today=S.appts.filter(a=>a.date===ymd(new Date())).length;
+  const todo=todoList();
+  return h`<h1>Übersicht</h1><p class="sub">${DLONG.format(new Date())}. Was heute in der Werkstatt ansteht.</p>
+  <p class="statline"><a href="#/werkstatt/auftraege" data-act="filter-status" data-v=""><b>${open}</b> offene ${plural(open,'Auftrag','Aufträge')}</a> · <a href="#/werkstatt/auftraege" data-act="filter-status" data-v="Kostenvoranschlag liegt vor"><b>${wait}</b> ${plural(wait,'wartet','warten')} auf Freigabe</a> · <a href="#/werkstatt/auftraege" data-act="filter-status" data-v="Fertig zur Abholung"><b>${ready}</b> fertig zur Abholung</a> · <a href="#/werkstatt/termine" data-act="goto-today"><b>${today}</b> ${plural(today,'Termin','Termine')} heute</a></p>
+  <div class="sec2" style="margin-top:48px"><h2>Als Nächstes zu tun</h2>
+  ${todo.length?h`<ul class="todo">${todo.map(t=>h`<li><a href="${t.l}"><span><b>${t.t}</b></span><span class="muted small">${t.o} · ${t.s}</span></a></li>`)}</ul>`:h`<p class="muted">Nichts offen. Alle Aufträge sind bearbeitet.</p>`}</div>
+  <p class="muted small">Demo-Daten sind frei erfunden. Änderungen bleiben in diesem Browser gespeichert.</p>
+  <p><button type="button" class="btn sec" data-act="reset">Demo zurücksetzen</button></p>`;
+}
+
+/* --- Aufträge --- */
+const ORD_SORT={id:o=>o.id,customer:o=>norm(custOf(o).name),device:o=>norm(devLabel(o)),cat:o=>norm(o.categories.join(',')),status:o=>STATUS.indexOf(o.status)<0?2.5:STATUS.indexOf(o.status),created:o=>o.created,amount:o=>gross(o)};
+function filteredOrders(){
+  const f=ui.f;const q=norm(f.q).trim();
+  let L=S.orders.filter(o=>{
+    const d=dev(o.deviceId)||{brand:'',model:'',type:''},c=custOf(o);
+    if(f.status&&o.status!==f.status)return false;
+    if(f.brand&&d.brand!==f.brand)return false;
+    if(f.type&&d.type!==f.type)return false;
+    if(q){const hay=norm(o.id+' '+c.name+' '+c.company+' '+d.brand+' '+d.model);if(!hay.includes(q))return false}
+    return true;
+  });
+  const acc=ORD_SORT[f.sort]||ORD_SORT.created;
+  L.sort((a,b)=>{const x=acc(a),y=acc(b);return (x<y?-1:x>y?1:0)*f.dir});
+  return L;
+}
+function ordersOut(){
+  const L=filteredOrders();
+  const th=(k,t,cls)=>h`<th class="${cls||''}" aria-sort="${ui.f.sort===k?(ui.f.dir>0?'ascending':'descending'):'none'}"><button type="button" data-act="sort" data-v="${k}">${t}${ui.f.sort===k?(ui.f.dir>0?' ↑':' ↓'):''}</button></th>`;
+  if(!L.length)return h`<p role="status">Kein Auftrag passt zu Suche und Filtern.</p>`;
+  return h`<p class="muted small" role="status">${L.length} ${plural(L.length,'Auftrag','Aufträge')}</p>
+  <div class="only-wide"><div class="tw"><table class="tbl"><caption class="sr">Aufträge, sortierbar</caption><thead><tr>${th('id','Nr.')}${th('customer','Kunde')}${th('device','Gerät')}${th('cat','Kategorie')}${th('status','Status')}${th('created','Eingang')}${th('amount','Betrag','r')}</tr></thead>
+  <tbody>${L.map(o=>{const c=custOf(o);return h`<tr data-href="#/werkstatt/auftrag/${encodeURIComponent(o.id)}"${ui.highlight===o.id?raw(' class="hl"'):''}><td><a href="#/werkstatt/auftrag/${encodeURIComponent(o.id)}"><b class="num">${o.id}</b></a></td><td>${c.name}</td><td>${devLabel(o)}</td><td>${o.categories.join(', ')}</td><td>${stMark(o.status)}</td><td class="num">${fd(o.created)}</td><td class="r num">${o.items.length?eur(gross(o)):'–'}</td></tr>`})}</tbody></table></div></div>
+  <ul class="rlist only-narrow">${L.map(o=>{const c=custOf(o);return h`<li><a class="rl${ui.highlight===o.id?' hl':''}" href="#/werkstatt/auftrag/${encodeURIComponent(o.id)}"><span class="l1"><b class="num">${o.id}</b>${stMark(o.status)}</span><span class="l2" style="display:block">${c.name} · ${devLabel(o)}</span><span class="l2" style="display:block">${o.categories.join(', ')} · ${fd(o.created)}${o.items.length?' · '+eur(gross(o)):''}</span></a></li>`})}</ul>`;
+}
+function dOrders(){
+  const brands=Array.from(new Set(S.devices.map(d=>d.brand))).sort((a,b)=>a.localeCompare(b,'de'));
+  const f=ui.f;
+  return h`<h1>Aufträge</h1><p class="sub">Alle Reparatur- und Wartungsaufträge. Klick auf eine Zeile öffnet den Auftrag.</p>
+  <div class="tools" role="search">
+    <div class="fld"><label for="of-q">Suche nach Nummer, Name oder Modell</label><input type="search" id="of-q" data-on="of" data-k="q" value="${f.q}" autocomplete="off"></div>
+    <div class="fld"><label for="of-status">Status</label><div class="selw"><select id="of-status" data-on="of" data-k="status">${selOpts(ALLST,f.status,'Alle')}</select></div></div>
+    <div class="fld"><label for="of-brand">Marke</label><div class="selw"><select id="of-brand" data-on="of" data-k="brand">${selOpts(brands,f.brand,'Alle')}</select></div></div>
+    <div class="fld"><label for="of-type">Gerätetyp</label><div class="selw"><select id="of-type" data-on="of" data-k="type">${selOpts(TYPES,f.type,'Alle')}</select></div></div>
+    <button type="button" class="btn sec" data-act="of-reset">Zurücksetzen</button>
+  </div>
+  <div id="ordersOut">${ordersOut()}</div>`;
+}
+
+/* --- Auftragsdetail --- */
+const STEP_LABEL={'In Diagnose':'Diagnose starten','Freigegeben':'Freigabe erfassen (telefonisch)','In Reparatur':'Reparatur beginnen','Fertig zur Abholung':'Fertig melden','Abgeholt':'Abholung erfassen',[REJ]:'Ablehnung erfassen'};
+function kvEditable(o){return o.status!==REJ&&STATUS.indexOf(o.status)<=2}
+function kvRow(i,edit){
+  if(!edit)return '';
+  return h`<div class="kvrow" data-item="${i.id}"><div class="lbl">${i.label}${i.partId?h` <span class="muted small">Teil</span>`:h` <span class="muted small">Arbeit</span>`}</div>
+    <div class="q"><label for="q-${i.id}">Menge</label><input type="number" id="q-${i.id}" min="0" step="1" inputmode="numeric" value="${i.qty}" data-on="kv" data-id="${i.id}" data-k="qty" aria-label="Menge: ${i.label}"></div>
+    <div class="pr"><label for="p-${i.id}">Einzelpreis in Euro</label><input type="number" id="p-${i.id}" min="0" step="0.01" inputmode="decimal" value="${i.price}" data-on="kv" data-id="${i.id}" data-k="price" aria-label="Einzelpreis in Euro: ${i.label}"></div>
+    <div class="del"><button type="button" class="btn sec sm" style="width:48px;padding:0" data-act="kv-del" data-id="${i.id}" aria-label="Position entfernen: ${i.label}">×</button></div>
+    <div class="sumline num" id="sl-${i.id}">${eur(i.qty*i.price)}</div></div>`;
+}
+function totBlock(o){const t=totals(o);return h`<dl class="tot"><dt>Netto</dt><dd class="num" id="t-net">${eur(t.net)}</dd><dt>MwSt. 19 %</dt><dd class="num" id="t-vat">${eur(t.vat)}</dd><dt><strong>Brutto</strong></dt><dd class="gross num" id="t-gross">${eur(t.gross)}</dd></dl>`}
+function dOrder(o){
+  const c=custOf(o),d=dev(o.deviceId);
+  const edit=kvEditable(o);
+  const nexts=(NEXT[o.status]||[]);
+  const defAppt=o.status==='Fertig zur Abholung'?'Abholung':o.status==='Eingegangen'?'Annahme':'Rückgabe';
+  const myAppts=S.appts.filter(a=>a.orderId===o.id).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  const af=ui.apptForm;
+  const soon=nextOpenDay();
+  return h`<a class="back" href="#/werkstatt/auftraege">Alle Aufträge</a>
+  ${schein(o,h`<div><dt>Telefon</dt><dd>${c.phone}</dd></div><div><dt>E-Mail</dt><dd>${c.email}</dd></div>`)}
+  <p style="margin-top:16px">Kunde: ${custLink(c)}${d?h` · Gerät: <a href="#/werkstatt/geraet/${d.id}">${d.brand} ${d.model}</a> (${d.serial})`:''}</p>
+  <div class="sec2" style="margin-top:32px"><h2>Meldung des Kunden</h2><p style="max-width:48em">${o.problem}</p><p class="muted small">Seit wann: ${o.since} · Abgabe: ${o.handover}${o.wish?' · Wunschtermin '+fd(fromYmd(o.wish).getTime()):''}</p></div>
+  <div class="sec2"><h2>Status ändern</h2>
+    <div class="navrow" style="margin-top:0">
+      ${o.status==='In Diagnose'?h`<button type="button" class="btn" data-act="goto-kv">Zum Kostenvoranschlag</button>`:''}
+      ${o.status==='Eingegangen'?h`<button type="button" class="btn" data-act="set-next" data-id="${o.id}" data-v="In Diagnose">${STEP_LABEL['In Diagnose']}</button>`:''}
+      ${nexts.filter(s=>o.status!=='Eingegangen').map((s,i)=>h`<button type="button" class="btn${i&&o.status!=='Freigegeben'?' sec':(o.status==='Kostenvoranschlag liegt vor'&&i>0?' sec':'')}" data-act="set-next" data-id="${o.id}" data-v="${s}">${STEP_LABEL[s]||s}</button>`)}
+    </div>
+    <div class="row2" style="margin-top:24px;align-items:end"><div class="fld" style="margin:0"><label for="st-sel">Alle Status</label><div class="selw"><select id="st-sel">${selOpts(ALLST,o.status)}</select></div></div><div class="fld" style="margin:0"><button type="button" class="btn sec" data-act="set-status" data-id="${o.id}">Status setzen</button></div></div>
+  </div>
+  <div class="sec2"><h2>Diagnose</h2>
+    <div class="fld"><label for="diag">Befund der Werkstatt</label><textarea id="diag" data-on="diag" placeholder="Was wurde geprüft, was ist defekt?">${o.diagnosis}</textarea></div>
+    <button type="button" class="btn sec" data-act="diag-save" data-id="${o.id}">Diagnose speichern</button>
+  </div>
+  <div class="sec2" id="kv"><h2>Kostenvoranschlag</h2>
+    ${edit?h`
+      ${o.items.length?h`<div class="kvhead" aria-hidden="true"><span>Position</span><span>Menge</span><span>Einzelpreis</span><span>Summe</span><span></span></div>${o.items.map(i=>kvRow(i,true))}`:h`<p class="muted">Noch keine Positionen. Wählen Sie Teile aus der Ersatzteilliste oder Arbeitszeit.</p>`}
+      <div class="addrow" style="margin-top:16px"><div class="selw"><select id="kv-part" aria-label="Ersatzteil wählen">${selOpts(S.parts.map(p=>[p.id,p.name+' ('+p.sku+') · '+eur(p.price)+' · Bestand '+Math.max(0,p.stock-(p.reserved||0))]),'','Ersatzteil wählen')}</select></div><button type="button" class="btn sec" data-act="kv-addpart" data-id="${o.id}">Teil hinzufügen</button></div>
+      <div class="addrow"><div class="selw"><select id="kv-labor" aria-label="Arbeitsleistung wählen">${selOpts(LABOR.map((l,i)=>[String(i),l.label+' · '+eur(l.price)]),'','Arbeitszeit wählen')}</select></div><button type="button" class="btn sec" data-act="kv-addlabor" data-id="${o.id}">Arbeit hinzufügen</button></div>
+      <div id="kvTot">${totBlock(o)}</div>
+      <p class="hint">Bei Freigabe werden die Teile reserviert, bei der Fertigmeldung vom Bestand abgebucht.</p>
+      <div class="navrow"><button type="button" class="btn" data-act="kv-send" data-id="${o.id}">${o.status==='Kostenvoranschlag liegt vor'?'KV erneut an Kunden senden (simuliert)':'KV an Kunden senden (simuliert)'}</button></div>
+    `:(o.items.length?h`${kvTable(o)}<p class="hint">Der Kostenvoranschlag ist nach dem Versand gesperrt.${o.reserved?' Teile sind reserviert.':''}${o.booked?' Teile sind abgebucht.':''}</p>`:h`<p class="muted">Kein Kostenvoranschlag erstellt.</p>`)}
+  </div>
+  <div class="cols2">
+    <div class="sec2"><h2>Interne Notizen</h2>
+      <div class="fld"><label for="n-who">Autor</label><div class="selw"><select id="n-who">${selOpts(STAFF.map(s=>s.n),S.user)}</select></div></div>
+      <div class="fld"><label for="n-text">Notiz</label><textarea id="n-text" style="min-height:96px"></textarea></div>
+      <button type="button" class="btn sec" data-act="note-add" data-id="${o.id}">Notiz speichern</button>
+      ${o.notes.length?h`<ul class="log" style="margin-top:24px">${o.notes.slice().reverse().map(n=>h`<li><span class="t">${fdt(n.ts)} · ${n.author}</span><span>${n.text}</span></li>`)}</ul>`:h`<p class="muted" style="margin-top:16px">Noch keine Notizen.</p>`}
+    </div>
+    <div class="sec2"><h2>Termin</h2>
+      <div class="row2"><div class="fld"><label for="ta-type">Art</label><div class="selw"><select id="ta-type">${selOpts(APPT_TYPES,defAppt)}</select></div></div>
+      <div class="fld"><label for="ta-date">Datum</label><input type="date" id="ta-date" value="${soon}"></div></div>
+      <div class="fld"><label for="ta-time">Uhrzeit</label><div class="selw"><select id="ta-time">${selOpts(TIMES,'10:00')}</select></div></div>
+      <button type="button" class="btn sec" data-act="appt-for-order" data-id="${o.id}">Termin anlegen</button>
+      ${myAppts.length?h`<ul class="log" style="margin-top:24px">${myAppts.map(a=>h`<li><b>${a.type}: ${DSHORT.format(fromYmd(a.date))}, ${a.time} Uhr</b><span><button type="button" class="linkbtn" data-act="appt-del" data-id="${a.id}" aria-label="Termin löschen: ${a.type} am ${a.date}">Löschen</button></span></li>`)}</ul>`:''}
+    </div>
+  </div>
+  <div class="sec2"><h2>Bilder vom Kunden</h2>${o.images&&o.images.length?h`<div class="gal">${o.images.map(im=>h`<img src="${im.data}" alt="Kundenbild: ${im.name}" loading="lazy">`)}</div>`:h`<p class="muted">Der Kunde hat keine Bilder angehängt.</p>`}</div>
+  <div class="sec2"><h2>Verlauf</h2><ul class="log">${o.history.slice().sort((a,b)=>b.ts-a.ts).map(e=>h`<li><span class="t">${fdt(e.ts)} · ${e.who}</span><span>${e.text}</span></li>`)}</ul></div>`;
+}
+
+/* --- Kunden --- */
+function custRevenue(c){return S.orders.filter(o=>o.customerId===c.id&&o.status==='Abgeholt').reduce((s,o)=>s+gross(o),0)}
+function customersOut(){
+  const q=norm(ui.cq).trim();
+  const L=S.customers.filter(c=>!q||norm(c.name+' '+c.company+' '+c.city+' '+c.zip+' '+c.email+' '+c.phone).includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  if(!L.length)return h`<p role="status">Kein Kunde gefunden.</p>`;
+  const n=c=>S.orders.filter(o=>o.customerId===c.id).length;
+  return h`<p class="muted small" role="status">${L.length} ${plural(L.length,'Kunde','Kunden')}</p>
+  <div class="only-wide"><div class="tw"><table class="tbl"><thead><tr><th>Name</th><th>Ort</th><th>Telefon</th><th>E-Mail</th><th class="r">Aufträge</th><th class="r">Umsatz</th></tr></thead><tbody>${L.map(c=>h`<tr data-href="#/werkstatt/kunde/${c.id}"><td><a href="#/werkstatt/kunde/${c.id}"><b>${c.name}</b></a>${c.company?h`<br><span class="muted">${c.company}</span>`:''}</td><td>${c.zip} ${c.city}</td><td class="num">${c.phone}</td><td>${c.email}</td><td class="r num">${n(c)}</td><td class="r num">${eur(custRevenue(c))}</td></tr>`)}</tbody></table></div></div>
+  <ul class="rlist only-narrow">${L.map(c=>h`<li><a class="rl" href="#/werkstatt/kunde/${c.id}"><span class="l1"><b>${c.name}</b><span class="num">${eur(custRevenue(c))}</span></span><span class="l2" style="display:block">${c.zip} ${c.city} · ${n(c)} ${plural(n(c),'Auftrag','Aufträge')}</span></a></li>`)}</ul>`;
+}
+function dCustomers(){
+  return h`<h1>Kunden</h1><p class="sub">Alle Kunden aus Annahme und Tresen. Fiktive Beispieldaten.</p>
+  <div class="fld" style="max-width:520px"><label for="c-q">Suche nach Name, Ort, Telefon oder E-Mail</label><input type="search" id="c-q" data-on="cq" value="${ui.cq}" autocomplete="off"></div>
+  <div id="custOut">${customersOut()}</div>`;
+}
+function dCustomer(c){
+  const ds=S.devices.filter(d=>d.customerId===c.id);
+  const os=S.orders.filter(o=>o.customerId===c.id).sort((a,b)=>b.created-a.created);
+  const open=os.filter(o=>o.status!=='Abgeholt').reduce((s,o)=>s+gross(o),0);
+  return h`<a class="back" href="#/werkstatt/kunden">Alle Kunden</a><h1>${c.name}</h1>${c.company?h`<p class="sub">${c.company}</p>`:''}
+  <div class="kv-stat"><div><b class="num">${eur(custRevenue(c))}</b><span class="muted">Gesamtumsatz (abgeholte Aufträge, brutto)</span></div><div><b class="num">${os.length}</b><span class="muted">${plural(os.length,'Auftrag','Aufträge')}</span></div>${open>0?h`<div><b class="num">${eur(open)}</b><span class="muted">in offenen Aufträgen</span></div>`:''}</div>
+  <div class="cols2"><div class="sec2"><h2>Kontaktdaten</h2><dl class="dl"><dt>Telefon</dt><dd class="num">${c.phone}</dd><dt>E-Mail</dt><dd>${c.email}</dd><dt>Adresse</dt><dd>${c.street?h`${c.street}<br>`:''}${c.zip} ${c.city}</dd></dl></div>
+  <div class="sec2"><h2>Geräte</h2>${ds.length?h`<ul class="rlist">${ds.map(d=>h`<li><a class="rl" href="#/werkstatt/geraet/${d.id}"><span class="l1"><b>${d.brand} ${d.model}</b><span class="muted small">${d.type}</span></span><span class="l2" style="display:block">${d.serial}</span></a></li>`)}</ul>`:h`<p class="muted">Keine Geräte erfasst.</p>`}</div></div>
+  <div class="sec2"><h2>Aufträge</h2>${os.length?h`<ul class="rlist">${os.map(o=>h`<li><a class="rl" href="#/werkstatt/auftrag/${encodeURIComponent(o.id)}"><span class="l1"><b class="num">${o.id}</b>${stMark(o.status)}</span><span class="l2" style="display:block">${devLabel(o)} · ${o.categories.join(', ')} · ${fd(o.created)}${o.items.length?' · '+eur(gross(o)):''}</span></a></li>`)}</ul>`:h`<p class="muted">Keine Aufträge.</p>`}</div>`;
+}
+
+/* --- Geräte --- */
+function devicesOut(){
+  const q=norm(ui.gq).trim();
+  const L=S.devices.filter(d=>{const c=cust(d.customerId)||{name:''};return !q||norm(d.brand+' '+d.model+' '+d.serial+' '+c.name+' '+d.type).includes(q)}).sort((a,b)=>(a.brand+a.model).localeCompare(b.brand+b.model,'de'));
+  if(!L.length)return h`<p role="status">Kein Gerät gefunden.</p>`;
+  const nm=d=>(cust(d.customerId)||{name:'–'}).name;
+  const n=d=>S.orders.filter(o=>o.deviceId===d.id).length;
+  return h`<p class="muted small" role="status">${L.length} ${plural(L.length,'Gerät','Geräte')}</p>
+  <div class="only-wide"><div class="tw"><table class="tbl"><thead><tr><th>Marke</th><th>Modell</th><th>Typ</th><th>Seriennummer</th><th>Kunde</th><th class="r">Aufträge</th></tr></thead><tbody>${L.map(d=>h`<tr data-href="#/werkstatt/geraet/${d.id}"><td><a href="#/werkstatt/geraet/${d.id}"><b>${d.brand}</b></a></td><td>${d.model}</td><td>${d.type}</td><td class="num">${d.serial}</td><td>${nm(d)}</td><td class="r num">${n(d)}</td></tr>`)}</tbody></table></div></div>
+  <ul class="rlist only-narrow">${L.map(d=>h`<li><a class="rl" href="#/werkstatt/geraet/${d.id}"><span class="l1"><b>${d.brand} ${d.model}</b><span class="muted small">${d.type}</span></span><span class="l2" style="display:block">${d.serial} · ${nm(d)}</span></a></li>`)}</ul>`;
+}
+function dDevices(){
+  return h`<h1>Geräte</h1><p class="sub">Alle erfassten Geräte mit Seriennummer. Fiktive Beispieldaten.</p>
+  <div class="fld" style="max-width:520px"><label for="g-q">Suche nach Marke, Modell, Seriennummer oder Kunde</label><input type="search" id="g-q" data-on="gq" value="${ui.gq}" autocomplete="off"></div>
+  <div id="devOut">${devicesOut()}</div>`;
+}
+function dDevice(d){
+  const c=cust(d.customerId);
+  const os=S.orders.filter(o=>o.deviceId===d.id).sort((a,b)=>a.created-b.created);
+  const ls=lastService(d.id);
+  return h`<a class="back" href="#/werkstatt/geraete">Alle Geräte</a><h1>${d.brand} ${d.model}</h1><p class="sub">${d.type} · Seriennummer ${d.serial}${c?h` · Kunde: ${custLink(c)}`:''}</p>
+  <div class="kv-stat"><div><b class="num">${ls?fd(ls.pickedAt||ls.statusTimes[ls.status]||ls.created):'nicht erfasst'}</b><span class="muted">Letzte Entkalkung oder Wartung</span></div><div><b class="num">${os.length}</b><span class="muted">${plural(os.length,'Reparatur','Reparaturen und Wartungen')}</span></div></div>
+  <div class="sec2"><h2>Gerätehistorie</h2>${os.length?h`<ul class="rlist">${os.map(o=>h`<li><a class="rl" href="#/werkstatt/auftrag/${encodeURIComponent(o.id)}"><span class="l1"><b class="num">${fd(o.created)} · ${o.id}</b>${stMark(o.status)}</span><span class="l2" style="display:block">${o.categories.join(', ')}${o.diagnosis?' · '+o.diagnosis:''}${o.items.length?' · '+eur(gross(o)):''}</span></a></li>`)}</ul>`:h`<p class="muted">Noch keine Aufträge.</p>`}</div>`;
+}
+
+/* --- Termine --- */
+const DAYN=['Mo','Di','Mi','Do','Fr','Sa'];
+const tmin=t=>{const [a,b]=t.split(':').map(Number);return a*60+b};
+function slotOf(t){const m=tmin(t);if(m>=780)return 'PM';let s=SLOTS[0];SLOTS.forEach(x=>{if(tmin(x)<=m)s=x});return s}
+function apLabel(a){
+  const o=a.orderId?ord(a.orderId):null;const c=o?custOf(o):null;
+  return h`<b>${a.time}</b> ${a.type}<br>${c?lastName(c.name)+' · '+o.id.replace('EG-26-',''):a.title}`;
+}
+function weekMon(){return addDays(mondayOf(new Date()),ui.week*7)}
+function dAppts(){
+  const mon=weekMon();const days=[0,1,2,3,4,5].map(i=>addDays(mon,i));
+  const todayY=ymd(new Date());
+  if(!ui.day||!days.some(d=>ymd(d)===ui.day))ui.day=days.some(d=>ymd(d)===todayY)?todayY:ymd(days[0]);
+  const byDay=y=>S.appts.filter(a=>a.date===y).sort((a,b)=>tmin(a.time)-tmin(b.time));
+  const sel=ui.apptSel?S.appts.find(a=>a.id===ui.apptSel):null;
+  const af=ui.apptForm;if(!af.date)af.date=ymd(days.find(d=>d.getDay()!==0&&ymd(d)>=todayY)||days[0]);
+  if(!af.type)af.type='Annahme';if(!af.time)af.time='10:00';if(!af.who)af.who=S.user;
+  const openOrders=S.orders.filter(o=>o.status!=='Abgeholt');
+  const grid=h`<div class="wk"><table><caption class="sr">Wochenansicht</caption><thead><tr><th scope="col"><span class="sr">Uhrzeit</span></th>${days.map((d,i)=>h`<th scope="col" class="${ymd(d)===todayY?'today':''}">${DAYN[i]} ${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${ymd(d)===todayY?' (heute)':''}</th>`)}</tr></thead><tbody>
+    ${SLOTS.map(s=>h`<tr><td class="tm">${s}</td>${days.map(d=>{const y=ymd(d);const L=byDay(y).filter(a=>slotOf(a.time)===s);return h`<td>${L.map(a=>h`<button type="button" class="ap t-${a.type}${ui.apptSel===a.id?' sel':''}" data-act="appt-open" data-id="${a.id}">${apLabel(a)}</button>`)}<button type="button" class="cell" data-act="appt-new" data-date="${y}" data-time="${s}" aria-label="Termin anlegen am ${DSHORT.format(d)} um ${s} Uhr"></button></td>`})}</tr>`)}
+    <tr><td class="tm">Nachmittag (Werkstatt)</td>${days.map(d=>{const y=ymd(d);const L=byDay(y).filter(a=>slotOf(a.time)==='PM');return h`<td class="pm">${L.map(a=>h`<button type="button" class="ap t-${a.type}${ui.apptSel===a.id?' sel':''}" data-act="appt-open" data-id="${a.id}">${apLabel(a)}</button>`)}<button type="button" class="cell" data-act="appt-new" data-date="${y}" data-time="14:00" aria-label="Termin anlegen am ${DSHORT.format(d)} nachmittags"></button></td>`})}</tr>
+  </tbody></table></div>`;
+  const dayL=byDay(ui.day);
+  const dayview=h`<div class="dayview"><div class="dtabs" role="group" aria-label="Tag wählen">${days.map((d,i)=>h`<button type="button" data-act="day-pick" data-v="${ymd(d)}" aria-pressed="${ui.day===ymd(d)?'true':'false'}">${DAYN[i]} ${d.getDate()}.</button>`)}</div>
+    <h2 style="font-size:22px;margin-bottom:12px">${DLONG.format(fromYmd(ui.day))}</h2>
+    ${dayL.length?dayL.map(a=>h`<button type="button" class="ap t-${a.type}${ui.apptSel===a.id?' sel':''}" data-act="appt-open" data-id="${a.id}">${apLabel(a)}</button>`):h`<p class="muted">Keine Termine an diesem Tag.</p>`}
+    <p style="margin-top:12px"><button type="button" class="btn sec" data-act="appt-new" data-date="${ui.day}" data-time="10:00">Termin an diesem Tag anlegen</button></p></div>`;
+  const wkNo=isoWeek(mon);
+  const sameMonth=mon.getMonth()===days[5].getMonth();
+  return h`<h1>Termine</h1><p class="sub">Annahme und Abholung zu den Öffnungszeiten (Mo–Fr 9:30–13:00, Sa 9:30–12:30, ${HOURS_NOTE}), nachmittags Werkstatt und Vor-Ort.</p>
+  <div class="wknav"><button type="button" class="btn sec sm" data-act="week" data-v="-1" aria-label="Eine Woche zurück">Woche zurück</button><strong>KW ${wkNo} · ${mon.getDate()}.${sameMonth?'':(mon.getMonth()+1)+'.'}–${days[5].getDate()}.${days[5].getMonth()+1}.${days[5].getFullYear()}</strong><button type="button" class="btn sec sm" data-act="week" data-v="1" aria-label="Eine Woche vor">Woche vor</button><button type="button" class="btn sec sm" data-act="week" data-v="0">Heute</button></div>
+  ${grid}${dayview}
+  <div class="panel" style="margin-top:32px" id="apptPanel">
+    ${sel?h`<h3>Ausgewählter Termin</h3><p><b>${sel.type}</b>, ${DLONG.format(fromYmd(sel.date))}, ${sel.time} Uhr<br>${sel.title}${sel.orderId?h`<br>Auftrag <a href="#/werkstatt/auftrag/${encodeURIComponent(sel.orderId)}">${sel.orderId}</a>`:''}<br><span class="muted small">Zuständig: ${sel.who}</span></p><button type="button" class="btn sec sm" data-act="appt-del" data-id="${sel.id}">Termin löschen</button><div style="height:24px"></div>`:''}
+    <h3>Termin anlegen</h3>
+    <div class="row2"><div class="fld"><label for="af-type">Art</label><div class="selw"><select id="af-type" data-on="af" data-k="type">${selOpts(APPT_TYPES,af.type)}</select></div></div>
+    <div class="fld"><label for="af-date">Datum</label><input type="date" id="af-date" data-on="af" data-k="date" value="${af.date}"></div></div>
+    <div class="row2"><div class="fld"><label for="af-time">Uhrzeit</label><div class="selw"><select id="af-time" data-on="af" data-k="time">${selOpts(TIMES,af.time)}</select></div></div>
+    <div class="fld"><label for="af-who">Zuständig</label><div class="selw"><select id="af-who" data-on="af" data-k="who">${selOpts(STAFF.map(s=>s.n),af.who)}</select></div></div></div>
+    <div class="fld"><label for="af-order">Auftrag (freiwillig)</label><div class="selw"><select id="af-order" data-on="af" data-k="orderId">${selOpts(openOrders.map(o=>[o.id,o.id+' · '+custOf(o).name+' · '+devLabel(o)]),af.orderId||'','Kein Auftrag')}</select></div></div>
+    <div class="fld"><label for="af-title">Beschreibung</label><input type="text" id="af-title" data-on="af" data-k="title" value="${af.title||''}" autocomplete="off"></div>
+    <button type="button" class="btn" data-act="appt-create">Termin anlegen</button>
+  </div>`;
+}
+
+/* --- Ersatzteile --- */
+function partsOut(){
+  const q=norm(ui.pq).trim();
+  const L=S.parts.filter(p=>(!ui.lowOnly||p.stock<p.min)&&(!q||norm(p.sku+' '+p.name+' '+p.fits).includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  if(!L.length)return h`<p role="status">Kein Teil gefunden.</p>`;
+  const low=p=>p.stock<p.min;
+  const act=p=>h`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn sec sm" style="width:44px;padding:0" data-act="stock" data-id="${p.id}" data-v="-1" aria-label="Bestand verringern: ${p.name}">−</button><button type="button" class="btn sec sm" style="width:44px;padding:0" data-act="stock" data-id="${p.id}" data-v="1" aria-label="Bestand erhöhen: ${p.name}">+</button>${low(p)?(p.ordered?h`<span class="muted small">nachbestellt am ${fd(p.ordered)}</span>`:h`<button type="button" class="btn sm" data-act="reorder" data-id="${p.id}">Nachbestellen (simuliert)</button>`):''}</div>`;
+  const mark=p=>low(p)?h`<span class="lowmark"><i aria-hidden="true"></i>unter Mindestbestand</span>`:'';
+  return h`<p class="muted small" role="status">${L.length} ${plural(L.length,'Artikel','Artikel')}${S.parts.filter(low).length?' · '+S.parts.filter(low).length+' unter Mindestbestand':''}</p>
+  <div class="only-wide"><div class="tw"><table class="tbl" style="min-width:900px"><thead><tr><th>Artikelnr.</th><th>Bezeichnung</th><th>Passend für</th><th class="r">Bestand</th><th class="r">Mindestbestand</th><th class="r">Preis</th><th>Aktion</th></tr></thead><tbody>${L.map(p=>h`<tr><td class="num">${p.sku}</td><td><b>${p.name}</b><br>${mark(p)}</td><td>${p.fits}</td><td class="r num">${p.stock}${p.reserved?h`<br><span class="muted small">davon ${p.reserved} reserviert</span>`:''}</td><td class="r num">${p.min}</td><td class="r num">${eur(p.price)}</td><td>${act(p)}</td></tr>`)}</tbody></table></div></div>
+  <ul class="rlist only-narrow">${L.map(p=>h`<li><div class="rl" style="cursor:default"><span class="l1"><b>${p.name}</b><span class="num">${eur(p.price)}</span></span><span class="l2" style="display:block">${p.sku} · ${p.fits}</span><span class="l2" style="display:block">Bestand <b class="num">${p.stock}</b>${p.reserved?' (davon '+p.reserved+' reserviert)':''}, Mindestbestand ${p.min} ${mark(p)}</span><span style="display:block;margin-top:8px">${act(p)}</span></div></li>`)}</ul>`;
+}
+function dParts(){
+  return h`<h1>Ersatzteile</h1><p class="sub">Bestand mit Mindestbestand. Teile aus freigegebenen Aufträgen werden reserviert und bei der Fertigmeldung abgebucht.</p>
+  <div class="tools" style="grid-template-columns:1fr;max-width:620px"><div class="fld"><label for="p-q">Suche nach Artikelnummer, Bezeichnung oder Gerät</label><input type="search" id="p-q" data-on="pq" value="${ui.pq}" autocomplete="off"></div>
+  <label class="chk" style="margin:0"><input type="checkbox" id="p-low" data-on="plow"${ui.lowOnly?raw(' checked'):''}><span>Nur Artikel unter Mindestbestand</span></label></div>
+  <div id="partsOut">${partsOut()}</div>`;
+}
+
+/* --- Umsatz --- */
+function brandShare(){
+  const m={};let tot=0;
+  S.orders.forEach(o=>{if(o.status===REJ||!o.items.length)return;const d=dev(o.deviceId);if(!d)return;const g=gross(o);m[d.brand]=(m[d.brand]||0)+g;tot+=g});
+  return {list:Object.keys(m).map(k=>({b:k,v:m[k]})).sort((a,b)=>b.v-a.v),tot};
+}
+function chartSvg(M){
+  const W=720,H=340,L=76,R=8,T=16,B=44;
+  const maxV=Math.max.apply(null,M.map(m=>m.rep+m.war));
+  const step=maxV>6000?2000:maxV>3000?1000:500;const top=Math.ceil(maxV/step)*step;
+  const iw=W-L-R,ih=H-T-B;const sw=iw/M.length,bw=Math.round(sw*0.58);
+  const y=v=>T+ih-(v/top)*ih;
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Säulendiagramm: Monatsumsatz der letzten 12 Monate, Reparatur und Wartung gestapelt, Beispieldaten">';
+  for(let v=0;v<=top;v+=step){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+(v===0?'currentColor':'var(--tone2)')+'" stroke-width="'+(v===0?1.5:1)+'" style="color:var(--muted)"/>';s+='<text class="ax" x="'+(L-8)+'" y="'+(y(v)+6)+'" text-anchor="end">'+esc(eur0(v))+'</text>'}
+  M.forEach((m,i)=>{
+    const x=L+i*sw+(sw-bw)/2;const hr=(m.rep/top)*ih,hw=(m.war/top)*ih;
+    const lbl=m.long+': Reparatur '+eur0(m.rep)+', Wartung '+eur0(m.war)+', Summe '+eur0(m.rep+m.war);
+    s+='<g class="bg" data-m="'+i+'" tabindex="0" role="img" aria-label="'+esc(lbl)+'"><rect class="hov" x="'+(L+i*sw)+'" y="'+T+'" width="'+sw+'" height="'+ih+'" fill="transparent"/>';
+    s+='<rect x="'+x+'" y="'+(T+ih-hr)+'" width="'+bw+'" height="'+hr+'" fill="var(--accent)"/>';
+    s+='<rect x="'+x+'" y="'+(T+ih-hr-hw)+'" width="'+bw+'" height="'+hw+'" fill="var(--steel)"/>';
+    s+='<text x="'+(L+i*sw+sw/2)+'" y="'+(H-14)+'" text-anchor="middle">'+esc(m.label)+'</text></g>';
+  });
+  return raw(s+'</svg>');
+}
+function dRevenue(){
+  const M=revenueModel();
+  const totR=M.reduce((s,m)=>s+m.rep,0),totW=M.reduce((s,m)=>s+m.war,0),cnt=M.reduce((s,m)=>s+m.cnt,0);
+  const bs=brandShare();const maxB=bs.list.length?bs.list[0].v:1;
+  return h`<h1>Umsatz · Beispieldaten</h1>
+  <p class="banner" role="note">Beispieldaten: Die Monatswerte sind erfunden und zeigen nur, wie die Auswertung aussehen kann. Abgeholte Aufträge des laufenden Monats stammen aus diesem System und zählen mit.</p>
+  <div class="kv-stat"><div><b class="num">${eur0(totR+totW)}</b><span class="muted">Umsatz brutto, 12 Monate</span></div><div><b class="num">${eur(cnt?(totR+totW)/cnt:0)}</b><span class="muted">Durchschnittlicher Auftragswert</span></div><div><b class="num">${cnt}</b><span class="muted">Aufträge im Zeitraum</span></div></div>
+  <div class="sec2"><h2>Monatsumsatz</h2>
+    <div class="lg"><span><i style="background:var(--accent)"></i>Reparatur</span><span><i style="background:var(--steel)"></i>Wartung</span><span class="muted small">Euro je Monat, brutto. Balken antippen für Details.</span></div>
+    <div class="chartw" id="chartw">${chartSvg(M)}<div class="tip" id="tip" hidden aria-hidden="true"></div></div>
+  </div>
+  <div class="sec2"><h2>Zahlen je Monat</h2><div class="tw"><table class="tbl" style="min-width:560px"><thead><tr><th>Monat</th><th class="r">Reparatur</th><th class="r">Wartung</th><th class="r">Gesamt</th><th class="r">Aufträge</th></tr></thead><tbody>${M.slice().reverse().map(m=>h`<tr><td>${m.long}${m.live?h` <span class="muted small">(inkl. ${m.live} aus dem System)</span>`:''}</td><td class="r num">${eur0(m.rep)}</td><td class="r num">${eur0(m.war)}</td><td class="r num"><b>${eur0(m.rep+m.war)}</b></td><td class="r num">${m.cnt}</td></tr>`)}</tbody><tfoot><tr><td>Summe</td><td class="r num">${eur0(totR)}</td><td class="r num">${eur0(totW)}</td><td class="r num">${eur0(totR+totW)}</td><td class="r num">${cnt}</td></tr></tfoot></table></div></div>
+  <div class="sec2"><h2>Anteil nach Marke</h2><p class="muted small">Aus den Aufträgen im System (ohne abgelehnte Kostenvoranschläge), brutto.</p>
+    <ul class="bars">${bs.list.map(b=>h`<li><span>${b.b}</span><span class="num">${eur0(b.v)} · ${Math.round(b.v/bs.tot*100)} %</span><div class="b" role="img" aria-label="${b.b}: ${Math.round(b.v/bs.tot*100)} Prozent"><i style="width:${Math.max(2,Math.round(b.v/maxB*100))}%"></i></div></li>`)}</ul></div>`;
+}
+
+/* ========== Hilfen für Aktionen ========== */
+function go(hash){if(location.hash===hash)render();else location.hash=hash}
+function focusHeading(){const h1=$('#app h1');if(h1){h1.setAttribute('tabindex','-1');h1.focus({preventScroll:true})}}
+function refocus(sel){const el=$$(sel).find(x=>x.offsetParent!==null);if(el)el.focus({preventScroll:true})}
+function nextOpenDay(){let d=addDays(new Date(),1);if(d.getDay()===0)d=addDays(d,1);return ymd(d)}
+function curOrderId(){const p=routeParts();return p[0]==='werkstatt'&&p[1]==='auftrag'?p[2]:null}
+function markPart(){
+  $$('[data-part]').forEach(el=>{const on=el.dataset.part===ui.partSel;if(el.classList.contains('part'))el.classList.toggle('on',on);el.setAttribute('aria-pressed',on?'true':'false')});
+}
+function selectPart(k){
+  ui.partSel=k;markPart();
+  const pi=$('#partinfo');if(pi)pi.innerHTML=partInfoHtml(k).s;
+}
+function showTip(g){
+  const M=revenueModel(),m=M[+g.dataset.m],tip=$('#tip'),wrap=$('#chartw');if(!m||!tip||!wrap)return;
+  tip.innerHTML=h`<b>${m.long}</b><br>Reparatur ${eur0(m.rep)}<br>Wartung ${eur0(m.war)}<br>Summe ${eur0(m.rep+m.war)}<br>${m.cnt} Aufträge`.s;
+  tip.hidden=false;
+  const gr=g.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+  let left=gr.left-wr.left+wrap.scrollLeft+gr.width/2-tip.offsetWidth/2;
+  left=Math.max(4,Math.min(left,wrap.scrollWidth-tip.offsetWidth-4));
+  tip.style.left=left+'px';tip.style.top='8px';
+}
+function hideTip(){const t=$('#tip');if(t)t.hidden=true}
+function doStatus(){
+  const nr=$('#s-nr').value,key=$('#s-key').value;
+  ui.statusFill={nr,key};
+  const o=findOrder(nr,key);
+  if(!o){ui.statusErr='Zu diesen Angaben wurde kein Auftrag gefunden. Bitte Nummer und Postleitzahl oder Nachname prüfen.';ui.statusOrder=null;render();const e=$('#s-nr');if(e){e.focus();e.setAttribute('aria-invalid','true')}return}
+  ui.statusErr='';ui.statusOrder=o.id;render();
+  const r=$('#ergebnis');if(r&&r.scrollIntoView)r.scrollIntoView({block:'start'});
+}
+function wizNext(){
+  const W=S.wizard;
+  if(W.step===6){wizSubmit();return}
+  const first=validateStep(W.step);
+  if(first){render();focusField(first);return}
+  W.step++;save();render();focusHeading();window.scrollTo(0,0);
+}
+function approveKv(o,who){
+  if(!o||o.status!=='Kostenvoranschlag liegt vor')return;
+  setStatus(o,'Freigegeben','Kunde hat den Kostenvoranschlag freigegeben ('+eur(gross(o))+' brutto)',who||'Kunde');
+}
+function addItem(o,it){
+  const ex=it.partId?o.items.find(i=>i.partId===it.partId):o.items.find(i=>!i.partId&&i.label===it.label);
+  if(ex)ex.qty+=it.qty;else o.items.push(Object.assign({id:uid('i')},it));
+}
+
+/* ========== Aktionen (Klick) ========== */
+const ACT={
+  theme(){S.theme=effectiveTheme()==='dark'?'light':'dark';applyTheme();save();themeBtn()},
+  reset(el){
+    if(!el.dataset.arm){el.dataset.arm='1';el.dataset.txt=el.textContent;el.textContent='Zurücksetzen bestätigen';setTimeout(()=>{if(el.isConnected){delete el.dataset.arm;el.textContent=el.dataset.txt}},5000);return}
+    resetDemo();ui.statusOrder=null;ui.statusFill={nr:'',key:''};ui.statusErr='';ui.highlight=null;ui.apptSel='';ui.f={q:'',status:'',brand:'',type:'',sort:'created',dir:-1};ui.week=0;ui.apptForm={};ui.wizErr={};
+    go('#/');toast('Die Demo ist zurückgesetzt.');
+  },
+  'new-wizard'(el){startWizard(el.dataset.cat)},
+  'w-pick'(el){
+    const d=S.wizard.d,k=el.dataset.k,v=el.dataset.v;
+    if(k==='brand'){if(d.brand!==v){d.model='';if(BRAND_TYPE[v])d.type=BRAND_TYPE[v];else if(v==='__other')d.type=''}d.brand=v;ui.wizErr.brand='';ui.wizErr.brandOther=''}
+    else{d[k]=v;ui.wizErr[k]=''}
+    saveSoon();render();refocus('[data-act="w-pick"][data-k="'+k+'"][data-v="'+CSS.escape(v)+'"]');
+  },
+  'w-sugg'(el){S.wizard.d.model=el.dataset.v;ui.wizErr.model='';saveSoon();render();refocus('[data-act="w-sugg"][data-v="'+CSS.escape(el.dataset.v)+'"]')},
+  'w-back'(){const W=S.wizard;if(W.step>0){W.step--;ui.wizErr={};save();render();focusHeading();window.scrollTo(0,0)}},
+  'w-goto'(el){S.wizard.step=+el.dataset.v;ui.wizErr={};save();render();focusHeading();window.scrollTo(0,0)},
+  'w-rmimg'(el){S.wizard.d.images.splice(+el.dataset.i,1);save();render();toast('Bild entfernt.')},
+  'w-new'(){startWizard();render();focusHeading()},
+  print(){window.print()},
+  'status-open'(el){const o=ord(el.dataset.id);if(o){const c=custOf(o);ui.statusOrder=o.id;ui.statusFill={nr:o.id,key:c.zip||lastName(c.name)};ui.statusErr=''}},
+  'status-example'(){const n=$('#s-nr'),k=$('#s-key');if(n)n.value='EG-26-0412';if(k)k.value='53123';ui.statusFill={nr:'EG-26-0412',key:'53123'};if(k)k.focus()},
+  'kv-approve'(el){const o=ord(el.dataset.id);approveKv(o);render();toast('Danke. Der Kostenvoranschlag ist freigegeben.')},
+  'kv-reject'(el){const o=ord(el.dataset.id);if(o&&o.status==='Kostenvoranschlag liegt vor'){setStatus(o,REJ,'Kunde hat den Kostenvoranschlag abgelehnt, Gerät wird unrepariert bereitgestellt','Kunde');render();toast('Der Kostenvoranschlag ist abgelehnt.')}},
+  'tour-open'(){
+    if(S.tour.active){const t=$('#tour');if(t){t.hidden=false;const hh=$('h2',t);if(hh)hh.focus()}return}
+    S.tour={active:true,step:0,orderId:null};save();tourEnter(0);
+  },
+  'tour-next'(){tourNext()},
+  'tour-end'(){S.tour.active=false;ui.highlight=null;save();render();toast('Der Demo-Ablauf ist beendet. Sie können alles selbst weiter bedienen.')},
+  /* Dashboard */
+  'filter-status'(el){ui.f={q:'',status:el.dataset.v,brand:'',type:'',sort:'created',dir:-1}},
+  'goto-today'(){ui.week=0;ui.day=ymd(new Date())},
+  sort(el){const k=el.dataset.v;if(ui.f.sort===k)ui.f.dir*=-1;else{ui.f.sort=k;ui.f.dir=(k==='created'||k==='amount')?-1:1}const o=$('#ordersOut');if(o){o.innerHTML=ordersOut().s;refocus('[data-act="sort"][data-v="'+k+'"]')}},
+  'of-reset'(){ui.f={q:'',status:'',brand:'',type:'',sort:'created',dir:-1};render()},
+  'set-next'(el){const o=ord(el.dataset.id),v=el.dataset.v;if(!o)return;const t=v==='Freigegeben'?'Freigabe telefonisch erfasst':v===REJ?'Ablehnung des Kostenvoranschlags erfasst':null;setStatus(o,v,t);render();toast('Status: '+v)},
+  'set-status'(el){const o=ord(el.dataset.id),v=$('#st-sel').value;if(!o||!v)return;if(v===o.status){toast('Der Auftrag hat diesen Status bereits.');return}setStatus(o,v);render();toast('Status: '+v)},
+  'diag-save'(el){const o=ord(el.dataset.id);if(!o)return;o.diagnosis=$('#diag').value.trim();log(o,'Diagnose gespeichert');save();render();toast('Diagnose gespeichert.')},
+  'kv-addpart'(el){const o=ord(el.dataset.id),v=$('#kv-part').value;if(!v){toast('Bitte zuerst ein Ersatzteil wählen.');return}const p=part(v);if(!p)return;addItem(o,{partId:p.id,label:p.name,qty:1,price:p.price,kind:'part'});save();render()},
+  'kv-addlabor'(el){const o=ord(el.dataset.id),v=$('#kv-labor').value;if(v===''){toast('Bitte zuerst eine Arbeitsleistung wählen.');return}const l=LABOR[+v];addItem(o,{partId:null,label:l.label,qty:1,price:l.price,kind:'labor'});save();render()},
+  'kv-del'(el){const o=ord(curOrderId());if(!o)return;o.items=o.items.filter(i=>i.id!==el.dataset.id);save();render()},
+  'kv-send'(el){
+    const o=ord(el.dataset.id);if(!o)return;
+    if(!o.items.length||gross(o)<=0){toast('Bitte zuerst Positionen hinzufügen.');return}
+    o.kvSent=true;
+    if(o.status==='Kostenvoranschlag liegt vor'){log(o,'Kostenvoranschlag erneut an Kunden gesendet (simuliert), '+eur(gross(o))+' brutto');save()}
+    else setStatus(o,'Kostenvoranschlag liegt vor','Kostenvoranschlag an Kunden gesendet (simuliert), '+eur(gross(o))+' brutto');
+    render();toast('Kostenvoranschlag gesendet (simuliert). Es wurde nichts versendet.');
+  },
+  'goto-kv'(){const k=$('#kv');if(k)k.scrollIntoView({block:'start'})},
+  'note-add'(el){const o=ord(el.dataset.id),t=$('#n-text').value.trim();if(!t){toast('Bitte zuerst eine Notiz eingeben.');return}o.notes.push({ts:Date.now(),author:$('#n-who').value,text:t});save();render();toast('Notiz gespeichert.')},
+  'appt-for-order'(el){
+    const o=ord(el.dataset.id),date=$('#ta-date').value,type=$('#ta-type').value,time=$('#ta-time').value;
+    if(!date){toast('Bitte ein Datum wählen.');return}
+    if(fromYmd(date).getDay()===0){toast('Sonntags ist die Werkstatt geschlossen.');return}
+    addAppt({date,time,type,title:type+' '+devLabel(o),orderId:o.id});log(o,'Termin angelegt: '+type+' am '+fd(fromYmd(date).getTime())+', '+time+' Uhr');save();render();toast('Termin angelegt.');
+  },
+  'appt-del'(el){const a=S.appts.find(x=>x.id===el.dataset.id);if(!a)return;S.appts=S.appts.filter(x=>x.id!==a.id);if(a.orderId&&ord(a.orderId))log(ord(a.orderId),'Termin gelöscht: '+a.type+' am '+fd(fromYmd(a.date).getTime()));ui.apptSel='';save();render();toast('Termin gelöscht.')},
+  'appt-open'(el){ui.apptSel=el.dataset.id;render();const p=$('#apptPanel');if(p)p.scrollIntoView({block:'nearest'})},
+  'appt-new'(el){ui.apptForm.date=el.dataset.date;ui.apptForm.time=el.dataset.time;ui.apptSel='';render();const f=$('#af-type');if(f){f.scrollIntoView({block:'center'});f.focus({preventScroll:true})}},
+  'appt-create'(){
+    const f=ui.apptForm;
+    if(!f.date){toast('Bitte ein Datum wählen.');return}
+    if(fromYmd(f.date).getDay()===0){toast('Sonntags ist die Werkstatt geschlossen.');return}
+    const o=f.orderId?ord(f.orderId):null;
+    const a=addAppt({date:f.date,time:f.time,type:f.type,title:(f.title||'').trim()||(o?f.type+' '+devLabel(o):f.type),orderId:f.orderId||'',who:f.who});
+    if(o)log(o,'Termin angelegt: '+f.type+' am '+fd(fromYmd(f.date).getTime())+', '+f.time+' Uhr');
+    const diff=Math.round((mondayOf(fromYmd(f.date))-mondayOf(new Date()))/(7*DAY));ui.week=diff;ui.day=f.date;ui.apptSel=a.id;ui.apptForm={orderId:'',title:'',type:f.type};
+    save();render();toast('Termin angelegt.');
+  },
+  'day-pick'(el){ui.day=el.dataset.v;render()},
+  week(el){const v=+el.dataset.v;ui.week=v===0?0:ui.week+v;ui.day='';ui.apptSel='';render()},
+  stock(el){const p=part(el.dataset.id);if(!p)return;p.stock=Math.max(0,p.stock+(+el.dataset.v));if(p.stock>=p.min)p.ordered=0;save();$('#partsOut').innerHTML=partsOut().s;refocus('[data-act="stock"][data-id="'+el.dataset.id+'"][data-v="'+el.dataset.v+'"]')},
+  reorder(el){const p=part(el.dataset.id);if(!p)return;p.ordered=Date.now();save();$('#partsOut').innerHTML=partsOut().s;toast('Nachbestellung für '+p.name+' ausgelöst (simuliert). Es wurde nichts versendet.')}
+};
+const refreshOrders=()=>{const o=$('#ordersOut');if(o)o.innerHTML=ordersOut().s};
+const ON={
+  w(el){
+    const d=S.wizard.d,k=el.dataset.k;
+    if(el.type==='checkbox')d[k]=el.checked;else if(el.type==='radio'){if(el.checked)d[k]=el.value}else d[k]=el.value;
+    if(k==='problem'){const c=$('#cnt');if(c)c.textContent=d.problem.length}
+    liveValidate(k);saveSoon();
+  },
+  'w-cat'(el){const d=S.wizard.d,v=el.dataset.v;d.cats=d.cats.filter(x=>x!==v);if(el.checked)d.cats.push(v);d.cats=CATS.filter(c=>d.cats.includes(c));liveValidate('cats');saveSoon()},
+  files(el){const f=el.files;if(f&&f.length)addFiles(f);el.value=''},
+  of(el){ui.f[el.dataset.k]=el.value;refreshOrders()},
+  kv(el){
+    const o=ord(curOrderId());const it=o&&o.items.find(i=>i.id===el.dataset.id);if(!it)return;
+    let v=parseFloat(String(el.value).replace(',','.'));if(!isFinite(v)||v<0)v=0;if(el.dataset.k==='qty')v=Math.round(v);
+    it[el.dataset.k]=v;const sl=$('#sl-'+it.id);if(sl)sl.textContent=eur(it.qty*it.price);const t=$('#kvTot');if(t)t.innerHTML=totBlock(o).s;saveSoon();
+  },
+  cq(el){ui.cq=el.value;$('#custOut').innerHTML=customersOut().s},
+  gq(el){ui.gq=el.value;$('#devOut').innerHTML=devicesOut().s},
+  pq(el){ui.pq=el.value;$('#partsOut').innerHTML=partsOut().s},
+  plow(el){ui.lowOnly=el.checked;$('#partsOut').innerHTML=partsOut().s},
+  af(el){ui.apptForm[el.dataset.k]=el.value}
+};
+function onInput(e){const el=e.target.closest&&e.target.closest('[data-on]');if(!el)return;const fn=ON[el.dataset.on];if(fn)fn(el,e)}
+
+/* ========== Demo-Ablauf ========== */
+const TOUR=[
+  {n:'Kunde meldet Reparatur an',t:'Der Assistent ist mit einem Beispiel gefüllt, die Zusammenfassung steht. Senden Sie selbst ab oder wählen Sie Weiter. Nutzen für die Werkstatt: Marke, Modell und Fehlerart kommen vollständig an, bevor das Gerät auf dem Tresen steht.'},
+  {n:'Auftrag erscheint im Dashboard',t:'Der neue Auftrag steht sofort mit Status Eingegangen in der Liste, die Zeile ist markiert. Nutzen: Kein Abtippen von Zetteln, nichts geht verloren.'},
+  {n:'Diagnose eintragen',t:'Befund und Status In Diagnose sind eingetragen. Nutzen: Das ganze Team sieht, was geprüft wurde, und der Kunde sieht im Portal, dass sein Gerät bearbeitet wird.'},
+  {n:'Kostenvoranschlag erstellen und senden',t:'Teile aus der Ersatzteilliste und Arbeitszeit ergeben Netto, Mehrwertsteuer und Brutto automatisch, der Kostenvoranschlag ist gesendet (simuliert). Nutzen: Ein sauberer Kostenvoranschlag in wenigen Klicks, ohne Rechenfehler.'},
+  {n:'Kunde gibt den Kostenvoranschlag frei',t:'Im Statusportal sieht der Kunde die Positionen. Klicken Sie auf Kostenvoranschlag freigeben oder wählen Sie Weiter. Nutzen: Die Freigabe ist dokumentiert, Rückrufe entfallen, die Teile werden reserviert.'},
+  {n:'Reparatur und Fertigmeldung',t:'Der Auftrag lief durch Reparatur bis Fertig zur Abholung, die Teile sind abgebucht und ein Abholtermin ist angelegt. Nutzen: Der Bestand stimmt und der Kunde weiß, wann er abholen kann.'},
+  {n:'Abholung und Abschluss',t:'Das Gerät ist abgeholt, der Auftrag zählt jetzt im Umsatz des laufenden Monats. Nutzen: Auswertungen entstehen aus der täglichen Arbeit, ohne Nacherfassung.'}
+];
+function tourEnter(i){
+  const T=S.tour,o=T.orderId?ord(T.orderId):null;
+  ui.highlight=null;
+  if(i===0){
+    startWizard();
+    const d=S.wizard.d;
+    Object.assign(d,{brand:'Jura',model:'E8',type:'Vollautomat',problem:'Der Kaffee läuft nur tröpfchenweise, und nach dem Bezug steht Wasser unter der Maschine.',since:SINCE[2],cats:['Kein Wasserdurchlauf','Undicht / tropft'],name:'Johanna Weber',phone:'0228 555 0137',email:'johanna.weber@beispiel.de',contact:'Telefon',handover:'Bringe ich vorbei',consent:true});
+    S.wizard.step=6;save();go('#/annahme');return;
+  }
+  if(!o){toast('Der Beispielauftrag fehlt. Der Demo-Ablauf beginnt von vorn.');T.step=0;tourEnter(0);return}
+  if(i===1){ui.f={q:'',status:'',brand:'',type:'',sort:'created',dir:-1};ui.highlight=o.id;go('#/werkstatt/auftraege')}
+  else if(i===2){
+    ensureStatus(o,'In Diagnose','M. Kessler');
+    if(!o.diagnosis){o.diagnosis='Pumpe fördert unregelmäßig, Drainageventil undicht, Dichtungen der Brüheinheit porös. Reparatur empfohlen.';log(o,'Diagnose gespeichert','M. Kessler')}
+    save();go('#/werkstatt/auftrag/'+encodeURIComponent(o.id));
+  }else if(i===3){
+    if(STATUS.indexOf(o.status)<=2&&o.status!==REJ){
+      if(!o.items.length){
+        const dv=S.parts.find(p=>p.sku==='DV-GEN-04'),or=S.parts.find(p=>p.sku==='OR-SET-11');
+        if(dv)addItem(o,{partId:dv.id,label:dv.name,qty:1,price:dv.price,kind:'part'});
+        if(or)addItem(o,{partId:or.id,label:or.name,qty:1,price:or.price,kind:'part'});
+        addItem(o,{partId:null,label:LABOR[1].label,qty:4,price:LABOR[1].price,kind:'labor'});
+        addItem(o,{partId:null,label:LABOR[2].label,qty:1,price:LABOR[2].price,kind:'labor'});
+      }
+      o.kvSent=true;
+      if(o.status!=='Kostenvoranschlag liegt vor')setStatus(o,'Kostenvoranschlag liegt vor','Kostenvoranschlag an Kunden gesendet (simuliert), '+eur(gross(o))+' brutto','M. Kessler');
+    }
+    save();go('#/werkstatt/auftrag/'+encodeURIComponent(o.id));
+  }else if(i===4){
+    const c=custOf(o);ui.statusOrder=o.id;ui.statusFill={nr:o.id,key:c.zip||lastName(c.name)};ui.statusErr='';go('#/status');
+  }else if(i===5){
+    ensureStatus(o,'Fertig zur Abholung','M. Kessler');
+    if(!S.appts.some(a=>a.orderId===o.id&&a.type==='Abholung')){addAppt({date:nextOpenDay(),time:'10:00',type:'Abholung',title:'Abholung '+devLabel(o),orderId:o.id,who:'A. Brandenburg'});log(o,'Abholtermin angelegt','A. Brandenburg')}
+    save();go('#/werkstatt/auftrag/'+encodeURIComponent(o.id));
+  }else if(i===6){
+    ensureStatus(o,'Abgeholt','A. Brandenburg');save();go('#/werkstatt/umsatz');
+  }
+}
+function tourNext(){
+  const T=S.tour;
+  if(T.step===0){
+    if(!S.wizard.doneId){if(!wizSubmit())return}
+    T.orderId=S.wizard.doneId;
+  }
+  if(T.step===4){const o=ord(T.orderId);if(o&&o.status==='Kostenvoranschlag liegt vor'){approveKv(o)}}
+  if(T.step>=TOUR.length-1){ACT['tour-end']();return}
+  T.step++;save();tourEnter(T.step);renderTour();
+}
+function renderTour(){
+  const el=$('#tour');if(!el)return;
+  const T=S.tour;
+  if(!T||!T.active){el.hidden=true;el.innerHTML='';return}
+  const s=TOUR[T.step];const last=T.step===TOUR.length-1;
+  el.hidden=false;
+  el.innerHTML=h`<div class="mini" role="progressbar" aria-label="Fortschritt im Demo-Ablauf" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round((T.step+1)/TOUR.length*100)}" aria-valuetext="${s.n}"><i style="transform:scaleX(${(T.step+1)/TOUR.length})"></i></div>
+    <h2 tabindex="-1">${s.n}</h2><p>${s.t}</p>
+    <div class="btns"><button type="button" class="btn sm" data-act="tour-next">${last?'Abschließen':'Weiter'}</button><button type="button" class="btn sec sm" data-act="tour-end">Beenden</button></div>`.s;
+}
+function postRender(){markPart();renderTour();document.body.classList.toggle('tour-on',!!(S.tour&&S.tour.active))}
+
+/* ========== Events ========== */
+document.addEventListener('click',e=>{
+  const t=e.target;if(!t.closest)return;
+  const pt=t.closest('[data-part]');
+  if(pt&&!pt.dataset.act){selectPart(pt.dataset.part);return}
+  const bg=t.closest('.bg');
+  if(bg){showTip(bg);return}
+  const a=t.closest('[data-act]');
+  if(a){const fn=ACT[a.dataset.act];if(fn)fn(a,e);return}
+  const tr=t.closest('tr[data-href]');
+  if(tr&&!t.closest('a,button,input,select,textarea')){location.hash=tr.dataset.href;return}
+  if(!t.closest('#chartw'))hideTip();
+});
+document.addEventListener('keydown',e=>{
+  const pt=e.target.closest&&e.target.closest('.part');
+  if(pt&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selectPart(pt.dataset.part)}
+  const bg=e.target.closest&&e.target.closest('.bg');
+  if(bg&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showTip(bg)}
+  if(e.key==='Escape')hideTip();
+});
+document.addEventListener('mouseover',e=>{
+  if(!(window.matchMedia&&matchMedia('(hover:hover)').matches))return;
+  const pt=e.target.closest&&e.target.closest('.part');if(pt&&pt.dataset.part!==ui.partSel)selectPart(pt.dataset.part);
+  const bg=e.target.closest&&e.target.closest('.bg');if(bg)showTip(bg);
+});
+document.addEventListener('mouseout',e=>{
+  if(!(window.matchMedia&&matchMedia('(hover:hover)').matches))return;
+  const bg=e.target.closest&&e.target.closest('.bg');if(bg&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.bg')))hideTip();
+});
+document.addEventListener('focusin',e=>{const bg=e.target.closest&&e.target.closest('.bg');if(bg)showTip(bg)});
+document.addEventListener('focusout',e=>{const bg=e.target.closest&&e.target.closest('.bg');if(bg)hideTip()});
+document.addEventListener('input',onInput);
+document.addEventListener('change',onInput);
+document.addEventListener('submit',e=>{
+  const f=e.target;if(!f||!f.dataset)return;
+  e.preventDefault();
+  if(f.dataset.form==='wiz')wizNext();else if(f.dataset.form==='status')doStatus();
+});
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{const z=e.target.closest&&e.target.closest('[data-drop]');if(z){e.preventDefault();z.classList.add('over')}}));
+['dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{const z=e.target.closest&&e.target.closest('[data-drop]');if(z){e.preventDefault();z.classList.remove('over');if(ev==='drop'&&e.dataTransfer&&e.dataTransfer.files.length)addFiles(e.dataTransfer.files)}}));
+// verhindert, dass ein daneben fallengelassenes Bild die Seite ersetzt
+['dragover','drop'].forEach(ev=>window.addEventListener(ev,e=>{if(!(e.target.closest&&e.target.closest('[data-drop]')))e.preventDefault()}));
+window.addEventListener('hashchange',render);
+window.addEventListener('resize',hideTip);
+
+/* ========== Start ========== */
+S=load();
+if(!S){S=seed();save()}
+if(!S.tour)S.tour={active:false,step:0,orderId:null};
+if(!S.wizard)S.wizard={step:0,d:blankDraft(),doneId:null};
+applyTheme();
+render();
+})();
+</script>
+</body>
+</html>
