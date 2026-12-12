@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ink Art Design – Tattoo Atelier Bonn & Euskirchen</title>
+<meta name="claude:search" content="Private Demo-Webseite (Relaunch-Entwurf) für das Tattoo Atelier Ink Art Design in Bonn und Euskirchen, erstellt von SVBC Media. Enthält ein Portfolio mit Stilfiltern (illustrative Fotos), Standorte und einen Anfrage-Konfigurator mit Körperkarte, der nichts sendet. Keine echten Anfragen, Uploads oder Buchungen.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{--ink:#0C0B0A;--ink2:#171513;--ink3:#221F1C;--bone:#EDE9E1;--ash:#A39D93;--ashb:#5E5952;--ac:#E5412A;--acb:#B32E1A;--g:clamp(16px,4vw,32px);--sec:clamp(112px,18vw,240px);--ease:cubic-bezier(.2,.7,0,1);--hd:64px;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{overflow-x:clip;color-scheme:dark;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--bone);font:400 16px/1.55 Archivo,'Arial Narrow',Arial,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip;min-width:0}
+@media(min-width:900px){body{font-size:17px}}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0;touch-action:manipulation}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+.bone :focus-visible,.done :focus-visible{outline-color:var(--acb)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:var(--g);top:-80px;z-index:500;background:var(--bone);color:var(--ink);padding:16px 20px;min-height:44px;font-weight:700}
+.skip:focus{top:12px}
+.wrap{width:100%;max-width:1440px;margin-inline:auto;padding-inline:var(--g)}
+section{scroll-margin-top:calc(var(--hd) + 8px)}
+.sec{padding-block:var(--sec)}
+/* type */
+.d{font-weight:850;font-variation-settings:"wdth" 62;font-size:clamp(4.5rem,17vw,17rem);line-height:.82;letter-spacing:-.02em}
+h2{font-weight:800;font-variation-settings:"wdth" 70;font-size:clamp(2.6rem,8vw,7.5rem);line-height:.9;letter-spacing:-.01em}
+h3,legend{font-weight:700;font-variation-settings:"wdth" 85;font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.05}
+.small,.note,dt,figcaption{font-size:15px;line-height:1.45;font-weight:500}
+.note{color:var(--ash);max-width:62ch}
+.ln{display:block;overflow:hidden;padding:.08em 0 .22em;margin:-.08em 0 -.22em}
+.ln>span{display:block}
+p{max-width:62ch}
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;background:var(--bone);color:var(--ink);border:0;font-weight:700;font-variation-settings:"wdth" 90;font-size:17px;text-decoration:none;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.btn.dk{background:var(--ink);color:var(--bone)}
+.btn2{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;background:var(--ink3);color:var(--bone);border:0;font-weight:600;font-size:17px}
+.tb{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 0;background:none;border:0;color:var(--ash);font-weight:600;font-variation-settings:"wdth" 90;font-size:17px;transition:color .2s var(--ease)}
+.tb::before{content:"";width:5px;height:5px;background:transparent;flex:none}
+.tb[aria-pressed=true]{color:var(--bone)}
+.tb[aria-pressed=true]::before{background:var(--ac)}
+.tb .n{color:var(--ash);font-weight:500;font-size:15px}
+@media(hover:hover){.btn:hover{background:var(--ac);color:var(--ink)}.btn2:hover{background:var(--bone);color:var(--ink)}.tb:hover{color:var(--bone)}}
+/* header */
+.hd{position:fixed;inset:0 0 auto 0;z-index:100;height:var(--hd);display:flex;align-items:center;gap:16px;padding-inline:var(--g);transition:background-color .24s var(--ease)}
+.hd.solid,.hd.om{background:var(--ink)}
+.hd>*{position:relative;z-index:2}
+.wm{font-weight:850;font-variation-settings:"wdth" 70;font-size:21px;letter-spacing:-.01em;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;margin-right:auto;white-space:nowrap}
+#nav{display:none}
+#nav a{text-decoration:none;font-weight:600;font-variation-settings:"wdth" 90;min-height:44px;display:inline-flex;align-items:center}
+.hd .cta{min-height:44px;padding:0 18px;font-size:16px}
+.mb{min-height:44px;min-width:44px;padding:0 4px;background:none;border:0;font-weight:600;font-size:16px}
+#nav.open{display:flex;flex-direction:column;justify-content:center;gap:4px;position:fixed;inset:0;z-index:1;background:var(--ink);padding:var(--hd) var(--g) 32px}
+#nav.open a{font-size:clamp(2.6rem,12vw,4rem);font-weight:800;font-variation-settings:"wdth" 70;min-height:64px}
+@media(min-width:900px){.mb{display:none}#nav{display:flex;gap:28px;margin-right:12px}#nav .mo{display:none}}
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--ink)}
+.hero-img{position:absolute;inset:-8% 0}
+.hero-img img{width:100%;height:100%;object-fit:cover;transform-origin:50% 40%}
+.hero-shade{position:absolute;inset:0;background:var(--ink);opacity:.34}
+.hero-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding-top:calc(var(--hd) + 20px);padding-bottom:clamp(24px,5vh,48px);max-width:1440px;margin-inline:auto;padding-inline:var(--g)}
+.hero h1 .l2{padding-left:.55em}
+.hero-foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
+.hero-p{font-size:clamp(1.1rem,1.6vw,1.35rem);max-width:26ch;line-height:1.35;font-weight:500}
+.hero-demo{margin-top:12px;font-size:15px;color:var(--bone);max-width:34ch;opacity:.85}
+/* typo */
+.bone{background:var(--bone);color:var(--ink)}
+.bone .note,.bone .ashb{color:var(--ashb)}
+.ty{padding-block:var(--sec)}
+.ty-in{display:flex;flex-direction:column;gap:clamp(32px,6vw,64px)}
+.ty-r{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 32px;min-width:0}
+.ty-w{font-weight:850;font-variation-settings:"wdth" 62;font-size:clamp(4.5rem,25vw,9rem);line-height:.82;letter-spacing:-.02em;min-width:0}
+.ty-r p{max-width:28ch;font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.4;font-weight:500}
+@media(min-width:900px){
+ .ty{min-height:100vh;display:flex;align-items:center;padding-block:calc(var(--hd) + 24px) 40px}
+ .ty-in{width:100%}
+ .ty-w{font-size:min(15vw,22vh)}
+ .ty-r:nth-child(2){padding-left:10vw}.ty-r:nth-child(3){padding-left:20vw}
+ .ty-r p{margin-bottom:.4em}
+}
+/* portfolio */
+.pf{padding-block:var(--sec)}
+.pf-head{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:flex-end}
+.filters{display:flex;flex-wrap:wrap;gap:0 8px;margin-top:clamp(32px,5vw,56px)}
+.pf .note{margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);margin-top:28px}
+.it{grid-column:span var(--m);min-width:0}
+.it:not([style*="--m:4"]){justify-self:end;width:100%}
+.it-b{display:block;position:relative;width:100%;padding:0;border:0;background:var(--ink3);aspect-ratio:var(--ar);overflow:hidden}
+.it-b img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.it figcaption{margin-top:10px;color:var(--ash)}
+@media(min-width:900px){.grid{grid-template-columns:repeat(12,minmax(0,1fr));row-gap:clamp(40px,6vw,88px);align-items:start}.it{grid-column:span var(--d);margin-top:calc(var(--o)*1vw)}}
+@media(hover:hover){.it-b:hover img,.pn-b:hover img{filter:none}.it-b:hover img{transform:scale(1.04)}}
+/* team */
+.tm{background:var(--ink2);padding-block:var(--sec)}
+.tm-g{display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
+.big{font-weight:700;font-variation-settings:"wdth" 80;font-size:clamp(1.75rem,3.6vw,3.25rem);line-height:1.08;max-width:20em;margin-top:32px}
+.roles{list-style:none;padding:0;margin-top:48px;font-weight:750;font-variation-settings:"wdth" 70;font-size:clamp(2rem,4.4vw,3.75rem);line-height:1.12;color:var(--ash)}
+.roles li{display:block}
+.tm .note{margin-top:32px}
+.tm-i{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--g);align-items:start}
+.tm-i figure:nth-child(2){margin-top:30%}
+.tm-i img{width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;background:var(--ink3)}
+.tm-i figcaption{margin-top:8px;color:var(--ash)}
+@media(min-width:900px){.tm-g{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}.tm-t{grid-column:1/8}.tm-i{grid-column:8/13;margin-top:18vw}}
+/* gallery */
+.hg{overflow-x:clip;--h:min(62svh,520px);background:var(--ink);padding-block:var(--sec)}
+.hg-top{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;margin-bottom:clamp(28px,4vw,48px)}
+.hg-nav{display:flex;gap:8px}
+.hg-track{display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:var(--g);scroll-padding-inline:var(--g);overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--ashb) var(--ink)}
+.pn{flex:none;scroll-snap-align:start;width:min(calc(var(--h)*var(--r)),86vw);min-width:0}
+.pn-b{display:block;position:relative;width:100%;height:var(--h);padding:0;border:0;overflow:hidden;background:var(--ink3)}
+.pn-b img{max-width:none;position:absolute;top:0;left:-10%;width:120%;height:100%;object-fit:cover}
+.pn figcaption{margin-top:10px;color:var(--ash)}
+.hg.pin{padding-block:0}
+.hg.pin .hg-in{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--hd) + 12px);padding-bottom:24px}
+.hg.pin{--h:min(58vh,620px)}
+.hg.pin .hg-track{overflow:visible;scroll-snap-type:none;width:max-content}
+.hg.pin .hg-nav{display:none}
+.hg.pin .hg-top h2{font-size:clamp(2.6rem,6vw,5.5rem)}
+/* locations */
+.lc{position:relative;overflow:hidden;background:var(--ink2);padding-block:var(--sec)}
+.lc-wipe{position:absolute;inset:0;background:var(--ac);transform:scaleX(0);transform-origin:left;pointer-events:none;z-index:5}
+.lc-g{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+.nums{display:flex;flex-wrap:wrap;gap:8px clamp(24px,5vw,72px);align-items:flex-end}
+.num{background:none;border:0;padding:0;text-align:left;color:var(--ash);display:flex;flex-direction:column;gap:12px;min-width:0;transition:color .24s var(--ease)}
+.num .d{font-size:clamp(5.5rem,22vw,20rem)}
+.num[aria-pressed=true]{color:var(--ac)}
+.num .nl{font-size:15px;font-weight:600;color:var(--bone);display:block;padding-bottom:6px;min-height:44px}
+.lc-info{min-width:0}
+.lc-info h3{font-size:clamp(2rem,4vw,3.25rem)}
+.lc-info address{font-style:normal;margin-top:20px;font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.4}
+.lc-info ul{list-style:none;padding:0;margin-top:20px}
+.lc-info li a,.lc-info .lk{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.lc-info p{margin-top:16px}
+@media(min-width:900px){.lc-g{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:end}.lc-g>h2{grid-column:1/-1}.nums{grid-column:1/8}.lc-info{grid-column:9/13}}
+/* configurator */
+.cf{padding-block:var(--sec);background:var(--ink)}
+.cf-g{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;margin-top:clamp(40px,6vw,72px)}
+@media(min-width:1000px){.cf-g{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}.cf-form{grid-column:1/9}.sum{grid-column:9/13;position:sticky;top:calc(var(--hd) + 24px);align-self:start}}
+.cf .intro{margin-top:28px;color:var(--ash);font-size:clamp(1.05rem,1.5vw,1.25rem)}
+fieldset{border:0;padding:0;min-width:0;margin-bottom:72px}
+legend{padding:0;margin-bottom:20px}
+.tbs{display:flex;flex-wrap:wrap;gap:0 8px}
+.map-g{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:700px){.map-g{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px}}
+.map-box{background:var(--ink2);padding:16px;min-width:0}
+.vt{display:flex;gap:8px;margin-bottom:8px}
+#map{display:block;width:100%;max-width:300px;max-height:min(56vh,420px);height:auto;margin-inline:auto;overflow:visible}
+.reg path,.head{fill:var(--ash);fill-opacity:.3;transition:fill .2s var(--ease),fill-opacity .2s var(--ease)}
+.reg{cursor:pointer;outline:none}
+.reg.on path{fill:var(--ac);fill-opacity:1}
+.reg:focus-visible path{stroke:var(--bone);stroke-width:2;stroke-linejoin:round}
+@media(hover:hover){.reg:not(.on):hover path{fill-opacity:.6}}
+#sq{fill:var(--ac);fill-opacity:.4;stroke:var(--bone);stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none}
+.lbl{display:block;font-weight:600;margin-bottom:8px}
+.fi{display:block;width:100%;min-height:56px;padding:14px 16px;background:var(--ink3);color:var(--bone);border:0;border-bottom:2px solid var(--bone);font-size:17px;line-height:1.4;border-radius:0}
+textarea.fi{min-height:150px;resize:vertical}
+.fi:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-bottom-color:var(--ac)}
+.fi[aria-invalid=true]{border-bottom-color:var(--ac)}
+.hint{color:var(--ash);font-size:15px;margin-top:12px}
+.err{color:var(--ac);font-weight:600;font-size:15px;margin-top:10px}
+.err[hidden]{display:none}
+.cm{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px}
+.cm output{font-weight:850;font-variation-settings:"wdth" 62;font-size:clamp(3.5rem,8vw,6rem);line-height:1}
+.cm p{font-size:clamp(1.05rem,1.5vw,1.25rem);font-weight:500}
+input[type=range]{width:100%;height:56px;background:transparent;-webkit-appearance:none;appearance:none;margin:8px 0 0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--bone)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:44px;margin-top:-20px;background:var(--ac);border:0;border-radius:0}
+input[type=range]::-moz-range-track{height:4px;background:var(--bone)}
+input[type=range]::-moz-range-thumb{width:28px;height:44px;background:var(--ac);border:0;border-radius:0}
+.drop{display:flex;align-items:center;min-height:120px;padding:24px;background:var(--ink3);cursor:pointer;font-weight:600;transition:background-color .2s var(--ease)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.drop:focus-within{outline:2px solid var(--ac);outline-offset:4px}
+.drop.over{background:var(--ink2)}
+.thumbs{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.thumbs li{width:112px}
+.thumbs img{width:112px;height:112px;object-fit:cover}
+.thumbs button{display:block;width:100%;min-height:44px;background:var(--ink3);border:0;font-weight:600;font-size:15px}
+.rad{display:flex;flex-wrap:wrap;gap:0 8px}
+.rad label{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 0;color:var(--ash);font-weight:600;font-variation-settings:"wdth" 90;font-size:17px;cursor:pointer}
+.rad input{position:absolute;opacity:0;width:1px;height:1px}
+.rad span::before{content:"";display:inline-block;width:5px;height:5px;margin-right:10px;vertical-align:middle;background:transparent}
+.rad input:checked+span{color:var(--bone)}
+.rad input:checked+span::before{background:var(--ac)}
+.rad input:focus-visible+span{outline:2px solid var(--ac);outline-offset:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:700px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ck{display:flex;gap:14px;align-items:flex-start;min-height:44px;cursor:pointer}
+.ck input{width:28px;height:28px;flex:none;margin:8px 0 0;accent-color:var(--ac)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sum{background:var(--ink2);padding:clamp(20px,3vw,32px);min-width:0}
+.sum h3{margin-bottom:20px}
+dl.sl{display:grid;gap:14px}
+dl.sl div{min-width:0}
+dl.sl dt{color:var(--ash)}
+dl.sl dd{font-weight:500;overflow-wrap:anywhere}
+.done{background:var(--bone);color:var(--ink);padding:clamp(28px,6vw,80px);scroll-margin-top:calc(var(--hd) + 16px)}
+.done{grid-column:1/-1}
+.done[hidden]{display:none}
+.done h3{font-weight:850;font-variation-settings:"wdth" 62;font-size:clamp(3rem,9vw,8rem);line-height:.9;margin-bottom:40px}
+.done dl.sl{max-width:720px;margin-bottom:40px}
+.done dl.sl dt{color:var(--ashb)}
+/* footer */
+.ft{background:var(--ink2);padding-block:clamp(64px,10vw,120px) 32px}
+.ft-g{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+@media(min-width:900px){.ft-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}}
+.ft h2{font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.05;font-variation-settings:"wdth" 85;font-weight:700;margin-bottom:12px}
+.ft address{font-style:normal}
+.ft a{display:inline-flex;align-items:center;min-height:44px}
+.ft .demo{margin-top:clamp(48px,8vw,96px);color:var(--ash);font-size:15px;max-width:none}
+/* lightbox + cursor */
+.lb{position:fixed;inset:0;z-index:300;background:var(--ink)}
+.lb[hidden]{display:none}
+.lb-box{position:absolute;inset:0;background:var(--ink)}
+.lb-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:72px 0 88px}
+@media(min-width:900px){.lb-box img{padding:24px 120px 88px}}
+.lb button{position:absolute;min-height:56px;min-width:56px;padding:0 20px;background:var(--bone);color:var(--ink);border:0;font-weight:700;font-size:17px;z-index:2}
+#lbClose{top:12px;right:12px}
+#lbPrev{bottom:12px;right:calc(12px + 120px)}
+#lbNext{bottom:12px;right:12px}
+.lb-cap{position:absolute;left:var(--g);bottom:20px;z-index:2;max-width:calc(100% - 300px);font-weight:600}
+@media(max-width:700px){.lb-box img{padding:72px 0 150px}.lb-cap{max-width:none;right:var(--g);bottom:84px;font-size:15px}}
+@media(hover:hover){.lb button:hover{background:var(--ac)}}
+.cur{position:fixed;left:0;top:0;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--ac);pointer-events:none;z-index:400;display:none;align-items:center;justify-content:center;color:var(--ink);font-weight:700;font-size:15px;line-height:1;transform:translate3d(-200px,-200px,0) scale(.111)}
+.cur span{opacity:0;transition:opacity .2s var(--ease)}
+.cur.big span{opacity:1}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div id="page">
+<header class="hd" id="hd">
+  <a class="wm" href="#top" aria-label="Ink Art Design, zum Seitenanfang">Ink Art Design</a>
+  <nav id="nav" aria-label="Hauptnavigation">
+    <a href="#arbeiten">Arbeiten</a><a href="#team">Team</a><a href="#standorte">Standorte</a><a class="mo" href="#anfrage">Anfrage</a>
+  </nav>
+  <a class="btn cta" href="#anfrage">Anfrage</a>
+  <button class="mb" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero" id="top" aria-label="Einstieg">
+  <div class="hero-img"><img id="heroImg" src="img/blackwork-ruecken.webp" srcset="img/blackwork-ruecken-s.webp 700w, img/blackwork-ruecken.webp 1800w" sizes="100vw" width="1800" height="1440" fetchpriority="high" decoding="async" alt="Rücken mit großflächigem Blackwork-Tattoo im Tribal-Stil, schwarzweiß fotografiert"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-in">
+    <h1 class="d"><span class="ln"><span>Ink</span></span><span class="ln l2"><span>Art</span></span><span class="ln"><span>Design</span></span></h1>
+    <div class="hero-foot" id="heroFoot">
+      <div><p class="hero-p">Tattoo Atelier in Bonn und Euskirchen. Tattoos, Piercings, Permanent Make-up.</p>
+      <p class="hero-demo">Konzept-Demo von SVBC Media, nicht die offizielle Website des Studios.</p></div>
+      <a class="btn" href="#anfrage">Anfrage stellen</a>
+    </div>
+  </div>
+</section>
+
+<section class="ty bone" id="ink" aria-labelledby="ty-h">
+  <h2 class="sr" id="ty-h">Ink. Art. Design.</h2>
+  <div class="wrap ty-in">
+    <div class="ty-r"><div class="ty-w" aria-hidden="true"><span class="ln"><span>Ink.</span></span></div><p>Tinte ist Handwerk. Jede Arbeit beginnt mit der Nadel.</p></div>
+    <div class="ty-r"><div class="ty-w" aria-hidden="true"><span class="ln"><span>Art.</span></span></div><p>Kunst ist das Motiv. Deine Idee, ins Bild gesetzt.</p></div>
+    <div class="ty-r"><div class="ty-w" aria-hidden="true"><span class="ln"><span>Design.</span></span></div><p>Design ist der Entwurf für deinen Körper. Er gehört dorthin, wo er sitzt.</p></div>
+  </div>
+</section>
+
+<section class="pf" id="arbeiten" aria-labelledby="pf-h">
+  <div class="wrap">
+    <div class="pf-head"><h2 id="pf-h"><span class="ln"><span>Arbeiten</span></span></h2></div>
+    <div class="filters" id="filters" role="group" aria-label="Nach Stil filtern"></div>
+    <p class="note">Illustrative Fotografie – das Portfolio des Studios folgt nach Freigabe.</p>
+    <div class="grid" id="grid"></div>
+    <p class="sr" id="live" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="tm" id="team" aria-labelledby="tm-h">
+  <div class="wrap tm-g">
+    <div class="tm-t">
+      <h2 id="tm-h"><span class="ln"><span>Das Team</span></span></h2>
+      <p class="big" data-rv>Die Künstlerinnen und Künstler des Ateliers stellen sich hier mit eigenen Arbeiten vor.</p>
+      <ul class="roles" data-rv aria-label="Rollen im Atelier"><li>Beratung</li><li>Entwurf</li><li>Tattoo</li><li>Piercing</li><li>Permanent Make-up</li></ul>
+      <p class="note">Profile nach Freigabe durch das Studio.</p>
+    </div>
+    <div class="tm-i">
+      <figure data-rv style="--ar:3/2"><img src="img/atelier-hand-s.webp" srcset="img/atelier-hand-s.webp 700w, img/atelier-hand.webp 1800w" sizes="(min-width:900px) 28vw, 60vw" width="1800" height="1200" loading="lazy" decoding="async" alt="Tätowierer bei der Arbeit an einer Hand, nah fotografiert"><figcaption>Illustrative Fotografie</figcaption></figure>
+      <figure data-rv style="--ar:2/3"><img src="img/nadel-detail-s.webp" srcset="img/nadel-detail-s.webp 700w, img/nadel-detail.webp 1800w" sizes="(min-width:900px) 20vw, 40vw" width="1800" height="2700" loading="lazy" decoding="async" alt="Tätowiernadel in Aktion auf einem Arm, Detailaufnahme"><figcaption>Illustrative Fotografie</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="hg" id="galerie" aria-labelledby="hg-h">
+  <div class="hg-in">
+    <div class="wrap hg-top">
+      <h2 id="hg-h"><span class="ln"><span>Große Arbeiten</span></span></h2>
+      <div class="hg-nav"><button class="btn2" id="hgPrev" type="button" aria-label="Vorheriges Bild">Zurück</button><button class="btn2" id="hgNext" type="button" aria-label="Nächstes Bild">Weiter</button></div>
+    </div>
+    <div class="hg-track" id="hgTrack" tabindex="0" role="region" aria-label="Galerie, horizontal scrollbar. Mit Pfeiltasten blättern."></div>
+  </div>
+</section>
+
+<section class="lc" id="standorte" aria-labelledby="lc-h">
+  <div class="lc-wipe" id="wipe" aria-hidden="true"></div>
+  <div class="wrap lc-g">
+    <h2 id="lc-h"><span class="ln"><span>Zwei Räume</span></span></h2>
+    <div class="nums" role="group" aria-label="Standort wählen">
+      <button class="num" type="button" data-l="0" aria-pressed="true"><span class="d">190</span><span class="nl">Bonn, Rochusstraße</span></button>
+      <button class="num" type="button" data-l="1" aria-pressed="false"><span class="d">8</span><span class="nl">Euskirchen, Neustraße</span></button>
+    </div>
+    <div class="lc-info" id="lcInfo" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="cf" id="anfrage" aria-labelledby="cf-h">
+  <div class="wrap">
+    <h2 id="cf-h"><span class="ln"><span>Deine Anfrage</span></span></h2>
+    <p class="intro">Stelle dein Motiv zusammen. In dieser Demo wird nichts gesendet, hochgeladen oder gebucht.</p>
+    <div class="cf-g" id="cfg">
+      <form class="cf-form" id="form" novalidate autocomplete="on">
+        <fieldset aria-describedby="e-style">
+          <legend>Welcher Stil?</legend>
+          <div class="tbs" id="styleBtns" role="group" aria-label="Stil"></div>
+          <p class="err" id="e-style" hidden></p>
+        </fieldset>
+        <fieldset>
+          <legend>Wo soll das Motiv hin?</legend>
+          <div class="map-g">
+            <div class="map-box">
+              <div class="vt" role="group" aria-label="Ansicht der Körperkarte"><button class="tb" type="button" data-v="f" aria-pressed="true">Vorne</button><button class="tb" type="button" data-v="b" aria-pressed="false">Hinten</button></div>
+              <svg id="map" viewBox="0 0 200 440" role="group" aria-label="Körperkarte, Bereiche sind auswählbar"></svg>
+            </div>
+            <div>
+              <label class="lbl" for="body">Körperstelle aus der Liste wählen</label>
+              <select class="fi" id="body" aria-describedby="e-body"></select>
+              <p class="err" id="e-body" hidden></p>
+              <p class="hint" id="regHint">Tippe auf die Karte oder nutze die Liste. Beide sind verbunden.</p>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Wie groß?</legend>
+          <div class="cm"><output id="cmOut" for="cmR">8 cm</output><p id="cmTxt"></p></div>
+          <label class="sr" for="cmR">Größe in Zentimetern</label>
+          <input type="range" id="cmR" min="2" max="40" step="1" value="8" aria-describedby="cmTxt">
+          <p class="hint">Das Quadrat auf der Körperkarte zeigt die Größe grob im Maßstab. Richtwert, keine Zusage.</p>
+        </fieldset>
+        <fieldset>
+          <legend><label for="idea">Was schwebt dir vor?</label></legend>
+          <textarea class="fi" id="idea" name="idea" data-lenis-prevent maxlength="800" placeholder="Motiv, Stimmung, Bedeutung, Details …"></textarea>
+        </fieldset>
+        <fieldset>
+          <legend>Referenzbilder</legend>
+          <label class="drop" id="drop" for="files">Bilder auswählen oder hierher ziehen. Höchstens 6, sie bleiben auf deinem Gerät.<input type="file" id="files" accept="image/*" multiple></label>
+          <ul class="thumbs" id="thumbs"></ul>
+          <p class="hint" id="fMsg" tabindex="-1"></p>
+        </fieldset>
+        <fieldset aria-describedby="e-loc">
+          <legend>In welches Atelier?</legend>
+          <div class="rad"><label><input type="radio" name="loc" value="Bonn" aria-describedby="e-loc"><span>Bonn, Rochusstraße 190</span></label><label><input type="radio" name="loc" value="Euskirchen" aria-describedby="e-loc"><span>Euskirchen, Neustraße 8</span></label></div>
+          <p class="err" id="e-loc" hidden></p>
+        </fieldset>
+        <fieldset>
+          <legend>Wie erreichen wir dich?</legend>
+          <div class="two">
+            <div><label class="lbl" for="name">Name</label><input class="fi" id="name" name="name" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name" hidden></p></div>
+            <div><label class="lbl" for="contact">Telefon oder E-Mail</label><input class="fi" id="contact" name="contact" autocomplete="email" aria-describedby="e-contact"><p class="err" id="e-contact" hidden></p></div>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Website<input name="website" id="hp" tabindex="-1" autocomplete="off"></label></div>
+        </fieldset>
+        <fieldset>
+          <label class="ck" for="consent"><input type="checkbox" id="consent" aria-describedby="e-consent"><span>Ich bin einverstanden, dass meine Angaben für diese Demo verarbeitet werden. Es wird nichts gespeichert oder gesendet.</span></label>
+          <p class="err" id="e-consent" hidden></p>
+        </fieldset>
+        <button class="btn" type="submit">Anfrage absenden (Demo)</button>
+        <p class="err" id="e-sum" role="alert" hidden></p>
+      </form>
+      <aside class="sum" id="sumBox" aria-label="Zusammenfassung deiner Anfrage"><h3>Deine Auswahl</h3><dl class="sl" id="sum"></dl></aside>
+      <div class="done" id="done" hidden tabindex="-1" role="region" aria-labelledby="doneH">
+        <h3 id="doneH">Demo – nichts wurde gesendet.</h3>
+        <dl class="sl" id="doneSum"></dl>
+        <button class="btn dk" type="button" id="again">Neue Anfrage</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-g">
+      <div><h2>Bonn</h2><address>Rochusstraße 190<br>53123 Bonn<br><a href="tel:+4922894739767">0228 94 73 97 67</a><br><a href="tel:+4917675890440">0176 75 89 04 40</a></address></div>
+      <div><h2>Euskirchen</h2><address>Neustraße 8<br>53879 Euskirchen<br><a href="tel:+4922519595425">02251 95 95 425</a><br><a href="mailto:eu@ink-art-design.de">eu@ink-art-design.de</a></address></div>
+      <div><h2>Öffnungszeiten</h2><p>Montag bis Samstag, 11 bis 19 Uhr. Sonntag geschlossen.</p><p>Walk-in-Beratung, wenn es ruhig ist. Termin telefonisch empfohlen.</p></div>
+      <div><h2>Online</h2>
+        <!-- WhatsApp-Nummer: mit Studio bestätigen -->
+        <a href="https://wa.me/4917675890440">WhatsApp: 0176 75 89 04 40</a><br>
+        <a href="https://ink-art-design.de">Impressum und Datenschutz auf ink-art-design.de</a></div>
+    </div>
+    <p class="demo">Private Demo von SVBC Media · noindex · keine echten Anfragen, Uploads oder Buchungen. Fotos: illustrativ (Unsplash).</p>
+  </div>
+</footer>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht" hidden>
+  <div class="lb-box" id="lbBox">
+    <img id="lbImg" alt="">
+    <button type="button" id="lbClose">Schließen</button>
+    <button type="button" id="lbPrev" aria-label="Vorheriges Bild">Zurück</button>
+    <button type="button" id="lbNext" aria-label="Nächstes Bild">Weiter</button>
+    <p class="lb-cap" id="lbCap"></p>
+  </div>
+</div>
+<div class="cur" id="cur" aria-hidden="true"><span>Ansehen</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const mq=q=>matchMedia(q).matches;
+const reduce=mq('(prefers-reduced-motion: reduce)');
+const fine=mq('(hover:hover) and (pointer:fine)');
+const G=window.gsap,ST=window.ScrollTrigger,FL=window.Flip;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(G){G.registerPlugin(...[ST,FL].filter(Boolean))}
+const anim=G&&!reduce;
+let lenis=null;
+/* ---------- data ---------- */
+const STY=['Fineline','Blackwork','Black & Grey','Ornamental','Lettering'];
+const W=[
+{n:'portrait-ink',s:'Black & Grey',p:'Porträt',ar:'1.44',d:7,m:4,o:0,alt:'Stark tätowierte Frau im Porträt, Black-&-Grey-Motive auf der Haut'},
+{n:'fineline-floral',s:'Fineline',p:'Unterarm',ar:'2/3',d:5,m:3,o:10,alt:'Feine florale Linien als Tattoo auf einem Unterarm'},
+{n:'floral-schulter',s:'Blackwork',p:'Schulter',ar:'1800/2339',d:4,m:3,o:0,alt:'Florales Blackwork-Motiv auf einer Schulter'},
+{n:'sleeve-arm',s:'Black & Grey',p:'Arm (Sleeve)',ar:'3/2',d:8,m:4,o:6,alt:'Ausgestreckter Arm mit vollflächigem Sleeve-Tattoo'},
+{n:'backpiece',s:'Black & Grey',p:'Rücken',ar:'2/3',d:5,m:4,o:0,alt:'Großflächiges Rückenmotiv in Black & Grey'},
+{n:'ornament-ruecken',s:'Ornamental',p:'Rücken',ar:'2/3',d:4,m:3,o:8,alt:'Mandala-Ornament auf einem Rücken'},
+{n:'schrift-arm',s:'Lettering',p:'Unterarm',ar:'3/4',d:3,m:3,o:0,alt:'Kleine Schrift als Tattoo auf einem Unterarm vor hellem Hintergrund'},
+{n:'blackwork-ruecken',s:'Blackwork',p:'Rücken',ar:'5/4',d:6,m:4,o:4,alt:'Rücken mit großflächigem Blackwork im Tribal-Stil'}];
+const GAL=[
+{n:'sleeve-arm',s:'Black & Grey',p:'Arm',r:1.5,alt:'Ausgestreckter Arm mit vollflächigem Sleeve-Tattoo'},
+{n:'backpiece',s:'Black & Grey',p:'Rücken',r:.667,alt:'Großflächiges Rückenmotiv in Black & Grey'},
+{n:'portrait-ink',s:'Black & Grey',p:'Porträt',r:1.44,alt:'Stark tätowierte Frau im Porträt'},
+{n:'ornament-ruecken',s:'Ornamental',p:'Rücken',r:.667,alt:'Mandala-Ornament auf einem Rücken'},
+{n:'blackwork-ruecken',s:'Blackwork',p:'Rücken',r:1.25,alt:'Rücken mit Blackwork im Tribal-Stil'},
+{n:'floral-schulter',s:'Blackwork',p:'Schulter',r:.77,alt:'Florales Blackwork-Motiv auf einer Schulter'}];
+const LOC=[
+{c:'Bonn',st:'Rochusstraße 190',zip:'53123 Bonn',tel:[['0228 94 73 97 67','+4922894739767'],['0176 75 89 04 40 (mobil)','+4917675890440']],mail:'',map:'https://www.google.com/maps/search/?api=1&query=Rochusstra%C3%9Fe+190%2C+53123+Bonn'},
+{c:'Euskirchen',st:'Neustraße 8',zip:'53879 Euskirchen',tel:[['02251 95 95 425','+4922519595425']],mail:'eu@ink-art-design.de',map:'https://www.google.com/maps/search/?api=1&query=Neustra%C3%9Fe+8%2C+53879+Euskirchen'}];
+const RL={nacken:'Nacken',schulter:'Schulter',brust:'Brust',rippen:'Rippen',bauch:'Bauch',rueckenOben:'Rücken oben',rueckenUnten:'Rücken unten',oberarm:'Oberarm',unterarm:'Unterarm',hand:'Hand',oberschenkel:'Oberschenkel',wade:'Wade',knoechel:'Knöchel'};
+const LIM={oberarm:['M70 95L51 93L47 151L63 153Z',1],unterarm:['M62 157L47 155L41 215L55 217Z',1],hand:['M54 221L41 219L37 249Q40 260 46 258L55 250Z',1],oberschenkel:['M97 212L80 212L74 270L77 312L96 312Z',1],wade:['M95 318L77 318L79 372L85 388L94 388Z',1],knoechel:['M93 392L85 392L82 408L76 422L96 422Z',1]};
+const SH={
+f:{nacken:['M92 50h16l2 14H90z',0],schulter:['M89 67L67 69Q52 73 50 89L72 91L88 80Z',1],brust:['M97 91L75 93L73 113L77 131L97 131Z',1],rippen:['M97 135L77 135L78 167L97 167Z',1],bauch:['M97 171L78 171L80 208L97 208Z',1],...LIM},
+b:{nacken:['M92 50h16l2 14H90z',0],schulter:['M72 71L67 69Q52 73 50 89L72 91Z',1],rueckenOben:['M76 69L124 69L128 92L124 133L76 133L72 92Z',0],rueckenUnten:['M78 137L122 137L124 175L126 208L74 208L76 175Z',0],...LIM}};
+const ORDER=['nacken','schulter','brust','rippen','bauch','rueckenOben','rueckenUnten','oberarm','unterarm','hand','oberschenkel','wade','knoechel'];
+const cmt=c=>c<=4?'etwa so groß wie eine Briefmarke':c<=8?'etwa so groß wie eine Kreditkarte':c<=12?'etwa so groß wie eine Handfläche':c<=20?'etwa eine halbe Unterarmlänge':'großflächig – Beratung vor Ort empfohlen';
+const S={style:'',region:'',cm:8,files:[],loc:''};
+let view='f',filt='Alle',started=Date.now(),tried=false;
+
+/* ---------- helpers ---------- */
+const scrollTo=(el,off=72)=>{if(lenis)lenis.scrollTo(el,{offset:-off});else window.scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:reduce?'auto':'smooth'})};
+const refresh=()=>{if(ST)ST.refresh()};
+
+/* ---------- header / menu / anchors ---------- */
+const hd=$('#hd'),nav=$('#nav'),mb=$('#menuBtn');
+const onScr=()=>hd.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScr,{passive:true});onScr();
+const menu=o=>{nav.classList.toggle('open',o);hd.classList.toggle('om',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Schließen':'Menü';document.body.classList.toggle('lock',o)};
+mb.onclick=()=>menu(!nav.classList.contains('open'));
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(!a)return;
+ const id=a.getAttribute('href');const t=id==='#top'?document.body:$(id);if(!t)return;
+ menu(false);
+ if(lenis){e.preventDefault();lenis.scrollTo(id==='#top'?0:t,{offset:id==='#top'?0:-(64)})}
+ if(a.dataset.loc){const r=$$('input[name=loc]')[a.dataset.loc];if(r){r.checked=true;S.loc=r.value;sum()}}
+});
+
+/* ---------- portfolio ---------- */
+const cnt=f=>f==='Alle'?W.length:W.filter(w=>w.s===f).length;
+$('#filters').innerHTML=['Alle',...STY].map(f=>`<button class="tb" type="button" data-f="${f}" aria-pressed="${f===filt}">${esc(f)}<span class="n">${cnt(f)}</span></button>`).join('');
+$('#grid').innerHTML=W.map((w,i)=>`<figure class="it" data-s="${esc(w.s)}" data-i="${i}" style="--m:${w.m};--d:${w.d};--o:${w.o};--ar:${w.ar}"><button class="it-b" type="button" data-cursor aria-label="${esc(w.s)}, ${esc(w.p)}: Bild vergrößern"><img src="img/${w.n}-s.webp" srcset="img/${w.n}-s.webp 700w, img/${w.n}.webp 1800w" sizes="(min-width:900px) ${Math.round(w.d*8.3)}vw, 100vw" loading="lazy" decoding="async" alt="${esc(w.alt)}"></button><figcaption>${esc(w.s)} · ${esc(w.p)}</figcaption></figure>`).join('');
+const items=$$('.it');
+const cleanup=()=>items.forEach(i=>{i.style.removeProperty('display');i.style.removeProperty('opacity')});
+function setFilter(f){
+ filt=f;$$('#filters .tb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+ const st=anim&&FL?FL.getState(items):null;
+ items.forEach(i=>{i.hidden=!(f==='Alle'||i.dataset.s===f)});
+ $('#live').textContent=cnt(f)+' Arbeiten angezeigt';
+ if(st){FL.from(st,{duration:.7,ease:'power3.inOut',stagger:.03,absolute:true,
+  onEnter:els=>G.fromTo(els,{opacity:0,scale:.92},{opacity:1,scale:1,duration:.6,delay:.2}),
+  onLeave:els=>G.to(els,{opacity:0,scale:.92,duration:.4}),
+  onComplete:()=>{cleanup();refresh()}});G.delayedCall(1.4,cleanup)}else refresh();
+}
+$('#filters').onclick=e=>{const b=e.target.closest('.tb');if(b)setFilter(b.dataset.f)};
+
+/* ---------- lightbox ---------- */
+const lb=$('#lb'),lbBox=$('#lbBox'),lbImg=$('#lbImg'),lbCap=$('#lbCap');
+let L={list:[],btns:()=>[],i:0,op:null};
+const inset=r=>`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px)`;
+function lbShow(i,fade){
+ L.i=(i+L.list.length)%L.list.length;const w=L.list[L.i];
+ lbImg.src='img/'+w.n+'.webp';lbImg.alt=w.alt;lbCap.textContent=`${w.s} · ${w.p} (${L.i+1} von ${L.list.length}) · illustrative Fotografie`;
+ L.op=L.btns()[L.i]||L.op;
+ if(fade&&anim)G.fromTo(lbImg,{opacity:0},{opacity:1,duration:.4});
+}
+function lbOpen(list,btns,i){
+ L.list=list;L.btns=btns;L.op=btns()[i];lbShow(i);
+ lb.hidden=false;document.body.classList.add('lock');$('#page').inert=true;if(lenis)lenis.stop();
+ if(anim&&L.op){G.fromTo(lbBox,{clipPath:inset(L.op.getBoundingClientRect())},{clipPath:'inset(0px 0px 0px 0px)',duration:.85,ease:'expo.inOut',onComplete:()=>{lbBox.style.clipPath=''}})}
+ $('#lbClose').focus();
+}
+function lbClose(){
+ const done=()=>{lb.hidden=true;lbBox.style.clipPath='';document.body.classList.remove('lock');$('#page').inert=false;if(lenis)lenis.start();if(L.op)L.op.focus({preventScroll:true})};
+ if(anim&&L.op)G.to(lbBox,{clipPath:inset(L.op.getBoundingClientRect()),duration:.6,ease:'expo.inOut',onComplete:done});else done();
+}
+$('#grid').addEventListener('click',e=>{
+ const b=e.target.closest('.it-b');if(!b)return;
+ const vis=items.filter(i=>!i.hidden);lbOpen(vis.map(i=>W[i.dataset.i]),()=>vis.map(i=>$('.it-b',i)),vis.indexOf(b.closest('.it')));
+});
+$('#lbClose').onclick=lbClose;$('#lbPrev').onclick=()=>lbShow(L.i-1,1);$('#lbNext').onclick=()=>lbShow(L.i+1,1);
+lb.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();lbClose()}
+ else if(e.key==='ArrowLeft'){lbShow(L.i-1,1)}else if(e.key==='ArrowRight'){lbShow(L.i+1,1)}
+ else if(e.key==='Tab'){const f=$$('button',lb);const a=document.activeElement,first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&a===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&a===last){e.preventDefault();first.focus()}else if(!f.includes(a)){e.preventDefault();first.focus()}}
+});
+let sx=0,sy=0;
+lbBox.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+lbBox.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))lbShow(L.i+(dx<0?1:-1),1)},{passive:true});
+
+/* ---------- gallery ---------- */
+const track=$('#hgTrack');
+track.innerHTML=GAL.map((w,i)=>`<figure class="pn" style="--r:${w.r}"><button class="pn-b" type="button" data-cursor aria-label="${esc(w.s)}, ${esc(w.p)}: Bild vergrößern"><img src="img/${w.n}-s.webp" srcset="img/${w.n}-s.webp 700w, img/${w.n}.webp 1800w" sizes="(min-width:900px) 70vw, 86vw" loading="lazy" decoding="async" alt="${esc(w.alt)}"></button><figcaption>${esc(w.s)} · ${esc(w.p)}</figcaption></figure>`).join('');
+const hg=$('#galerie');
+const step=()=>($('.pn',track).offsetWidth||300)+parseFloat(getComputedStyle(track).columnGap||16);
+const go=d=>track.scrollBy({left:d*step(),behavior:reduce?'auto':'smooth'});
+$('#hgPrev').onclick=()=>go(-1);$('#hgNext').onclick=()=>go(1);
+track.addEventListener('keydown',e=>{if(hg.classList.contains('pin'))return;if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+track.addEventListener('click',e=>{const b=e.target.closest('.pn-b');if(!b)return;const bs=$$('.pn-b',track);lbOpen(GAL,()=>bs,bs.indexOf(b))});
+
+/* ---------- locations ---------- */
+const info=$('#lcInfo');let locI=0;
+const locHTML=i=>{const l=LOC[i];return `<h3>${l.c}</h3><address>${l.st}<br>${l.zip}</address><ul>${l.tel.map(t=>`<li><a href="tel:${t[1]}">${t[0]}</a></li>`).join('')}${l.mail?`<li><a href="mailto:${l.mail}">${l.mail}</a></li>`:''}</ul><p>Montag bis Samstag, 11 bis 19 Uhr. Sonntag geschlossen.</p><p>Walk-in-Beratung, wenn es ruhig ist. Termin telefonisch empfohlen.</p><ul><li><a class="lk" href="${l.map}" target="_blank" rel="noopener">Route in Google Maps</a></li><li><a class="lk" href="#anfrage" data-loc="${i}">Anfrage für ${l.c} stellen</a></li></ul>`};
+info.innerHTML=locHTML(0);
+$$('.num').forEach(b=>b.onclick=()=>{
+ const i=+b.dataset.l;if(i===locI)return;locI=i;
+ $$('.num').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const sw=()=>{info.innerHTML=locHTML(i)};
+ if(anim){const w=$('#wipe');G.timeline().set(w,{transformOrigin:'left center'}).to(w,{scaleX:1,duration:.45,ease:'power3.inOut'}).add(sw).set(w,{transformOrigin:'right center'}).to(w,{scaleX:0,duration:.55,ease:'power3.inOut'})}
+ else sw();
+});
+
+/* ---------- configurator ---------- */
+$('#styleBtns').innerHTML=[...STY,'Noch offen'].map(s=>`<button class="tb" type="button" aria-pressed="false" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+$('#body').innerHTML='<option value="">Bitte wählen</option>'+ORDER.map(r=>`<option value="${r}">${RL[r]}</option>`).join('');
+const mapSVG=Object.keys(SH).map(v=>`<g data-v="${v}"${v==='b'?' style="display:none"':''}>${Object.entries(SH[v]).map(([id,[d,m]])=>`<g class="reg" data-r="${id}" role="button" tabindex="0" aria-pressed="false" aria-label="${RL[id]}"><path d="${d}"/>${m?`<path d="${d}" transform="translate(200 0) scale(-1 1)"/>`:''}</g>`).join('')}</g>`).join('');
+$('#map').innerHTML=`<ellipse class="head" cx="100" cy="28" rx="17" ry="22"/>${mapSVG}<rect id="sq" x="0" y="0" width="0" height="0"/>`;
+const err=(k,msg)=>{const e=$('#e-'+k);e.hidden=!msg;e.textContent=msg||''};
+const sum=()=>{
+ const rows=[['Stil',S.style||'–'],['Körperstelle',S.region?RL[S.region]:'–'],['Größe',`${S.cm} cm, ${cmt(S.cm)}`],['Motividee',$('#idea').value.trim()||'–'],['Referenzbilder',S.files.length?`${S.files.length} lokal gewählt (nichts hochgeladen)`:'keine'],['Atelier',S.loc||'–'],['Name',$('#name').value.trim()||'–'],['Kontakt',$('#contact').value.trim()||'–']];
+ const h=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('');$('#sum').innerHTML=h;return h;
+};
+function square(){
+ const r=$('#sq'),s=S.cm*2.3;let cx=100,cy=215;
+ const p=S.region&&$(`#map>g[data-v="${view}"] [data-r="${S.region}"] path`);
+ if(p){try{const b=p.getBBox();cx=b.x+b.width/2;cy=b.y+b.height/2}catch(e){}}
+ cx=Math.min(Math.max(cx,s/2+1),199-s/2);cy=Math.min(Math.max(cy,s/2+1),439-s/2);
+ r.setAttribute('x',cx-s/2);r.setAttribute('y',cy-s/2);r.setAttribute('width',s);r.setAttribute('height',s);
+}
+function marks(){$$('.reg').forEach(g=>{const on=g.dataset.r===S.region;g.classList.toggle('on',on);g.setAttribute('aria-pressed',on)});square()}
+function setView(v){view=v;$$('#map>g[data-v]').forEach(g=>{g.style.display=g.dataset.v===v?'':'none'});$$('.vt .tb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));marks()}
+function setRegion(id){
+ S.region=id;$('#body').value=id;
+ if(id&&!SH[view][id])setView(SH.f[id]?'f':'b');else marks();
+ $('#regHint').textContent=id?`Gewählt: ${RL[id]}`:'Tippe auf die Karte oder nutze die Liste. Beide sind verbunden.';
+ if(tried)check('body');sum();
+}
+$('#map').addEventListener('click',e=>{const g=e.target.closest('.reg');if(g)setRegion(g.dataset.r)});
+$('#map').addEventListener('keydown',e=>{const g=e.target.closest('.reg');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setRegion(g.dataset.r)}});
+$('.vt').onclick=e=>{const b=e.target.closest('.tb');if(b)setView(b.dataset.v)};
+$('#body').onchange=e=>setRegion(e.target.value);
+$('#styleBtns').onclick=e=>{const b=e.target.closest('.tb');if(!b)return;const on=b.getAttribute('aria-pressed')==='true';
+ $$('#styleBtns .tb').forEach(x=>x.setAttribute('aria-pressed',false));
+ S.style=on?'':b.dataset.s;b.setAttribute('aria-pressed',!on);if(tried)check('style');sum()};
+const cmR=$('#cmR');
+const cmUp=()=>{S.cm=+cmR.value;$('#cmOut').textContent=S.cm+' cm';$('#cmTxt').textContent=cmt(S.cm).replace(/^./,c=>c.toUpperCase());square();sum()};
+cmR.oninput=cmUp;cmUp();
+$$('input[name=loc]').forEach(r=>r.onchange=()=>{S.loc=r.value;if(tried)check('loc');sum()});
+['idea','name','contact'].forEach(id=>$('#'+id).addEventListener('input',()=>{if(tried&&id!=='idea')check(id);sum()}));
+$('#consent').onchange=()=>{if(tried)check('consent')};
+/* files */
+const fMsg=$('#fMsg');
+function thumbs(){
+ $('#thumbs').innerHTML=S.files.map((o,i)=>`<li><img src="${o.u}" alt="Referenzbild ${i+1}: ${esc(o.f.name)}"><button type="button" data-i="${i}" aria-label="Referenzbild ${esc(o.f.name)} entfernen">Entfernen</button></li>`).join('');sum();
+}
+function addFiles(fl){
+ let skip=0;[...fl].filter(f=>f.type.startsWith('image/')).forEach(f=>{if(S.files.length<6)S.files.push({f,u:URL.createObjectURL(f)});else skip++});
+ fMsg.textContent=skip?`Höchstens 6 Bilder. ${skip} nicht übernommen.`:S.files.length?`${S.files.length} von 6 Bildern. Sie bleiben auf deinem Gerät.`:'';
+ thumbs();
+}
+$('#files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+$('#thumbs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const [o]=S.files.splice(+b.dataset.i,1);URL.revokeObjectURL(o.u);fMsg.textContent=`Bild entfernt. ${S.files.length} von 6.`;thumbs();fMsg.focus()};
+const drop=$('#drop');
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+/* validation */
+const okContact=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||(/^[+()\d\s\/-]+$/.test(v)&&v.replace(/\D/g,'').length>=6);
+const RULES={
+ style:[()=>S.style,'Bitte einen Stil wählen.',()=>$('#styleBtns .tb')],
+ body:[()=>S.region,'Bitte eine Körperstelle wählen.',()=>$('#body')],
+ loc:[()=>S.loc,'Bitte ein Atelier wählen.',()=>$('input[name=loc]')],
+ name:[()=>$('#name').value.trim().length>1,'Bitte deinen Namen angeben.',()=>$('#name')],
+ contact:[()=>okContact($('#contact').value.trim()),'Bitte eine Telefonnummer oder gültige E-Mail-Adresse angeben.',()=>$('#contact')],
+ consent:[()=>$('#consent').checked,'Bitte der Verarbeitung für diese Demo zustimmen.',()=>$('#consent')]};
+function check(k){const [t,msg,el]=RULES[k];const ok=!!t();err(k,ok?'':msg);const x=el();if(x)x.setAttribute('aria-invalid',!ok);return ok}
+const form=$('#form');
+form.addEventListener('submit',e=>{
+ e.preventDefault();tried=true;
+ const bad=Object.keys(RULES).filter(k=>!check(k));
+ if(bad.length){const LB={style:'Stil',body:'Körperstelle',loc:'Atelier',name:'Name',contact:'Telefon oder E-Mail',consent:'Zustimmung'};const m=bad.map(k=>LB[k]).join(' · ');const s=$('#e-sum');s.hidden=false;s.textContent='Es fehlt noch: '+m+'.';RULES[bad[0]][2]().focus();return}
+ if($('#hp').value||Date.now()-started<3000){const s=$('#e-sum');s.hidden=false;s.textContent='Bitte kurz prüfen und in einem Moment erneut absenden.';return}
+ $('#e-sum').hidden=true;
+ $('#doneSum').innerHTML=sum();
+ form.hidden=true;$('#sumBox').hidden=true;const d=$('#done');d.hidden=false;
+ requestAnimationFrame(()=>{refresh();d.focus({preventScroll:true});scrollTo(d,80)});
+});
+$('#again').onclick=()=>{
+ S.files.forEach(o=>URL.revokeObjectURL(o.u));S.files=[];S.style='';S.loc='';tried=false;started=Date.now();
+ form.reset();$$('#styleBtns .tb').forEach(x=>x.setAttribute('aria-pressed',false));
+ Object.keys(RULES).forEach(k=>{err(k,'');const x=RULES[k][2]();x&&x.removeAttribute('aria-invalid')});
+ fMsg.textContent='';$('#thumbs').innerHTML='';setView('f');setRegion('');cmUp();
+ $('#done').hidden=true;form.hidden=false;$('#sumBox').hidden=false;sum();
+ requestAnimationFrame(()=>{refresh();scrollTo($('#anfrage'),64)});
+};
+setRegion('');
+
+/* ---------- cursor ---------- */
+if(fine&&!reduce){
+ const c=$('#cur');c.style.display='flex';let x=-200,y=-200,tx=x,ty=y,s=.111,ts=s;
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;const big=!!(e.target.closest&&e.target.closest('[data-cursor]'));ts=big?1:.111;c.classList.toggle('big',big)},{passive:true});
+ (function f(){x+=(tx-x)*.2;y+=(ty-y)*.2;s+=(ts-s)*.2;c.style.transform=`translate3d(${x}px,${y}px,0) scale(${s})`;requestAnimationFrame(f)})();
+}
+
+/* ---------- smooth scroll (desktop) ---------- */
+if(window.Lenis&&fine&&!reduce&&mq('(min-width:900px)')){
+ lenis=new Lenis();
+ if(ST)lenis.on('scroll',ST.update);
+ if(G){G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0)}else{const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}
+}
+
+/* ---------- GSAP motion ---------- */
+if(anim){
+ const hl=$$('.hero h1 .ln>span');
+ G.set(hl,{yPercent:105});G.set('#heroFoot',{opacity:0,y:20});
+ G.fromTo('#heroImg',{scale:1.12},{scale:1,duration:2.2,ease:'power3.out'});
+ G.to(hl,{yPercent:0,duration:.9,stagger:.07,ease:'power4.out',delay:.2});
+ G.to('#heroFoot',{opacity:1,y:0,duration:.8,delay:.9,ease:'power3.out'});
+ if(ST){
+  G.to('.hero-img',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  const rev=(sel)=>$$(sel).forEach(sp=>{G.set(sp,{yPercent:105});ST.create({trigger:sp.closest('h2,h3,.ty-w')||sp,start:'top 90%',once:true,onEnter:()=>G.to(sp,{yPercent:0,duration:.9,ease:'power4.out'})})});
+  rev('h2:not(.sr) .ln>span');
+  $$('[data-rv]').forEach(el=>{G.set(el,{opacity:0,y:36});ST.create({trigger:el,start:'top 92%',once:true,onEnter:()=>G.to(el,{opacity:1,y:0,duration:.9,ease:'power3.out'})})});
+  const mm=G.matchMedia();
+  mm.add('(min-width:900px) and (hover:hover)',()=>{
+   const sp=$$('.ty-w .ln>span'),ps=$$('.ty-r p');
+   G.set(sp,{yPercent:105});G.set(ps,{opacity:0,y:24});
+   const tl=G.timeline({scrollTrigger:{trigger:'.ty',pin:true,start:'top top',end:'+=2400',scrub:.6}});
+   sp.forEach((s,i)=>{tl.to(s,{yPercent:0,duration:1,ease:'power3.out'},i*1.3).to(ps[i],{opacity:1,y:0,duration:.8},i*1.3+.4)});
+   tl.to({},{duration:.8});
+   hg.classList.add('pin');
+   const dist=()=>Math.max(0,track.scrollWidth-document.documentElement.clientWidth);
+   const tw=G.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#galerie .hg-in',pin:true,start:'top top',end:()=>'+='+dist(),scrub:1,invalidateOnRefresh:true}});
+   $$('.pn-b img',track).forEach(img=>G.fromTo(img,{xPercent:-7},{xPercent:7,ease:'none',scrollTrigger:{trigger:img.closest('.pn'),containerAnimation:tw,start:'left right',end:'right left',scrub:true}}));
+   return()=>hg.classList.remove('pin');
+  });
+  mm.add('(max-width:899px), (hover:none)',()=>{
+   const sp=$$('.ty-w .ln>span');G.set(sp,{yPercent:105});
+   sp.forEach(s=>ST.create({trigger:s.closest('.ty-w'),start:'top 90%',once:true,onEnter:()=>G.to(s,{yPercent:0,duration:.9,ease:'power4.out'})}));
+  });
+  addEventListener('load',refresh);
+ }
+}
+}
+</script>
+</body>
+</html>
