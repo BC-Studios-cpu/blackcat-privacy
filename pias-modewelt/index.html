@@ -44,9 +44,9 @@ p{margin:0}
 padding:max(14px,env(safe-area-inset-top,0px)) var(--gr) 14px var(--gl);transition:background-color .24s var(--ease)}
 .top.solid{background:var(--bg)}
 .wm{display:inline-flex;align-items:flex-start;text-decoration:none;font-family:var(--serif);line-height:.9;white-space:nowrap}
-.wm i{font-size:.42em;font-style:italic;margin:-.05em -.15em 0 0;transform:translateY(-.15em)}
+.wm i{font-size:.48em;font-style:italic;margin:-.05em -.15em 0 0;transform:translateY(-.15em)}
 .wm b{font-weight:400;font-size:1em;letter-spacing:-.035em}
-.top .wm{font-size:30px}
+.top .wm{font-size:32px}
 .nav{display:flex;gap:clamp(16px,2.2vw,34px);list-style:none;margin:0;padding:0}
 .nav a{text-decoration:none;font-size:15px;padding:12px 0;position:relative}
 .nav a::after,.tl::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .24s var(--ease)}
@@ -65,8 +65,8 @@ padding:max(14px,env(safe-area-inset-top,0px)) var(--gr) 14px var(--gl);transiti
 .hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:end;min-height:100svh;
 padding-top:calc(84px + env(safe-area-inset-top,0px));padding-bottom:clamp(28px,4vw,56px)}
 .hero .copy{grid-column:1/8;grid-row:1;align-self:end;position:relative;z-index:2;padding-bottom:clamp(8px,2vw,24px)}
-.hero h1{font-size:clamp(46px,8.6vw,150px);line-height:.98;letter-spacing:-.025em;margin-bottom:clamp(22px,3vw,40px)}
-.hero h1 .i2{padding-left:clamp(0px,7vw,140px)}
+.hero h1{font-size:clamp(40px,6.6vw,128px);line-height:.98;letter-spacing:-.025em;margin-bottom:clamp(22px,3vw,40px)}
+.hero h1 .i2{padding-left:clamp(0px,4vw,96px)}
 .hero .lead{max-width:30em}
 .hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:clamp(24px,3vw,36px)}
 .hero .ph{grid-column:8/13;grid-row:1;height:min(86svh,1000px);align-self:end}
@@ -81,12 +81,11 @@ padding-top:calc(84px + env(safe-area-inset-top,0px));padding-bottom:clamp(28px,
 @keyframes line{0%{transform:scaleX(1);transform-origin:right}49%{transform:scaleX(0);transform-origin:right}50%{transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
 .where{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:clamp(28px,4vw,48px);font-size:15px;color:var(--mut)}
 @media(max-width:899px){
- .hero{display:block;padding-top:0;min-height:0}
+ .hero{display:block;padding-top:calc(72px + env(safe-area-inset-top,0px));min-height:0}
  .hero .ph{height:auto;aspect-ratio:4/5;max-height:78svh;margin:0 calc(-1*var(--gr)) 0 calc(-1*var(--gl))}
  .hero .copy{padding-bottom:0}
- .hero h1{margin-top:-.52em;position:relative}
- .hero h1{font-size:clamp(46px,13.2vw,96px)}
- .hero h1 .i1{color:var(--ink)}
+ .hero h1{font-size:clamp(36px,10.6vw,80px);margin-top:28px}
+ .hero h1 .i2{padding-left:0}
 }
 
 /* Editorial */
@@ -149,7 +148,7 @@ padding:0 var(--gr) 8px var(--gl);scrollbar-width:none;-webkit-overflow-scrollin
 .stage .pic .frame{background:#2a2420}
 .stage .pic img{transition:opacity .4s var(--ease)}
 .hs{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
-.hs::before{content:"";width:16px;height:16px;border-radius:50%;background:#f2ece2;transition:transform .22s var(--ease)}
+.hs::before{content:"";width:18px;height:18px;border-radius:50%;background:#f2ece2;border:3px solid #171412;transition:transform .22s var(--ease)}
 .hs::after{content:"";position:absolute;inset:8px;border-radius:50%;border:2px solid #f2ece2;opacity:.85;animation:ping 2.4s var(--ease) infinite}
 .hs[aria-pressed=true]::before{background:#8c2a39;transform:scale(1.25)}
 @keyframes ping{0%{transform:scale(.6);opacity:.9}70%,100%{transform:scale(1.35);opacity:0}}
@@ -172,18 +171,18 @@ padding:0 var(--gr) 8px var(--gl);scrollbar-width:none;-webkit-overflow-scrollin
 .bq{padding-top:var(--sec);padding-bottom:var(--sec);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:center}
 .bq .frame{grid-column:1/8;aspect-ratio:4/3}
 .bq .frame img{height:116%;margin-top:-8%;will-change:transform}
-.bq .txt{grid-column:9/13}
-.bq h2{font-size:clamp(40px,5vw,84px);margin-bottom:28px}
+.bq .txt{grid-column:8/13}
+.bq h2{font-size:clamp(36px,4.2vw,76px);margin-bottom:28px}
 .bq .txt p+p{margin-top:18px}
 .bq figcaption{grid-column:1/8;margin-top:12px}
 @media(max-width:899px){.bq{display:block}.bq .frame{margin:0 calc(-1*var(--gr)) 0 calc(-1*var(--gl))}.bq .txt{margin-top:40px}}
 
 /* Anfrage */
 .rq{background:var(--field);color:var(--fink);padding-top:var(--sec);padding-bottom:var(--sec);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
-.rq .intro{grid-column:1/6}
-.rq h2{font-size:clamp(40px,5.6vw,92px);margin-bottom:28px}
+.rq .intro{grid-column:1/7}
+.rq h2{font-size:clamp(36px,4.4vw,80px);margin-bottom:28px}
 .rq .intro p+p{margin-top:16px}
-.rq form,.rq .done{grid-column:7/13}
+.rq form,.rq .done{grid-column:8/13}
 .f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px}
 .f .full{grid-column:1/-1}
 .f label{display:block;font-size:15px;margin-bottom:8px}
@@ -204,14 +203,15 @@ padding:0 var(--gr) 8px var(--gl);scrollbar-width:none;-webkit-overflow-scrollin
 @media(hover:hover){.rq .btn:hover{background:#fff}}
 .rq .note{color:color-mix(in srgb,var(--fink) 80%,transparent)}
 .done[hidden]{display:none}
-.done h3{font-size:clamp(34px,4vw,60px);margin-bottom:18px}
+.done h3{font-size:clamp(34px,4vw,60px);margin-bottom:18px;overflow-wrap:anywhere}
+.done p{overflow-wrap:anywhere}
 .done p+p{margin-top:14px}
 .done button{margin-top:24px}
 @media(max-width:899px){.rq{display:block}.rq form,.rq .done{margin-top:48px}.f{grid-template-columns:minmax(0,1fr)}}
 
 /* Besuch */
 .vs{padding-top:var(--sec);padding-bottom:clamp(64px,9vw,140px)}
-.vs .addr{font-family:var(--serif);font-size:clamp(46px,9.4vw,160px);line-height:.98;letter-spacing:-.025em}
+.vs .addr{font-family:var(--serif);font-size:clamp(32px,9.2vw,160px);line-height:.98;letter-spacing:-.025em}
 .vs .addr a{text-decoration:none}
 .vs .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:40px;margin-top:clamp(48px,7vw,100px)}
 .vs .c1{grid-column:1/5}.vs .c2{grid-column:5/9}.vs .c3{grid-column:9/13}
@@ -405,7 +405,7 @@ const outfits=[
      {x:30,y:22,t:'Offenes Haar, kein Schal',d:'Bei großem Kragen lieber auf den Schal verzichten. So bleibt die Linie lang und der Mantel steht im Mittelpunkt.'}]},
  {n:'Himmelblau in Lagen',img:'o-blau',w:1400,h:2100,alt:'Frau in hellblauem Mantel mit Gürteltasche in Rosé und weißen Stiefeln vor einer Kathedrale',pos:'50% 50%',
   p:[{x:36,y:63,t:'Der lange Mantel in Hellblau',d:'Ein heller Wintermantel ist mutiger als Camel und genauso vielseitig. Ton in Ton über einem blauen Kleid wirkt er wie aus einem Guss.'},
-     {x:48,y:48,t:'Gürteltasche in Rosé',d:'Quer über dem Mantel getragen setzt sie die Taille und macht aus einem langen Mantel eine Silhouette.'},
+     {x:44,y:48,t:'Gürteltasche in Rosé',d:'Quer über dem Mantel getragen setzt sie die Taille und macht aus einem langen Mantel eine Silhouette.'},
      {x:50,y:32,t:'Schal in Grau',d:'Lang und offen getragen bricht er das viele Blau, ohne einen weiteren Farbton einzuführen.'},
      {x:44,y:88,t:'Weiße Stiefel',d:'Weiß unten verbindet sich mit dem hellen Mantel und streckt das Bein. Auf nassem Pflaster wählen Sie lieber Leder.'}]},
  {n:'Punkte in Rot',img:'o-punkte',w:1400,h:933,alt:'Frau in rotem Kleid mit weißen Punkten und Volantsaum auf einer trockenen Wiese',pos:'50% 50%',
@@ -438,9 +438,10 @@ showOutfit(0);
 
 /* Formular */
 const form=$('#form'),done=$('#done'),t0=Date.now();
+const toY=el=>{const y=el.getBoundingClientRect().top+scrollY-(top.offsetHeight+16);if(window.__lenis)window.__lenis.scrollTo(y);else scrollTo({top:y,behavior:R?'auto':'smooth'})};
 $('#ask').addEventListener('click',()=>{const o=outfits[oi],p=o.p[pi];const w=$('#wunsch');
  w.value=`Ich suche etwas Ähnliches wie „${p.t}“ aus dem Outfit „${o.n}“.`;
- $('#anfrage').scrollIntoView({behavior:R?'auto':'smooth'});setTimeout(()=>$('#name').focus({preventScroll:true}),R?0:700)});
+ toY($('#anfrage'));setTimeout(()=>$('#name').focus({preventScroll:true}),R?0:700)});
 const rules={name:v=>v.trim().length>1||'Bitte geben Sie Ihren Namen an.',
  kontakt:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||/^[+0-9][0-9 ()/-]{5,}$/.test(v.trim())||'Bitte eine Telefonnummer oder E-Mail-Adresse angeben.',
  wunsch:v=>v.trim().length>3||'Bitte beschreiben Sie kurz, wonach Sie suchen.'};
@@ -451,9 +452,9 @@ form.addEventListener('submit',e=>{e.preventDefault();
  const bad=['name','kontakt','wunsch','ok'].filter(id=>!check(id));
  if(bad.length){$('#'+bad[0]).focus();return}
  if($('#web').value||Date.now()-t0<2500){return}
- const n=$('#name').value.trim();$('#doneT').textContent=`Danke, ${n.split(/\s+/)[0]}.`;
+ const n=$('#name').value.trim();$('#doneT').textContent=`Danke, ${n.split(/\s+/)[0].slice(0,40)}.`;
  $('#doneSum').textContent=`Ihre Angaben: ${$('#wunsch').value.trim().slice(0,160)}${$('#wunsch').value.trim().length>160?' …':''}`;
- form.hidden=true;done.hidden=false;done.focus({preventScroll:true});$('#anfrage').scrollIntoView({behavior:R?'auto':'smooth'})});
+ form.hidden=true;done.hidden=false;done.focus({preventScroll:true});requestAnimationFrame(()=>toY(done))});
 $('#again').addEventListener('click',()=>{form.reset();form.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));form.querySelectorAll('.err').forEach(x=>x.textContent='');done.hidden=true;form.hidden=false;$('#name').focus()});
 
 /* Bewegung */
@@ -461,7 +462,7 @@ const boot=()=>{
  if(R||!window.gsap||!window.ScrollTrigger){document.documentElement.classList.remove('m');return}
  gsap.registerPlugin(ScrollTrigger);
  let lenis=null;
- if(window.Lenis&&matchMedia('(pointer:fine)').matches){lenis=new Lenis({lerp:.11,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+ if(window.Lenis&&matchMedia('(pointer:fine)').matches){lenis=new Lenis({lerp:.11,smoothWheel:true});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:a.getAttribute('href')==='#inhalt'?0:-70})}})}
  const E='expo.out';
  const tl=gsap.timeline({defaults:{ease:E}});
