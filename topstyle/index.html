@@ -23,7 +23,7 @@ a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 button,a,label,input,select,textarea{touch-action:manipulation}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.02em;margin:0;font-optical-sizing:auto}
+h1,h2,h3{overflow-wrap:break-word;font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.02em;margin:0;font-optical-sizing:auto}
 p{margin:0}
 .wrap{max-width:1360px;margin:0 auto;padding-inline:max(var(--g),env(safe-area-inset-left)) max(var(--g),env(safe-area-inset-right))}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:12px 16px;z-index:99}
@@ -43,7 +43,8 @@ p{margin:0}
 .nojs .l>span,.nojs .fade{transform:none;opacity:1}
 
 /* header */
-.hd{position:fixed;inset:0 0 auto;z-index:50;color:var(--nink);transition:background-color .24s,color .24s;padding-top:env(safe-area-inset-top)}
+.hd{position:fixed;inset:0 0 auto;z-index:50;color:var(--nink);background:var(--night);transition:background-color .24s,color .24s;padding-top:env(safe-area-inset-top)}
+.hd.clear{background:transparent}
 .hd.light{background:var(--bg);color:var(--ink)}
 .hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
 .logo{display:inline-grid;text-decoration:none;line-height:.8;font-family:var(--serif)}
@@ -56,9 +57,8 @@ p{margin:0}
 .btn:active{transform:scale(.97)}
 .btn.iv{background:var(--nink);color:var(--ink)}
 .btn.sm{min-height:44px;padding:0 16px;font-size:15px}
-.hd .btn{background:currentColor}
-.hd .btn span{color:var(--night)}
-.hd.light .btn span{color:var(--bg)}
+.hd .btn{background:var(--nink);color:var(--ink)}
+.hd.light .btn{background:var(--ink);color:var(--bg)}
 .menu-b{background:none;border:0;min-height:44px;min-width:44px;cursor:pointer;font-size:15px;font-weight:700;padding:0 4px}
 @media(min-width:960px){.nav .links{display:flex}.menu-b{display:none}}
 .ov{position:fixed;inset:0;z-index:60;background:var(--night);color:var(--nink);display:flex;flex-direction:column;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 18px) var(--g) calc(env(safe-area-inset-bottom) + 28px);visibility:hidden;opacity:0;transition:opacity .24s,visibility 0s .24s}
@@ -75,8 +75,8 @@ p{margin:0}
 .hero .ph img{width:100%;height:118%;object-fit:cover;object-position:62% 30%;filter:brightness(.66) contrast(1.06) saturate(.85);transform:scale(1.12);transition:transform 2.4s var(--e)}
 .hero.in .ph img{transform:scale(1)}
 .hero .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(env(safe-area-inset-bottom) + clamp(28px,6vh,64px))}
-.hero h1{font-size:clamp(60px,15.5vw,176px);line-height:.92;letter-spacing:-.035em;font-weight:500}
-.hero h1 .l:last-child{padding-left:.6em}
+.hero h1{font-size:clamp(50px,14vw,176px);line-height:.92;letter-spacing:-.035em;font-weight:500}
+@media(min-width:700px){.hero h1 .l:last-child{padding-left:.6em}}
 .hero .row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:22px 40px;margin-top:clamp(22px,4vh,40px)}
 .hero p{max-width:30ch;font-size:clamp(17px,1.6vw,20px)}
 .hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
@@ -85,8 +85,8 @@ p{margin:0}
 /* statement */
 .st{padding-block:var(--sec)}
 .st .wrap{display:grid;gap:40px}
-.st h2{font-size:clamp(40px,7.4vw,104px);max-width:12ch}
-.st .w{opacity:.22;transition:opacity .3s}
+.st h2{font-size:clamp(40px,7.4vw,104px);max-width:13ch}
+.st .w{opacity:.3;transition:opacity .3s}
 .st .w.on{opacity:1}
 .st .txt{display:grid;gap:18px;max-width:46ch;font-size:clamp(17px,1.4vw,19px)}
 @media(min-width:900px){.st .wrap{grid-template-columns:repeat(12,minmax(0,1fr))}.st h2{grid-column:1/10}.st .txt{grid-column:7/12}}
@@ -142,7 +142,7 @@ p{margin:0}
 .ed .big img{width:100%;height:120%;object-fit:cover;object-position:50% 30%}
 @media(min-width:900px){.ed .big{margin-inline:0;aspect-ratio:16/9}}
 .ed .grid{display:grid;gap:clamp(56px,9vw,120px);margin-top:clamp(48px,8vw,110px)}
-.ed h2{font-size:clamp(44px,8vw,120px);max-width:10ch;margin-top:clamp(-120px,-9vw,-40px);position:relative;color:var(--ink);background:var(--bg);padding:16px 20px 10px 0;width:fit-content}
+.ed h2{font-size:clamp(40px,8vw,120px);margin-top:clamp(-120px,-9vw,-40px);position:relative;color:var(--ink);background:var(--bg);padding:16px 20px 10px 0;width:fit-content}
 .blk{display:grid;gap:22px;align-items:end}
 .blk h3{font-size:clamp(32px,4.4vw,56px)}
 .blk p{max-width:44ch}
@@ -156,16 +156,16 @@ p{margin:0}
 .sa .wrap{display:grid;gap:40px}
 .sa .pic{overflow:hidden;aspect-ratio:4/5;margin-inline:calc(var(--g)*-1)}
 .sa .pic img{width:100%;height:116%;object-fit:cover}
-.sa h2{font-size:clamp(46px,8.6vw,128px)}
+.sa h2{font-size:clamp(46px,4.2vw,72px)}
 .sa .tx{max-width:46ch}
 .sa dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:8px 0 0}
 .sa dt{font-weight:700}.sa dd{margin:0}
-@media(min-width:900px){.sa .wrap{grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}.sa .pic{grid-column:1/7;margin:0}.sa .tx{grid-column:8/13}}
+@media(min-width:900px){.sa .wrap{grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}.sa .pic{grid-column:1/7;margin:0}.sa .tx{grid-column:7/13;padding-left:clamp(0px,3vw,48px)}}
 
 /* booking */
 .bk{background:var(--acc);color:var(--nink);padding-block:var(--sec)}
 .bk .wrap{display:grid;gap:clamp(40px,6vw,72px)}
-.bk h2{font-size:clamp(44px,8vw,112px);max-width:9ch}
+.bk h2{font-size:clamp(42px,4.2vw,72px)}
 .bk .intro{display:grid;gap:20px;max-width:40ch}
 .bk .intro a{font-weight:700}
 @media(min-width:960px){.bk .wrap{grid-template-columns:repeat(12,minmax(0,1fr))}.bk .intro{grid-column:1/6;align-content:start;position:sticky;top:110px}.bk form,.bk .done{grid-column:7/13}}
@@ -207,7 +207,8 @@ legend+*{clear:both}
 @media(min-width:620px){.bk .btn{width:auto;padding:0 40px}}
 .done{display:grid;gap:18px;align-content:start;scroll-margin-top:110px}
 .done h3{font-size:clamp(36px,5vw,64px)}
-.done[hidden]{display:none}
+.done[hidden],form[hidden]{display:none}
+.done h3{overflow-wrap:anywhere}
 .sumry{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;overflow-wrap:anywhere}
 .sumry dt{font-weight:700}.sumry dd{margin:0}
 .lnk{background:none;border:0;padding:12px 0;font-weight:700;text-decoration:underline;text-underline-offset:5px;cursor:pointer;justify-self:start}
@@ -273,7 +274,7 @@ legend+*{clear:both}
 </div>
 
 <main id="main">
-<section class="hero dark" id="top" data-band="dark" aria-labelledby="h1">
+<section class="hero dark" id="top" data-band="hero" aria-labelledby="h1">
   <div class="ph"><img id="heroImg" src="img/hero.jpg" alt="Porträt einer Frau mit schulterlangem, gewelltem Haar vor dunklem Hintergrund (Model, Symbolbild)" width="1400" height="2100" fetchpriority="high" decoding="async"></div>
   <div class="wrap">
     <h1 id="h1" class="rv"><span class="l"><span>Schnitt</span></span><span class="l"><span>mit Haltung.</span></span></h1>
@@ -286,7 +287,7 @@ legend+*{clear:both}
 
 <section class="st" data-band="light" aria-labelledby="h-st">
   <div class="wrap">
-    <h2 id="h-st" class="split">Ein Salon mit einem Namen dahinter.</h2>
+    <h2 id="h-st" class="split">Ein Name hinter dem Salon.</h2>
     <div class="txt fade">
       <p>TOPStyle ist der Salon von Friseurin Marina Riske, inhabergeführt und mitten in Duisdorf.</p>
       <p class="s">Jeder Termin beginnt mit der Frage, wie Ihr Haar im Alltag funktionieren soll: am Morgen, im Job, nach dem Sport. Erst dann wird geschnitten.</p>
@@ -318,7 +319,7 @@ legend+*{clear:both}
 <section class="ed" id="farbe" data-band="light" aria-labelledby="h-ed">
   <div class="wrap">
     <div class="big"><img id="edImg" src="img/color.jpg" alt="Frau mit rosafarben gefärbtem Haar in Bewegung (Model, Symbolbild)" width="1400" height="934" loading="lazy" decoding="async"></div>
-    <h2 id="h-ed" class="rv"><span class="l"><span>Farbe, die</span></span><span class="l"><span>zum Licht passt.</span></span></h2>
+    <h2 id="h-ed" class="rv"><span class="l"><span>Farbe, die zum</span></span><span class="l"><span>Licht passt.</span></span></h2>
     <div class="grid">
       <div class="blk">
         <div class="pic"><img class="par" src="img/style.jpg" alt="Friseurin föhnt einer Kundin das Haar (Symbolbild)" width="1200" height="800" loading="lazy" decoding="async"></div>
@@ -344,7 +345,7 @@ legend+*{clear:both}
   <div class="wrap">
     <div class="pic"><img class="par" src="img/wash.jpg" alt="Haarwäsche am Waschbecken im Salon (Symbolbild)" width="1200" height="800" loading="lazy" decoding="async"></div>
     <div class="tx">
-      <h2 id="h-sa" class="rv"><span class="l"><span>Am Burg­weiher</span></span><span class="l"><span>Nr. 14.</span></span></h2>
+      <h2 id="h-sa" class="rv"><span class="l"><span>Am Burgweiher</span></span><span class="l"><span>Nr. 14.</span></span></h2>
       <p class="fade">Kein Innenstadttrubel, kein Parkhaus: TOPStyle liegt im Wohnviertel von Duisdorf. Termine laufen hier noch über das Telefon, und wer anruft, spricht mit dem Salon.</p>
       <dl class="fade">
         <dt>Inhaberin</dt><dd>Marina Riske</dd>
@@ -358,7 +359,7 @@ legend+*{clear:both}
 <section class="bk" id="termin" data-band="dark" aria-labelledby="h-bk">
   <div class="wrap">
     <div class="intro">
-      <h2 id="h-bk" class="rv"><span class="l"><span>Wunsch­termin</span></span><span class="l"><span>anfragen.</span></span></h2>
+      <h2 id="h-bk" class="rv"><span class="l"><span>Wunschtermin</span></span><span class="l"><span>anfragen.</span></span></h2>
       <p>Wählen Sie Tag, Tageszeit und Leistung. Der Salon ruft zurück und bestätigt die genaue Uhrzeit.</p>
       <p>Lieber direkt? <a href="tel:+49228621558">0228 621558</a></p>
       <p class="note" style="color:#ead6d9">Demo: Dieses Formular sendet nichts.</p>
@@ -507,7 +508,7 @@ requestAnimationFrame(()=>$('.hero').classList.add('in'));
 /* header band */
 const hd=$('#hd');
 const bands=$$('[data-band]');
-const band=()=>{const y=40;let d='dark';for(const b of bands){const r=b.getBoundingClientRect();if(r.top<=y&&r.bottom>y){d=b.dataset.band;break}}hd.classList.toggle('light',d==='light')};
+const band=()=>{const y=40;let d=scrollY<5?'hero':'dark';for(const b of bands){const r=b.getBoundingClientRect();if(r.top<=y&&r.bottom>y){d=b.dataset.band;break}}hd.classList.toggle('light',d==='light');hd.classList.toggle('clear',d==='hero')};
 addEventListener('scroll',band,{passive:true});band();
 
 /* menu */
@@ -560,8 +561,7 @@ form.addEventListener('submit',e=>{e.preventDefault();
  const msg=$('#msg').value.trim();if(msg)rows.push(['Hinweis',msg]);
  $('#sumry').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
  $('#doneH').textContent='Danke, '+nm.split(' ')[0]+'.';
- form.hidden=true;done.hidden=false;done.focus({preventScroll:true});done.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
- window.ScrollTrigger&&ScrollTrigger.refresh()});
+ form.hidden=true;done.hidden=false;window.ScrollTrigger&&ScrollTrigger.refresh();done.focus({preventScroll:true});requestAnimationFrame(()=>done.scrollIntoView({block:'start'}))});
 $('#again').onclick=()=>{form.reset();renderSlots(null);done.hidden=true;form.hidden=false;$('#nm').focus()};
 
 /* motion (GSAP / Lenis, progressive) */
