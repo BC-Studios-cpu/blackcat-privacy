@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pia’s ModeWelt</title>
+<meta name="claude:search" content="Editorial-Website im Stil eines Modemagazins für eine Modeboutique in Bonn-Duisdorf, als private Verkaufsdemo. Besucher blättern durch saisonale Modestrecken, ein horizontales Lookbook und klickbare Outfits mit Hotspots, stellen eine Produktanfrage und finden Adresse und Anfahrt. Creme, Schwarz und Bordeaux, Bodoni-Überschriften, großformatige Fotografie, scrollgebundene Animationen.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#f2ece2">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('m');setTimeout(()=>{if(!window.ScrollTrigger)document.documentElement.classList.remove('m')},4000)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-m.jpg" imagesrcset="img/hero-m.jpg 760w, img/hero-l.jpg 1400w" imagesizes="(min-width:900px) 52vw, 100vw">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2ece2,#15110f);--tone:light-dark(#e6ddcf,#201a17);--ink:light-dark(#171412,#efe7da);
+--mut:light-dark(#5b524a,#b3a899);--acc:light-dark(#6e1f2b,#dc96a0);--field:light-dark(#5a1823,#4a131c);--fink:light-dark(#f2ece2,#efe7da);
+--serif:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+--g:max(5vw,18px);--gl:max(5vw,18px,env(safe-area-inset-left,0px));--gr:max(5vw,18px,env(safe-area-inset-right,0px));
+--sec:clamp(88px,14vw,200px);--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit;touch-action:manipulation}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:12px 16px;z-index:50}
+.skip:focus{left:16px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{padding-left:var(--gl);padding-right:var(--gr)}
+.mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.mask>span{display:block}
+.frame{overflow:hidden;position:relative;background:var(--tone)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.note{font-size:15px;color:var(--mut)}
+.lead{font-size:clamp(19px,1.6vw,22px);line-height:1.5;max-width:34em}
+
+/* Kopfzeile */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
+padding:max(14px,env(safe-area-inset-top,0px)) var(--gr) 14px var(--gl);transition:background-color .24s var(--ease)}
+.top.solid{background:var(--bg)}
+.wm{display:inline-flex;align-items:flex-start;text-decoration:none;font-family:var(--serif);line-height:.9;white-space:nowrap}
+.wm i{font-size:.42em;font-style:italic;margin:-.05em -.15em 0 0;transform:translateY(-.15em)}
+.wm b{font-weight:400;font-size:1em;letter-spacing:-.035em}
+.top .wm{font-size:30px}
+.nav{display:flex;gap:clamp(16px,2.2vw,34px);list-style:none;margin:0;padding:0}
+.nav a{text-decoration:none;font-size:15px;padding:12px 0;position:relative}
+.nav a::after,.tl::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .24s var(--ease)}
+@media(hover:hover){.nav a:hover::after,.tl:hover::after{transform:scaleX(1);transform-origin:left}}
+.menu{display:none;background:none;border:0;padding:10px 0;min-height:44px;font-size:16px;cursor:pointer}
+@media(max-width:899px){
+ .nav{position:fixed;inset:0;flex-direction:column;justify-content:center;gap:4px;background:var(--bg);padding:0 var(--gr) 0 var(--gl);
+ opacity:0;visibility:hidden;transition:opacity .24s var(--ease),visibility 0s .24s}
+ .nav.open{opacity:1;visibility:visible;transition:opacity .24s var(--ease)}
+ .nav a{font-family:var(--serif);font-size:clamp(36px,10vw,56px);line-height:1.15;display:block;padding:4px 0}
+ .nav a::after{display:none}
+ .menu{display:block;position:relative;z-index:2}
+}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:end;min-height:100svh;
+padding-top:calc(84px + env(safe-area-inset-top,0px));padding-bottom:clamp(28px,4vw,56px)}
+.hero .copy{grid-column:1/8;grid-row:1;align-self:end;position:relative;z-index:2;padding-bottom:clamp(8px,2vw,24px)}
+.hero h1{font-size:clamp(46px,8.6vw,150px);line-height:.98;letter-spacing:-.025em;margin-bottom:clamp(22px,3vw,40px)}
+.hero h1 .i2{padding-left:clamp(0px,7vw,140px)}
+.hero .lead{max-width:30em}
+.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:clamp(24px,3vw,36px)}
+.hero .ph{grid-column:8/13;grid-row:1;height:min(86svh,1000px);align-self:end}
+.hero .ph img{object-position:50% 30%;transform-origin:50% 60%}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;background:var(--ink);color:var(--bg);text-decoration:none;border:0;cursor:pointer;font-weight:500;font-size:16px;transition:background-color .2s var(--ease),transform .2s var(--ease)}
+.btn .ar{transition:transform .22s var(--ease)}
+@media(hover:hover){.btn:hover{background:var(--acc)}.btn:hover .ar{transform:translateX(5px)}}
+.btn:active{transform:scale(.98)}
+.tl{position:relative;text-decoration:none;font-weight:500;padding:14px 0;display:inline-block}
+.tl::after{transform:scaleX(1);transform-origin:left;bottom:8px}
+@media(hover:hover){.tl:hover::after{animation:line .5s var(--ease)}}
+@keyframes line{0%{transform:scaleX(1);transform-origin:right}49%{transform:scaleX(0);transform-origin:right}50%{transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
+.where{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:clamp(28px,4vw,48px);font-size:15px;color:var(--mut)}
+@media(max-width:899px){
+ .hero{display:block;padding-top:0;min-height:0}
+ .hero .ph{height:auto;aspect-ratio:4/5;max-height:78svh;margin:0 calc(-1*var(--gr)) 0 calc(-1*var(--gl))}
+ .hero .copy{padding-bottom:0}
+ .hero h1{margin-top:-.52em;position:relative}
+ .hero h1{font-size:clamp(46px,13.2vw,96px)}
+ .hero h1 .i1{color:var(--ink)}
+}
+
+/* Editorial */
+.ed{padding-top:var(--sec);padding-bottom:var(--sec);background:var(--tone)}
+.ed .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);margin-bottom:clamp(48px,8vw,120px)}
+.ed h2{grid-column:1/9;font-size:clamp(40px,6.6vw,108px)}
+.ed .head p{grid-column:9/13;align-self:end}
+.ed .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:clamp(48px,7vw,110px)}
+.ed .a{grid-column:1/7}.ed .a .frame{aspect-ratio:3/4}
+.ed .b{grid-column:8/13;margin-top:clamp(80px,18vw,320px)}.ed .b .frame{aspect-ratio:4/5}
+.ed .c{grid-column:2/12;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:var(--g);align-items:end}
+.ed .c .frame{grid-column:1/7;aspect-ratio:3/2}
+.ed .c .txt{grid-column:7/11}
+.ed figcaption{margin-top:16px;max-width:30em}
+.ed h3{font-size:clamp(28px,3vw,44px);margin:20px 0 10px}
+.ed .frame img{will-change:transform;height:118%;margin-top:-9%}
+@media(max-width:899px){
+ .ed .head,.ed .grid,.ed .c{display:block}
+ .ed .head p{margin-top:20px}
+ .ed .b{margin-top:56px;margin-left:18%}
+ .ed .c{margin-top:56px}.ed .c .txt{margin-top:4px}
+ .ed .a{margin-right:12%}
+}
+
+/* Lookbook */
+.lb{padding-top:var(--sec);padding-bottom:clamp(64px,9vw,140px)}
+.lb .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:clamp(32px,5vw,64px)}
+.lb h2{font-size:clamp(40px,6.6vw,108px)}
+.lb .ctl{display:flex;gap:8px}
+.lb .ctl button{width:52px;height:52px;border:0;background:var(--tone);cursor:pointer;font-size:20px;transition:background-color .2s var(--ease),color .2s var(--ease)}
+@media(hover:hover){.lb .ctl button:hover{background:var(--ink);color:var(--bg)}}
+.lb .ctl button:disabled{opacity:.35;cursor:default;background:var(--tone);color:var(--ink)}
+.rail{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gl);
+padding:0 var(--gr) 8px var(--gl);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 auto;margin:0;scroll-snap-align:start;width:clamp(240px,27vw,420px)}
+.rail figure:nth-child(3n+2){margin-top:clamp(40px,6vw,96px)}
+.rail figure.wide{width:clamp(300px,44vw,680px)}
+.rail .frame{aspect-ratio:2/3}.rail .wide .frame{aspect-ratio:3/2}
+.rail .frame img{width:116%;max-width:none;margin-left:-8%;will-change:transform}
+.rail figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:14px}
+.rail figcaption span:first-child{font-family:var(--serif);font-size:22px;line-height:1.2}
+.rail figcaption span:last-child{color:var(--mut);font-size:15px;white-space:nowrap;padding-top:4px}
+.prog{height:2px;background:var(--tone);margin-top:clamp(28px,4vw,48px)}
+.prog i{display:block;height:100%;background:var(--acc);transform:scaleX(.1);transform-origin:left}
+
+/* Outfits */
+.of{padding-top:var(--sec);padding-bottom:var(--sec);background:var(--ink);color:var(--bg)}
+.of{--ink2:var(--bg)}
+.of .head{max-width:1100px;margin-bottom:clamp(32px,5vw,64px)}
+.of h2{font-size:clamp(40px,6.6vw,108px)}
+.of .head p{margin-top:20px;color:color-mix(in srgb,var(--bg) 78%,var(--ink))}
+.tabs{display:flex;flex-wrap:wrap;gap:6px 28px;margin-bottom:clamp(24px,3vw,40px)}
+.tabs button{background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;font-family:var(--serif);font-size:clamp(22px,2.4vw,32px);opacity:.55;position:relative;transition:opacity .2s var(--ease)}
+.tabs button[aria-selected=true]{opacity:1}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:currentColor}
+@media(hover:hover){.tabs button:hover{opacity:1}}
+.stage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:start}
+.stage .pic{grid-column:1/8;position:relative}
+.stage .pic .frame{background:#2a2420}
+.stage .pic img{transition:opacity .4s var(--ease)}
+.hs{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
+.hs::before{content:"";width:16px;height:16px;border-radius:50%;background:#f2ece2;transition:transform .22s var(--ease)}
+.hs::after{content:"";position:absolute;inset:8px;border-radius:50%;border:2px solid #f2ece2;opacity:.85;animation:ping 2.4s var(--ease) infinite}
+.hs[aria-pressed=true]::before{background:#8c2a39;transform:scale(1.25)}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}70%,100%{transform:scale(1.35);opacity:0}}
+.detail{grid-column:9/13;position:sticky;top:110px}
+.detail .num{font-size:15px;opacity:.75}
+.detail h3{font-size:clamp(32px,3.4vw,52px);margin:10px 0 16px}
+.detail p{max-width:30em}
+.detail .list{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:2px}
+.detail .list button{width:100%;text-align:left;background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer;display:flex;justify-content:space-between;gap:16px;opacity:.7;transition:opacity .2s var(--ease)}
+.detail .list button[aria-pressed=true]{opacity:1;font-weight:600}
+@media(hover:hover){.detail .list button:hover{opacity:1}}
+.of .btn{background:var(--bg);color:var(--ink);margin-top:28px}
+@media(hover:hover){.of .btn:hover{background:#c98a93;color:#171412}}
+.of .note{color:color-mix(in srgb,var(--bg) 70%,var(--ink));margin-top:20px}
+.swap{transition:opacity .22s var(--ease),transform .22s var(--ease)}
+.swap.out{opacity:0;transform:translateY(8px)}
+@media(max-width:899px){.stage{display:block}.stage .pic{margin:0 calc(-1*var(--gr)) 0 calc(-1*var(--gl))}.detail{position:static;margin-top:28px}}
+
+/* Boutique */
+.bq{padding-top:var(--sec);padding-bottom:var(--sec);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:center}
+.bq .frame{grid-column:1/8;aspect-ratio:4/3}
+.bq .frame img{height:116%;margin-top:-8%;will-change:transform}
+.bq .txt{grid-column:9/13}
+.bq h2{font-size:clamp(40px,5vw,84px);margin-bottom:28px}
+.bq .txt p+p{margin-top:18px}
+.bq figcaption{grid-column:1/8;margin-top:12px}
+@media(max-width:899px){.bq{display:block}.bq .frame{margin:0 calc(-1*var(--gr)) 0 calc(-1*var(--gl))}.bq .txt{margin-top:40px}}
+
+/* Anfrage */
+.rq{background:var(--field);color:var(--fink);padding-top:var(--sec);padding-bottom:var(--sec);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+.rq .intro{grid-column:1/6}
+.rq h2{font-size:clamp(40px,5.6vw,92px);margin-bottom:28px}
+.rq .intro p+p{margin-top:16px}
+.rq form,.rq .done{grid-column:7/13}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px}
+.f .full{grid-column:1/-1}
+.f label{display:block;font-size:15px;margin-bottom:8px}
+.f label em{font-style:normal;opacity:.8}
+.f input,.f select,.f textarea{width:100%;font-size:17px;background:transparent;border:0;border-bottom:2px solid color-mix(in srgb,var(--fink) 55%,transparent);padding:10px 0 12px;border-radius:0;-webkit-appearance:none;appearance:none;color:var(--fink)}
+.f select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 6px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+.f select option{color:#171412;background:#f2ece2}
+.f textarea{min-height:120px;resize:vertical;line-height:1.5}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-bottom-color:var(--fink)}
+.f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:2px solid var(--fink);outline-offset:4px}
+.f [aria-invalid=true]{border-bottom-color:#ffd2d8}
+.err{font-size:15px;margin-top:8px;color:#ffe1e5;min-height:0}
+.chk{display:flex;gap:14px;align-items:flex-start;font-size:15px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;border:2px solid var(--fink);padding:0;display:grid;place-items:center}
+.chk input:checked::before{content:"";width:10px;height:10px;background:var(--fink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rq .btn{background:var(--fink);color:#171412;margin-top:8px}
+@media(hover:hover){.rq .btn:hover{background:#fff}}
+.rq .note{color:color-mix(in srgb,var(--fink) 80%,transparent)}
+.done[hidden]{display:none}
+.done h3{font-size:clamp(34px,4vw,60px);margin-bottom:18px}
+.done p+p{margin-top:14px}
+.done button{margin-top:24px}
+@media(max-width:899px){.rq{display:block}.rq form,.rq .done{margin-top:48px}.f{grid-template-columns:minmax(0,1fr)}}
+
+/* Besuch */
+.vs{padding-top:var(--sec);padding-bottom:clamp(64px,9vw,140px)}
+.vs .addr{font-family:var(--serif);font-size:clamp(46px,9.4vw,160px);line-height:.98;letter-spacing:-.025em}
+.vs .addr a{text-decoration:none}
+.vs .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:40px;margin-top:clamp(48px,7vw,100px)}
+.vs .c1{grid-column:1/5}.vs .c2{grid-column:5/9}.vs .c3{grid-column:9/13}
+.vs h3{font-size:clamp(26px,2.4vw,34px);margin-bottom:14px}
+.vs .c1 p+p,.vs .c2 p+p{margin-top:10px}
+.hours{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px}
+@media(max-width:899px){.vs .cols{display:block}.vs .cols>div+div{margin-top:40px}}
+
+footer{background:var(--tone);padding-top:clamp(48px,6vw,80px);padding-bottom:max(40px,env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
+footer .wm{font-size:clamp(44px,7vw,96px)}
+footer .note{max-width:36em}
+footer .note p+p{margin-top:8px}
+
+/* Bewegung: Grundzustand nur mit JS und ohne reduzierte Bewegung */
+.m .mask>span{transform:translateY(105%)}
+.m .fade{opacity:0}
+.m .hero .ph .frame{transform:translateY(6%)}
+.m .hero .ph img{transform:scale(1.18)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="top" id="top">
+  <a class="wm" href="#inhalt" aria-label="Pia’s ModeWelt, zum Anfang"><i>Pia’s</i><b>ModeWelt</b></a>
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menü</button>
+  <ul class="nav" id="nav">
+    <li><a href="#editorial">Editorial</a></li>
+    <li><a href="#lookbook">Lookbook</a></li>
+    <li><a href="#outfits">Outfits</a></li>
+    <li><a href="#boutique">Boutique</a></li>
+    <li><a href="#anfrage">Anfrage</a></li>
+    <li><a href="#besuch">Besuch</a></li>
+  </ul>
+</header>
+
+<main id="inhalt">
+<section class="hero wrap" aria-labelledby="h1">
+  <div class="ph"><div class="frame"><img src="img/hero-m.jpg" srcset="img/hero-m.jpg 760w, img/hero-l.jpg 1400w" sizes="(min-width:900px) 40vw, 100vw" width="1400" height="2100" alt="Frau in cremefarbenem Anzug mit roter Ansteckblüte vor hellem Hintergrund" fetchpriority="high"></div></div>
+  <div class="copy">
+    <h1 id="h1"><span class="mask i1"><span>Anprobieren</span></span><span class="mask i2"><span>statt anklicken.</span></span></h1>
+    <p class="lead fade">Pia’s ModeWelt ist eine Modeboutique an der Rochusstraße&nbsp;216 in Bonn-Duisdorf. Hier blättern Sie durch Stilideen der Saison. Anfassen, anprobieren und beraten lassen können Sie sich im Laden.</p>
+    <div class="acts fade">
+      <a class="btn" href="#besuch">Weg zur Boutique <span class="ar" aria-hidden="true">→</span></a>
+      <a class="tl" href="#lookbook">Lookbook ansehen</a>
+    </div>
+  </div>
+</section>
+
+<section class="ed wrap" id="editorial" aria-labelledby="h-ed">
+  <div class="head">
+    <h2 id="h-ed"><span class="mask"><span>Winter am Rhein,</span></span><span class="mask"><span>in Lagen gedacht.</span></span></h2>
+    <p class="note fade">Stilbeispiele zur Inspiration. Was gerade in der Boutique hängt, zeigt Ihnen Pia vor Ort.</p>
+  </div>
+  <div class="grid">
+    <figure class="a" style="margin:0">
+      <div class="frame"><img loading="lazy" src="img/ed-hut-m.jpg" srcset="img/ed-hut-m.jpg 760w, img/ed-hut-l.jpg 1400w" sizes="(min-width:900px) 48vw, 88vw" width="1400" height="2183" alt="Frau in schwarzem Mantel mit Rüschenkante und breitkrempigem Hut" data-par="10"></div>
+      <figcaption><h3>Der dunkle Mantel</h3><p>Ein Mantel trägt den Winter. Schwarz mit einem Detail am Saum oder an der Knopfleiste wirkt zum Hut genauso wie zum Strick.</p></figcaption>
+    </figure>
+    <figure class="b" style="margin:0">
+      <div class="frame"><img loading="lazy" src="img/ed-strick-m.jpg" srcset="img/ed-strick-m.jpg 760w, img/ed-strick-l.jpg 1400w" sizes="(min-width:900px) 38vw, 80vw" width="1400" height="2009" alt="Gehäkelter Poncho in Creme mit Fransen auf einem Holzbügel" data-par="16"></div>
+      <figcaption><h3>Strick in Creme</h3><p>Helle Wolle unter dunklem Mantel: Die Farbe bleibt am Kragen sichtbar und hellt das Gesicht auf.</p></figcaption>
+    </figure>
+    <figure class="c" style="margin:0">
+      <div class="frame"><img loading="lazy" src="img/ed-stange-m.jpg" srcset="img/ed-stange-m.jpg 760w, img/ed-stange-l.jpg 1400w" sizes="(min-width:900px) 52vw, 100vw" width="1400" height="933" alt="Kleiderstange mit Jacken und Pullovern in warmen Erdtönen" data-par="8"></div>
+      <figcaption class="txt"><h3>Erdtöne zusammenhalten</h3><p>Camel, Schoko, Creme: Wer drei Töne aus einer Familie wählt, kann jedes Teil mit jedem kombinieren. Probieren Sie es am Spiegel aus, nicht am Bildschirm.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="lb" id="lookbook" aria-labelledby="h-lb">
+  <div class="head wrap">
+    <h2 id="h-lb"><span class="mask"><span>Lookbook</span></span></h2>
+    <div class="ctl"><button id="prev" aria-label="Vorheriger Look">←</button><button id="next" aria-label="Nächster Look">→</button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Lookbook, seitlich blättern"></div>
+  <div class="wrap"><div class="prog" aria-hidden="true"><i id="bar"></i></div><p class="note" style="margin-top:16px">Ganzjährige Stilideen, Symbolbilder. Kein Abbild des aktuellen Sortiments.</p></div>
+</section>
+
+<section class="of wrap" id="outfits" aria-labelledby="h-of">
+  <div class="head">
+    <h2 id="h-of"><span class="mask"><span>Ein Outfit,</span></span><span class="mask"><span>Teil für Teil.</span></span></h2>
+    <p class="lead fade">Tippen Sie auf die Punkte im Bild. Zu jedem Teil gibt es eine Idee zum Kombinieren und den direkten Weg zur Anfrage.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Outfits" id="tabs"></div>
+  <div class="stage">
+    <div class="pic"><div class="frame" id="ofFrame"><img id="ofImg" alt=""></div><div id="spots"></div></div>
+    <div class="detail" id="detail" aria-live="polite">
+      <p class="num swap" id="dNum"></p>
+      <h3 class="swap" id="dTitle"></h3>
+      <p class="swap" id="dText"></p>
+      <button class="btn" id="ask">Nach Ähnlichem fragen <span class="ar" aria-hidden="true">→</span></button>
+      <ul class="list" id="dList"></ul>
+      <p class="note">Stilbeispiel. Ob ein ähnliches Teil vorrätig ist, beantwortet Pia auf Ihre Anfrage.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bq wrap" id="boutique" aria-labelledby="h-bq">
+  <div class="frame"><img loading="lazy" src="img/boutique-m.jpg" srcset="img/boutique-m.jpg 760w, img/boutique-l.jpg 1400w" sizes="(min-width:900px) 56vw, 100vw" width="1400" height="1050" alt="Strickpullover in Creme und Braun auf einer Kleiderstange, daneben Pampasgras" data-par="8"></div>
+  <div class="txt">
+    <h2 id="h-bq"><span class="mask"><span>Eine Boutique</span></span><span class="mask"><span>im Viertel.</span></span></h2>
+    <p class="fade">Pia’s ModeWelt liegt an der Rochusstraße, mitten in Duisdorf. Hier entscheiden Sie nicht nach Bildschirmfarbe, sondern nach Gefühl: Stoff in die Hand nehmen, den Schnitt am eigenen Körper sehen, eine ehrliche zweite Meinung hören.</p>
+    <p class="fade">Kein Versand, kein Warenkorb, keine Rücksendung. Dafür ein Spiegel, eine Umkleide und jemand, der Ihnen sagt, was Ihnen steht.</p>
+    <p class="note fade">Demo-Hinweis: Die Geschichte der Boutique und ein Porträt der Inhaberin ergänzen wir nach dem Gespräch mit Pia. Das Foto ist ein Symbolbild.</p>
+  </div>
+</section>
+
+<section class="rq wrap" id="anfrage" aria-labelledby="h-rq">
+  <div class="intro">
+    <h2 id="h-rq"><span class="mask"><span>Etwas gesehen?</span></span><span class="mask"><span>Fragen Sie nach.</span></span></h2>
+    <p class="lead">Beschreiben Sie, was Sie suchen. Pia schaut, ob es etwas Passendes im Laden gibt, und legt es Ihnen auf Wunsch zur Anprobe zurück.</p>
+    <p class="note">Demo: Das Formular sendet nichts. Ihre Eingaben verlassen diese Seite nicht.</p>
+  </div>
+  <form id="form" novalidate>
+    <div class="f">
+      <div><label for="name">Ihr Name <em>(Pflicht)</em></label><input id="name" name="name" autocomplete="name" required maxlength="120"><p class="err" id="name-e"></p></div>
+      <div><label for="kontakt">Telefon oder E-Mail <em>(Pflicht)</em></label><input id="kontakt" name="kontakt" autocomplete="email" inputmode="email" required maxlength="160"><p class="err" id="kontakt-e"></p></div>
+      <div class="full"><label for="wunsch">Wonach suchen Sie? <em>(Pflicht)</em></label><textarea id="wunsch" name="wunsch" required maxlength="1200" placeholder="Zum Beispiel: ein dunkler Wintermantel, knielang"></textarea><p class="err" id="wunsch-e"></p></div>
+      <div><label for="groesse">Größe</label><select id="groesse" name="groesse"><option value="">Bitte wählen</option><option>XS / 34</option><option>S / 36</option><option>M / 38</option><option>L / 40</option><option>XL / 42</option><option>XXL / 44</option><option>Weiß ich noch nicht</option></select></div>
+      <div><label for="wann">Wann möchten Sie vorbeikommen?</label><select id="wann" name="wann"><option value="">Bitte wählen</option><option>Diese Woche</option><option>Nächste Woche</option><option>Ich bin flexibel</option></select></div>
+      <div class="hp" aria-hidden="true"><label for="web">Website</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
+      <div class="full"><label class="chk" for="ok"><input type="checkbox" id="ok" name="ok" required><span>Ich bin einverstanden, dass meine Angaben zur Beantwortung der Anfrage verwendet werden. <em>(Pflicht)</em></span></label><p class="err" id="ok-e"></p></div>
+      <div class="full"><button class="btn" type="submit">Anfrage senden <span class="ar" aria-hidden="true">→</span></button></div>
+    </div>
+  </form>
+  <div class="done" id="done" hidden tabindex="-1">
+    <h3 id="doneT">Danke.</h3>
+    <p>In dieser Demo wurde nichts versendet. Auf der fertigen Website erhält Pia Ihre Anfrage direkt, und Sie bekommen sofort eine Bestätigung.</p>
+    <p class="note" id="doneSum"></p>
+    <button class="btn" id="again" type="button">Neue Anfrage</button>
+  </div>
+</section>
+
+<section class="vs wrap" id="besuch" aria-labelledby="h-vs">
+  <h2 class="addr" id="h-vs"><span class="mask"><span>Rochusstraße 216</span></span><span class="mask"><span>53123 Bonn</span></span></h2>
+  <div class="cols">
+    <div class="c1"><h3>Anfahrt</h3><p>Im Stadtteil Duisdorf, Bezirk Hardtberg.</p><p><a class="tl" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rochusstra%C3%9Fe%20216%2C%2053123%20Bonn">Route planen</a></p><p class="note">Öffnet Google Maps in einem neuen Fenster.</p></div>
+    <div class="c2"><h3>Öffnungszeiten</h3><p>Die Zeiten tragen wir ein, sobald die Boutique sie bestätigt hat.</p><p class="note">Demo-Hinweis: Öffnungszeiten waren öffentlich nicht verlässlich auffindbar.</p></div>
+    <div class="c3"><h3>Kontakt</h3><p>Telefon und E-Mail folgen nach Abstimmung mit der Boutique. Bis dahin: am einfachsten vorbeikommen.</p><p><a class="tl" href="#anfrage">Zur Produktanfrage</a></p></div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <a class="wm" href="#inhalt" aria-label="Pia’s ModeWelt, zum Anfang"><i>Pia’s</i><b>ModeWelt</b></a>
+  <div class="note">
+    <p>Private Verkaufsdemo von SVBC Media. Nicht öffentlich, nicht indexiert, ohne Datenübermittlung.</p>
+    <p>Alle Fotos sind Symbolbilder von Unsplash und zeigen nicht das Sortiment der Boutique. Impressum und Datenschutz folgen vor Veröffentlichung.</p>
+  </div>
+</footer>
+
+<script>
+{
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+
+/* Kopfzeile + Menü */
+const top=$('#top'),nav=$('#nav'),mb=$('#menuBtn');
+const onS=()=>top.classList.toggle('solid',scrollY>40);onS();addEventListener('scroll',onS,{passive:true});
+const setMenu=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Schließen':'Menü';document.body.style.overflow=o?'hidden':''};
+mb.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);mb.focus()}});
+
+/* Lookbook */
+const looks=[
+ ['lb1','Strick zu Overknees','Herbst',0],['lb2','Wickelkleid in Eisblau','Sommer',0],['lb3','Rosé mit Volants','Frühling',0],
+ ['lb6','Blumen und Wind','Sommer',1],['lb4','Weite Jeans, weißes Top','Ganzjährig',0],['lb5','Seidenhose in Puder','Frühling',0],['lb7','Jumpsuit in Petrol','Abend',0]];
+const alts={lb1:'Frau in braun-weißem Strickpullover, hellen Shorts und braunen Overknee-Stiefeln am Seeufer',lb2:'Frau in hellblauem Wickelkleid am Strand',lb3:'Frau in rosafarbenem Kleid mit Volants im Feld',lb4:'Frau in weißem Top und weiter Jeans auf einem Stuhl',lb5:'Puderfarbene Seidenhose mit Bündchen und Absatzsandalen',lb6:'Frau in weißem Kleid mit Blumenmuster am Meer',lb7:'Frau in petrolfarbenem Jumpsuit mit tiefem Ausschnitt'};
+const rail=$('#rail');
+rail.innerHTML=looks.map(([f,t,s,w])=>`<figure${w?' class="wide"':''}><div class="frame"><img loading="lazy" src="img/${f}-m.jpg" srcset="img/${f}-m.jpg 760w, img/${f}-l.jpg 1400w" sizes="${w?'(min-width:900px) 44vw, 90vw':'(min-width:900px) 27vw, 72vw'}" width="1400" height="${w?933:2100}" alt="${alts[f]}"></div><figcaption><span>${t}</span><span>${s}</span></figcaption></figure>`).join('');
+const figs=[...rail.children],bar=$('#bar'),pv=$('#prev'),nx=$('#next');
+const cur=()=>{const x=rail.scrollLeft;let i=0;figs.forEach((f,k)=>{if(f.offsetLeft-rail.offsetLeft-30<=x)i=k});return i};
+const go=d=>{const i=Math.max(0,Math.min(figs.length-1,cur()+d));rail.scrollTo({left:figs[i].offsetLeft-figs[0].offsetLeft,behavior:R?'auto':'smooth'})};
+pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+let rq=0;
+const rs=()=>{rq=0;const max=rail.scrollWidth-rail.clientWidth,p=max>0?rail.scrollLeft/max:1;
+ bar.style.transform=`scaleX(${.08+.92*p})`;pv.disabled=rail.scrollLeft<4;nx.disabled=rail.scrollLeft>max-4;
+ if(!R){const c=rail.getBoundingClientRect().left+rail.clientWidth/2;for(const f of figs){const r=f.getBoundingClientRect(),o=(r.left+r.width/2-c)/rail.clientWidth;f.querySelector('img').style.transform=`translateX(${(-o*6).toFixed(2)}%)`}}};
+rail.addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(rs)},{passive:true});
+const rsObs=new ResizeObserver(rs);rsObs.observe(rail);
+
+/* Outfits */
+const outfits=[
+ {n:'Karo & Bordeaux',img:'o-karo',w:1400,h:2106,alt:'Frau in dunkelgrün kariertem Mantel mit geflochtener Tasche in Bordeaux auf einer Einkaufsstraße',pos:'50% 40%',
+  p:[{x:42,y:56,t:'Der karierte Mantel',d:'Dunkles Karo in Tannengrün und Marine wirkt ruhig und ist trotzdem kein Einheitsschwarz. Oversized getragen passt es über dicken Strick.'},
+     {x:38,y:91,t:'Tasche in Bordeaux',d:'Eine einzige warme Farbe zum kühlen Karo reicht. Bordeaux greift die Herbsttöne auf, ohne laut zu werden.'},
+     {x:30,y:22,t:'Offenes Haar, kein Schal',d:'Bei großem Kragen lieber auf den Schal verzichten. So bleibt die Linie lang und der Mantel steht im Mittelpunkt.'}]},
+ {n:'Himmelblau in Lagen',img:'o-blau',w:1400,h:2100,alt:'Frau in hellblauem Mantel mit Gürteltasche in Rosé und weißen Stiefeln vor einer Kathedrale',pos:'50% 50%',
+  p:[{x:36,y:63,t:'Der lange Mantel in Hellblau',d:'Ein heller Wintermantel ist mutiger als Camel und genauso vielseitig. Ton in Ton über einem blauen Kleid wirkt er wie aus einem Guss.'},
+     {x:48,y:48,t:'Gürteltasche in Rosé',d:'Quer über dem Mantel getragen setzt sie die Taille und macht aus einem langen Mantel eine Silhouette.'},
+     {x:50,y:32,t:'Schal in Grau',d:'Lang und offen getragen bricht er das viele Blau, ohne einen weiteren Farbton einzuführen.'},
+     {x:44,y:88,t:'Weiße Stiefel',d:'Weiß unten verbindet sich mit dem hellen Mantel und streckt das Bein. Auf nassem Pflaster wählen Sie lieber Leder.'}]},
+ {n:'Punkte in Rot',img:'o-punkte',w:1400,h:933,alt:'Frau in rotem Kleid mit weißen Punkten und Volantsaum auf einer trockenen Wiese',pos:'50% 50%',
+  p:[{x:66,y:42,t:'Das gepunktete Kleid',d:'Rot mit kleinen weißen Punkten ist ein Klassiker, der nicht kostümiert wirkt, solange der Rest schlicht bleibt.'},
+     {x:61,y:84,t:'Asymmetrischer Volant',d:'Der schräge Saum bringt Bewegung in den Look. Dazu flache Schuhe, damit er im Gehen schwingt.'},
+     {x:70,y:12,t:'Kurze Puffärmel',d:'Betonen die Schultern und gleichen einen weiten Rock aus. Im Herbst darunter ein enges Langarmshirt in Creme.'}]}];
+let oi=0,pi=0;
+const tabs=$('#tabs'),img=$('#ofImg'),spots=$('#spots'),frame=$('#ofFrame'),dN=$('#dNum'),dT=$('#dTitle'),dX=$('#dText'),dL=$('#dList');
+tabs.innerHTML=outfits.map((o,k)=>`<button role="tab" id="tab${k}" aria-selected="${k===0}" aria-controls="ofFrame">${o.n}</button>`).join('');
+const swapTxt=fn=>{const els=[dN,dT,dX];if(R){fn();return}els.forEach(e=>e.classList.add('out'));setTimeout(()=>{fn();els.forEach(e=>e.classList.remove('out'))},200)};
+const showPiece=(k,anim=true)=>{pi=k;const o=outfits[oi],p=o.p[k];
+ spots.querySelectorAll('.hs').forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
+ dL.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
+ const fill=()=>{dN.textContent=`${o.n} · Teil ${k+1} von ${o.p.length}`;dT.textContent=p.t;dX.textContent=p.d};
+ anim?swapTxt(fill):fill()};
+const showOutfit=k=>{oi=k;const o=outfits[k];
+ tabs.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===k);b.tabIndex=j===k?0:-1});
+ frame.style.aspectRatio=`${o.w}/${o.h}`;
+ const set=()=>{img.src=`img/${o.img}-m.jpg`;img.srcset=`img/${o.img}-m.jpg 760w, img/${o.img}-l.jpg 1400w`;img.sizes='(min-width:900px) 56vw, 100vw';img.alt=o.alt;img.style.objectPosition=o.pos;img.style.opacity=1};
+ if(R||!img.getAttribute('src'))set();else{img.style.opacity=0;setTimeout(set,220)}
+ spots.innerHTML=o.p.map((p,j)=>`<button class="hs" style="left:${p.x}%;top:${p.y}%" aria-label="${p.t}" aria-pressed="false"></button>`).join('');
+ dL.innerHTML=o.p.map((p,j)=>`<li><button aria-pressed="false"><span>${p.t}</span><span aria-hidden="true">→</span></button></li>`).join('');
+ spots.querySelectorAll('.hs').forEach((b,j)=>b.addEventListener('click',()=>showPiece(j)));
+ dL.querySelectorAll('button').forEach((b,j)=>b.addEventListener('click',()=>showPiece(j)));
+ showPiece(0,!!img.getAttribute('src'))};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showOutfit([...tabs.children].indexOf(b))});
+tabs.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const k=(oi+d+outfits.length)%outfits.length;showOutfit(k);tabs.children[k].focus()});
+Object.assign(spots.style,{position:'absolute',inset:'0'});
+showOutfit(0);
+
+/* Formular */
+const form=$('#form'),done=$('#done'),t0=Date.now();
+$('#ask').addEventListener('click',()=>{const o=outfits[oi],p=o.p[pi];const w=$('#wunsch');
+ w.value=`Ich suche etwas Ähnliches wie „${p.t}“ aus dem Outfit „${o.n}“.`;
+ $('#anfrage').scrollIntoView({behavior:R?'auto':'smooth'});setTimeout(()=>$('#name').focus({preventScroll:true}),R?0:700)});
+const rules={name:v=>v.trim().length>1||'Bitte geben Sie Ihren Namen an.',
+ kontakt:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||/^[+0-9][0-9 ()/-]{5,}$/.test(v.trim())||'Bitte eine Telefonnummer oder E-Mail-Adresse angeben.',
+ wunsch:v=>v.trim().length>3||'Bitte beschreiben Sie kurz, wonach Sie suchen.'};
+const check=id=>{const el=$('#'+id),ok=id==='ok'?(el.checked||'Bitte stimmen Sie der Verwendung Ihrer Angaben zu.'):rules[id](el.value);
+ const msg=ok===true?'':ok;$('#'+id+'-e').textContent=msg;el.setAttribute('aria-invalid',!!msg);if(msg)el.setAttribute('aria-describedby',id+'-e');else el.removeAttribute('aria-describedby');return!msg};
+['name','kontakt','wunsch'].forEach(id=>$('#'+id).addEventListener('blur',()=>{if($('#'+id).value)check(id)}));
+form.addEventListener('submit',e=>{e.preventDefault();
+ const bad=['name','kontakt','wunsch','ok'].filter(id=>!check(id));
+ if(bad.length){$('#'+bad[0]).focus();return}
+ if($('#web').value||Date.now()-t0<2500){return}
+ const n=$('#name').value.trim();$('#doneT').textContent=`Danke, ${n.split(/\s+/)[0]}.`;
+ $('#doneSum').textContent=`Ihre Angaben: ${$('#wunsch').value.trim().slice(0,160)}${$('#wunsch').value.trim().length>160?' …':''}`;
+ form.hidden=true;done.hidden=false;done.focus({preventScroll:true});$('#anfrage').scrollIntoView({behavior:R?'auto':'smooth'})});
+$('#again').addEventListener('click',()=>{form.reset();form.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));form.querySelectorAll('.err').forEach(x=>x.textContent='');done.hidden=true;form.hidden=false;$('#name').focus()});
+
+/* Bewegung */
+const boot=()=>{
+ if(R||!window.gsap||!window.ScrollTrigger){document.documentElement.classList.remove('m');return}
+ gsap.registerPlugin(ScrollTrigger);
+ let lenis=null;
+ if(window.Lenis&&matchMedia('(pointer:fine)').matches){lenis=new Lenis({lerp:.11,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:a.getAttribute('href')==='#inhalt'?0:-70})}})}
+ const E='expo.out';
+ const tl=gsap.timeline({defaults:{ease:E}});
+ tl.to('.hero .ph .frame',{y:0,duration:1.6},0).to('.hero .ph img',{scale:1.04,duration:2},0)
+   .to('.hero h1 .mask>span',{y:0,duration:1.3,stagger:.12},.2).to('.hero .fade',{opacity:1,duration:1,stagger:.12},.7);
+ gsap.to('.hero .ph img',{yPercent:8,scale:1.12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ gsap.to('.hero .copy',{yPercent:-14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ document.querySelectorAll('main section:not(.hero) h2').forEach(h=>gsap.to(h.querySelectorAll('.mask>span'),{y:0,duration:1.2,ease:E,stagger:.1,scrollTrigger:{trigger:h,start:'top 88%',once:true}}));
+ document.querySelectorAll('main section:not(.hero) .fade').forEach(el=>gsap.to(el,{opacity:1,duration:1,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}}));
+ document.querySelectorAll('[data-par]').forEach(im=>{const v=+im.dataset.par;gsap.fromTo(im,{yPercent:-v/2},{yPercent:v/2,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:true}})});
+ gsap.from('.rail figure',{x:80,opacity:0,duration:1.2,ease:E,stagger:.08,scrollTrigger:{trigger:'#rail',start:'top 85%',once:true}});
+ gsap.from('.vs .cols>div',{y:30,opacity:0,duration:1,ease:E,stagger:.1,scrollTrigger:{trigger:'.vs .cols',start:'top 90%',once:true}});
+ addEventListener('load',()=>ScrollTrigger.refresh());
+};
+const load=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+if(!R){load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js')
+ .then(()=>Promise.all([load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js'),load('https://unpkg.com/lenis@1.1.13/dist/lenis.min.js').catch(()=>{})]))
+ .then(boot).catch(()=>document.documentElement.classList.remove('m'));}
+}
+</script>
+</body>
+</html>
