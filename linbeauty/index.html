@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linbeauty – Kosmetikstudio Bonn-Duisdorf</title>
+<meta name="claude:search" content="Private Website-Demo für ein kleines Kosmetikstudio in Bonn-Duisdorf. Besucher sehen Behandlungswelten mit wechselnden Großbildern, ein Bild-Editorial, einen interaktiven Behandlungsberater und ein Terminanfrageformular. Ruhige Editorial-Gestaltung in Elfenbein, Salbei und Espresso mit großer Serifenschrift, ähnlich einer Luxus-Beauty-Marke.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#F3EEE6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp">
+<script>
+  try{ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');setTimeout(function(){if(!window.__lbReady)document.documentElement.classList.remove('motion')},2500)} }catch(e){}
+</script>
+<style>
+:root{
+  --bg:#F3EEE6;--tone:#E5DDD0;--ink:#2A211C;--muted:#5E544C;--field:#55634F;--on-field:#F3EEE6;--accent:#3F4C3A;--line:rgba(42,33,28,.16);
+  --serif:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --g:clamp(20px,4vw,56px);--sec:clamp(120px,17vw,240px);
+  --ease:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.76,0,.24,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1C1814;--tone:#28221D;--ink:#EDE6DA;--muted:#B5A99B;--field:#3A4536;--on-field:#EDE6DA;--accent:#B9C4AE;--line:rgba(237,230,218,.18);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1C1814;--tone:#28221D;--ink:#EDE6DA;--muted:#B5A99B;--field:#3A4536;--on-field:#EDE6DA;--accent:#B9C4AE;--line:rgba(237,230,218,.18);color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+a,button,input,select,textarea,label{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.02;letter-spacing:-.015em;margin:0}
+p{margin:0}
+.wrap{width:100%;max-width:1520px;margin-inline:auto;padding-inline:var(--g)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-80px;z-index:100;background:var(--ink);color:var(--bg);padding:12px 18px;text-decoration:none}
+.skip:focus{top:12px}
+
+/* words mask */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.wi{display:inline-block;will-change:transform}
+
+/* buttons & links */
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 26px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:16px;border:0;border-radius:0;letter-spacing:.01em;transition:background-color .22s var(--ease)}
+.btn .ar{display:inline-block;transition:transform .24s var(--ease)}
+.btn.light{background:var(--on-field);color:#2A211C}
+.tl{position:relative;text-decoration:none;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+@media (hover:hover){
+  .btn:hover .ar{transform:translateX(5px)}
+  .btn:hover{background:var(--accent);color:var(--bg)}
+  .btn.light:hover{background:var(--bg);color:var(--ink)}
+  .tl{transition:background-size .32s var(--ease)}
+  .tl:hover{background-size:0 1px;background-position:100% 100%}
+}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;transition:transform .5s var(--ease),background-color .4s var(--ease)}
+.hd.solid{background:var(--bg)}
+.hd.hide{transform:translateY(-100%)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.logo{font-family:var(--serif);font-weight:300;font-size:32px;line-height:1;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.logo i{font-style:italic;margin-left:-.02em}
+.nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,40px)}
+.nav a.n{text-decoration:none;font-size:16px;position:relative;padding:6px 0}
+.nav a.n::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+@media (hover:hover){.nav a.n:hover::after{transform:scaleX(1);transform-origin:left}}
+.nav .btn{min-height:46px;padding:0 20px}
+.mbtn{display:none;background:none;border:0;padding:0 2px;height:48px;font-size:16px;font-weight:500;gap:10px;align-items:center}
+.mbtn span.bars{display:inline-grid;gap:6px;width:26px}
+.mbtn span.bars i{display:block;height:1.5px;background:currentColor;transition:transform .35s var(--ease)}
+.menu-open .mbtn span.bars i:first-child{transform:translateY(3.75px) rotate(45deg)}
+.menu-open .mbtn span.bars i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+@media (max-width:899px){.nav{display:none}.mbtn{display:inline-flex}}
+.mnav{position:fixed;inset:0;z-index:45;background:var(--tone);padding:110px var(--g) 40px;display:flex;flex-direction:column;justify-content:space-between;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease-io),visibility 0s .7s}
+.menu-open .mnav{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .7s var(--ease-io)}
+.mnav ul{list-style:none;margin:0;padding:0}
+.mnav li a{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(46px,12vw,72px);line-height:1.12;text-decoration:none;transform:translateY(30px);opacity:0;transition:transform .7s var(--ease),opacity .7s var(--ease)}
+.menu-open .mnav li a{transform:none;opacity:1}
+.menu-open .mnav li:nth-child(2) a{transition-delay:.06s}.menu-open .mnav li:nth-child(3) a{transition-delay:.12s}.menu-open .mnav li:nth-child(4) a{transition-delay:.18s}
+.mnav .foot{display:grid;gap:18px;color:var(--muted)}
+.mnav .foot .btn{justify-self:start}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid}
+.hero-img{position:absolute;top:0;right:0;width:56vw;height:100svh;overflow:hidden;background:var(--tone)}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-txt{position:relative;z-index:2;align-self:end;padding-bottom:clamp(40px,7vh,88px);padding-top:140px}
+.hero h1{font-size:clamp(58px,8.2vw,150px);line-height:.93;letter-spacing:-.03em}
+.hero h1 .l > span{white-space:nowrap}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .l > span{display:block}
+.hero h1 .l2{padding-left:1.6em}
+.hero .meta{margin-top:clamp(28px,4vw,48px);max-width:min(40ch,38vw)}
+.hero .acts{max-width:none}
+.hero .meta p{color:var(--muted)}
+.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:28px}
+.hero .where{position:absolute;z-index:2;right:var(--g);bottom:clamp(40px,7vh,88px);color:#F3EEE6;font-size:15px;text-align:right;line-height:1.5}
+@media (max-width:899px){
+  .hero{min-height:auto}
+  .hero-img{position:relative;width:100%;height:68svh;min-height:420px}
+  .hero-txt{padding-top:36px}
+  .hero h1{font-size:clamp(40px,11.3vw,96px)}
+  .hero h1 .l2{padding-left:.9em}
+  .hero .meta{max-width:none;margin-top:28px}
+  .hero .where{top:calc(68svh - 64px);bottom:auto}
+}
+@media (max-width:899px) and (max-height:620px){.hero .where{display:none}}
+
+/* intro statement */
+.intro{padding-block:var(--sec) calc(var(--sec)*.6)}
+.intro .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}
+.intro p.big{grid-column:4/span 8;font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.6vw,54px);line-height:1.14;letter-spacing:-.01em}
+.intro p.small{grid-column:4/span 4;color:var(--muted);margin-top:12px}
+@media (max-width:899px){.intro p.big,.intro p.small{grid-column:1/-1}}
+
+/* treatments */
+.tr{padding-bottom:var(--sec)}
+.tr-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:end;margin-bottom:clamp(48px,7vw,96px)}
+.tr-head h2{grid-column:1/span 7;font-size:clamp(44px,6.6vw,104px)}
+.tr-head p{grid-column:9/span 4;color:var(--muted)}
+.tr-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,110px)}
+.tr-stage{position:sticky;top:96px;height:calc(100svh - 128px);max-height:900px;grid-column:2;grid-row:1}
+.tr-stage .frame{position:relative;height:100%;overflow:hidden;background:var(--tone)}
+.tr-stage figure{position:absolute;inset:0;margin:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.15s var(--ease-io);z-index:1}
+.tr-stage figure.on{clip-path:inset(0 0 0 0);z-index:3}
+.tr-stage figure.was{clip-path:inset(0 0 0 0);z-index:2}
+.tr-stage figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 1.8s var(--ease)}
+.tr-stage figure.on img{transform:scale(1)}
+.tr-stage .cap{position:absolute;left:0;bottom:-34px;font-size:15px;color:var(--muted)}
+.tr-list{grid-column:1;grid-row:1;list-style:none;margin:0;padding:0}
+.tr-item{min-height:78svh;display:flex;flex-direction:column;justify-content:center;padding-block:40px;opacity:.32;transition:opacity .6s var(--ease)}
+.tr-item.on{opacity:1}
+.tr-item:first-child{min-height:62svh;justify-content:flex-start;padding-top:8svh}
+.tr-item:last-child{min-height:70svh}
+.tr-item button.nm{all:unset;cursor:pointer;font-family:var(--serif);font-weight:300;font-size:clamp(48px,5.6vw,92px);line-height:1;letter-spacing:-.02em;display:block}
+.tr-item button.nm:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+.tr-item .k{font-family:var(--serif);font-style:normal;font-size:clamp(24px,2vw,30px);margin-top:10px;color:var(--muted)}
+.tr-item .tx{margin-top:22px;max-width:44ch}
+.tr-item .nt{margin-top:14px;max-width:44ch;color:var(--muted);font-size:15px}
+.tr-item .btn{margin-top:30px}
+.tr-mimg{display:none}
+.tr-foot{margin-top:clamp(56px,8vw,96px);color:var(--muted);max-width:60ch}
+@media (max-width:899px){
+  .tr-head h2,.tr-head p{grid-column:1/-1}
+  .tr-grid{grid-template-columns:1fr;gap:0}
+  .tr-stage{grid-column:1;top:76px;height:40svh;z-index:4;margin-inline:calc(var(--g)*-1)}
+  .tr-stage .cap{display:none}
+  .tr-list{grid-row:2}
+  .tr-item,.tr-item:first-child,.tr-item:last-child{min-height:auto;justify-content:flex-start;padding:56px 0 64px}
+  .tr-item button.nm{font-size:clamp(46px,13vw,72px)}
+}
+
+/* editorial */
+.ed{background:var(--tone);padding-block:var(--sec)}
+.ed-a{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}
+.pf{overflow:hidden;position:relative;background:var(--bg)}
+.pf img{width:100%;height:116%;object-fit:cover;position:relative;top:-8%}
+.ed-a .i1{grid-column:1/span 6;aspect-ratio:4/5}
+.ed-a .t1{grid-column:8/span 4;align-self:center}
+.ed-a .i2{grid-column:8/span 5;aspect-ratio:3/2;margin-top:-18vh}
+.ed h2{font-size:clamp(42px,5.4vw,88px)}
+.ed p.c{margin-top:24px;max-width:36ch;color:var(--muted)}
+.ed-b{margin-top:var(--sec)}
+.ed-b .t2{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);margin-bottom:clamp(40px,6vw,80px)}
+.ed-b .t2 h2{grid-column:1/span 7}
+.ed-b .t2 p{grid-column:9/span 4;align-self:end;margin:0}
+.grow{height:clamp(420px,86vh,940px);overflow:hidden;clip-path:inset(0 0 0 0)}
+.grow img{width:100%;height:100%;object-fit:cover}
+.ed-small{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);margin-top:clamp(40px,6vw,80px)}
+.ed-small .i3{grid-column:2/span 3;aspect-ratio:2/3}
+.ed-small p{grid-column:6/span 5;align-self:center;font-family:var(--serif);font-weight:300;font-size:clamp(28px,2.8vw,42px);line-height:1.18}
+@media (max-width:899px){
+  .ed-a .i1{grid-column:1/span 11}
+  .ed-a .t1{grid-column:1/-1;margin-top:40px}
+  .ed-a .i2{grid-column:5/-1;margin-top:40px}
+  .ed-b .t2 h2,.ed-b .t2 p{grid-column:1/-1}
+  .grow{margin-inline:calc(var(--g)*-1);height:70svh}
+  .ed-small .i3{grid-column:1/span 5}
+  .ed-small p{grid-column:6/-1;font-size:24px}
+}
+
+/* horizontal gallery */
+.hg{background:var(--tone);padding-bottom:var(--sec);overflow:hidden}
+.hg-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.hg-head h2{font-size:clamp(42px,5.4vw,88px)}
+.hg-ctl{display:flex;gap:10px}
+.hg-ctl button{width:52px;height:52px;border:1px solid var(--ink);background:transparent;font-size:20px;display:grid;place-items:center;transition:background-color .2s var(--ease),color .2s var(--ease)}
+@media (hover:hover){.hg-ctl button:hover{background:var(--ink);color:var(--tone)}}
+.hg-sc{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-inline:var(--g);scroll-padding-inline:var(--g)}
+.hg-sc::-webkit-scrollbar{display:none}
+.hg-tr{display:flex;gap:clamp(16px,2.4vw,36px);width:max-content;align-items:flex-start}
+.hg-tr figure{margin:0;scroll-snap-align:start;flex:none}
+.hg-tr figure .pic{overflow:hidden;background:var(--bg)}
+.hg-tr figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+@media (hover:hover){.hg-tr figure:hover img{transform:scale(1.04)}}
+.hg-tr figcaption{margin-top:14px;font-size:15px;color:var(--muted);max-width:32ch}
+.hg-tr .p1 .pic{width:clamp(260px,34vw,520px);aspect-ratio:4/5}
+.hg-tr .p2 .pic{width:clamp(300px,44vw,680px);aspect-ratio:3/2;margin-top:12vh}
+.hg-tr .p3 .pic{width:clamp(240px,28vw,420px);aspect-ratio:1/1}
+.hg-tr .p4 .pic{width:clamp(300px,42vw,640px);aspect-ratio:3/2;margin-top:6vh}
+.hg-tr .p5 .pic{width:clamp(240px,30vw,460px);aspect-ratio:2/3}
+.hg-tr 
+.hg-note{margin-top:32px;font-size:15px;color:var(--muted)}
+.pinned .hg-sc{overflow:visible}
+.pinned .hg-ctl{visibility:hidden}
+
+/* advisor */
+.adv{background:var(--field);color:var(--on-field);padding-block:var(--sec)}
+.adv .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}
+.adv h2{grid-column:1/span 6;font-size:clamp(44px,6vw,96px)}
+.adv .lead{grid-column:8/span 4;align-self:end}
+.adv fieldset{border:0;margin:0;padding:0;grid-column:1/-1}
+.adv legend{font-family:var(--serif);font-size:clamp(26px,2.4vw,34px);padding:0;margin-bottom:22px}
+.adv .q{margin-top:clamp(56px,7vw,96px);display:block;min-width:0}
+.adv .q legend{display:block;width:100%}
+.adv .opts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid rgba(243,238,230,.35)}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:16px;min-height:76px;padding:16px 18px 16px 0;border-bottom:1px solid rgba(243,238,230,.35);font-size:17px;transition:padding .3s var(--ease)}
+.opt .bx{flex:none;width:22px;height:22px;border:1.5px solid currentColor;display:grid;place-items:center}
+.opt .bx::after{content:"";width:12px;height:12px;background:currentColor;transform:scale(0);transition:transform .22s var(--ease)}
+.opt[aria-pressed=true] .bx::after,.opt[aria-checked=true] .bx::after{transform:scale(1)}
+.opt.round .bx{border-radius:50%}.opt.round .bx::after{border-radius:50%}
+.opt:focus-visible{outline:2px solid var(--on-field);outline-offset:-2px}
+@media (hover:hover){.opt:hover{padding-left:10px}}
+.res{grid-column:1/-1;margin-top:clamp(56px,7vw,96px);min-height:120px}
+.res .empty{font-family:var(--serif);font-size:clamp(26px,2.4vw,34px);opacity:.85}
+.res ol{list-style:none;margin:0;padding:0}
+.res li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) auto;gap:16px var(--g);align-items:center;padding:28px 0;border-top:1px solid rgba(243,238,230,.35);animation:rin .7s var(--ease) both}
+.res li:last-child{border-bottom:1px solid rgba(243,238,230,.35)}
+.res li h3{font-size:clamp(34px,3.6vw,54px)}
+.res li p{max-width:52ch}
+.res .disc{margin-top:28px;font-size:15px;max-width:70ch;opacity:.9}
+@keyframes rin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (max-width:899px){
+  .adv h2,.adv .lead{grid-column:1/-1}
+  .adv .opts{grid-template-columns:1fr}
+  .res li{grid-template-columns:1fr}
+  .res li .btn{justify-self:start}
+}
+
+/* studio */
+.st{padding-block:var(--sec)}
+.st-a{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}
+.st-a h2{grid-column:1/span 8;font-size:clamp(46px,7vw,116px)}
+.st-a .ph{grid-column:1/span 5;margin-top:clamp(48px,6vw,88px)}
+.st-a .tx{grid-column:7/span 5;margin-top:clamp(48px,6vw,88px);align-self:center}
+.st-a .tx p+p{margin-top:20px}
+.st-a .tx p.lg{font-family:var(--serif);font-size:clamp(26px,2.4vw,36px);line-height:1.2}
+.ph-box{aspect-ratio:4/5;background:var(--tone);display:flex;align-items:flex-end;padding:22px;color:var(--muted);font-size:15px}
+.st-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);margin-top:var(--sec)}
+.st-g .g1{grid-column:1/span 4;aspect-ratio:2/3}
+.st-g .g2{grid-column:6/span 7;aspect-ratio:3/2;align-self:end}
+.st-g .g3{grid-column:6/span 3;aspect-ratio:1/1}
+.st-g .g4{grid-column:10/span 3;aspect-ratio:1/1;display:flex}
+.st-g .g4 .ph-box{aspect-ratio:auto;flex:1}
+.st-g .note{grid-column:1/span 4;align-self:start;font-size:15px;color:var(--muted)}
+@media (max-width:899px){
+  .st-a h2,.st-a .tx{grid-column:1/-1}
+  .st-a .ph{grid-column:1/span 10}
+  .st-a .tx{margin-top:40px}
+  .st-g .g1{grid-column:1/span 7}
+  .st-g .g2{grid-column:3/-1}
+  .st-g .g3{grid-column:1/span 6}
+  .st-g .g4{grid-column:7/-1}
+  .st-g .note{grid-column:1/-1}
+}
+
+/* contact */
+.ct{background:var(--tone);padding-block:var(--sec)}
+.ct-a{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}
+.ct-a h2{grid-column:1/-1;font-size:clamp(42px,10.4vw,176px);line-height:.92;letter-spacing:-.03em}
+.ct-a h2 > span{display:block}
+.ct-a h2 .s2{padding-left:1.2em;color:var(--muted)}
+.ct-info{grid-column:1/span 4;margin-top:clamp(56px,7vw,96px)}
+.ct-info dl{margin:0}
+.ct-info dt{color:var(--muted);font-size:15px;margin-top:26px}
+.ct-info dt:first-child{margin-top:0}
+.ct-info dd{margin:4px 0 0;font-size:19px}
+.ct-info .btn{margin-top:36px}
+.ct-form{grid-column:6/span 7;margin-top:clamp(56px,7vw,96px)}
+.ct-form h3{font-size:clamp(34px,3.4vw,50px);margin-bottom:12px}
+.ct-form .sub{color:var(--muted);margin-bottom:36px;max-width:52ch}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.f{display:flex;flex-direction:column;margin-bottom:26px}
+.f.full{grid-column:1/-1}
+.f label{font-size:15px;color:var(--muted);margin-bottom:6px}
+.f label b{font-weight:400;color:var(--ink)}
+.f input,.f select,.f textarea{font-size:17px;width:100%;background:transparent;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;padding:12px 0;min-height:52px;-webkit-appearance:none;appearance:none}
+.f select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 12px) 24px,calc(100% - 6px) 24px;background-size:6px 6px;background-repeat:no-repeat;padding-right:28px}
+.f select option{background:var(--bg);color:var(--ink)}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-bottom-color:var(--accent);box-shadow:inset 0 -1px 0 var(--accent)}
+.f .er{font-size:15px;color:#8A2D1F;margin-top:6px;display:none}
+:root[data-theme=dark] .f .er{color:#F0A898}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .f .er{color:#F0A898}}
+.f.bad .er{display:block}
+.f.bad input,.f.bad select,.f.bad textarea{border-bottom-color:#8A2D1F}
+.chk{display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--muted);margin:6px 0 28px;cursor:pointer}
+.chk input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--ink)}
+.chk.bad{color:#8A2D1F}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ok{display:none;padding:32px 0;border-top:1.5px solid var(--ink)}
+.ok h4{font-family:var(--serif);font-weight:300;font-size:clamp(32px,3vw,44px);margin:0 0 12px;line-height:1.1}
+.ok p{color:var(--muted);max-width:52ch}
+.ok p+p{margin-top:12px}
+.sent .ok{display:block}
+.sent form{display:none}
+.demo-note{font-size:15px;color:var(--muted);margin-top:18px}
+@media (max-width:899px){
+  .ct-info,.ct-form{grid-column:1/-1}
+  .fg{grid-template-columns:1fr}
+}
+
+/* footer */
+.ft{padding-block:clamp(80px,10vw,140px) 40px}
+.ft .mark{font-family:var(--serif);font-weight:300;font-size:clamp(84px,21vw,360px);line-height:.8;letter-spacing:-.045em;white-space:nowrap}
+.ft .mark i{font-style:italic}
+.ft .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 40px;margin-top:56px;font-size:15px;color:var(--muted)}
+.ft .row nav{display:flex;flex-wrap:wrap;gap:12px 28px}
+
+/* reveal fallback states (only when motion class is set and JS runs) */
+.motion .hero h1{visibility:hidden}
+.motion .hero-img{clip-path:inset(100% 0 0 0)}
+.motion .hero .meta,.motion .hero .where{opacity:0}
+.motion .hd{opacity:0}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+  .tr-stage figure img{transform:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Linbeauty – zum Anfang">Lin<i>beauty</i></a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a class="n" href="#behandlungen">Behandlungen</a>
+      <a class="n" href="#berater">Berater</a>
+      <a class="n" href="#studio">Studio</a>
+      <a class="n" href="#kontakt">Kontakt</a>
+      <a class="btn" href="https://www.planity.com/de-DE/kosmetikstudio-linbeauty-53123-bonn" target="_blank" rel="noopener">Termin buchen <span class="ar" aria-hidden="true">→</span></a>
+    </nav>
+    <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mnav"><span id="mlabel">Menü</span><span class="bars" aria-hidden="true"><i></i><i></i></span></button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-label="Menü">
+  <ul>
+    <li><a href="#behandlungen">Behandlungen</a></li>
+    <li><a href="#berater">Berater</a></li>
+    <li><a href="#studio">Studio</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <div class="foot">
+    <a class="btn" href="https://www.planity.com/de-DE/kosmetikstudio-linbeauty-53123-bonn" target="_blank" rel="noopener">Termin buchen <span class="ar" aria-hidden="true">→</span></a>
+    <p>Rochusstraße 272, 53123 Bonn-Duisdorf<br>Telefon 0157 34 51 83 37</p>
+  </div>
+</div>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="hero-img" id="heroImg">
+    <img src="img/hero.webp" width="1300" height="1950" alt="Profil einer Frau mit geschlossenen Augen vor hellem, warmem Hintergrund" fetchpriority="high">
+  </div>
+  <div class="hero-txt wrap">
+    <h1 id="h1"><span class="l"><span>Wimper für Wimper.</span></span><span class="l l2"><span>In Ruhe.</span></span></h1>
+    <div class="meta">
+      <p>Linbeauty ist das Kosmetikstudio von Lindita Klaiqi in Bonn-Duisdorf: Wimpern, Haut, Hände und Füße – mit der Zeit, die gute Arbeit braucht.</p>
+    </div>
+    <div class="acts meta">
+      <a class="btn" href="https://www.planity.com/de-DE/kosmetikstudio-linbeauty-53123-bonn" target="_blank" rel="noopener">Termin buchen <span class="ar" aria-hidden="true">→</span></a>
+      <a class="tl" href="#behandlungen">Behandlungen ansehen</a>
+    </div>
+  </div>
+  <p class="where">Rochusstraße 272<br>Bonn-Duisdorf</p>
+</section>
+
+<section class="intro" aria-label="Über Linbeauty">
+  <div class="wrap">
+    <p class="big" data-fade>Der Name verrät es schon: „Lin“ steht für Lindita. Ein kleines Studio an der Rochusstraße, in dem es um Details geht – um Millimeter an der Wimpernlinie und um Haut, die gepflegt und nicht verdeckt wird.</p>
+    <p class="small" data-fade>Fünf Behandlungswelten, eine Handschrift. Termine vergibt das Studio online oder telefonisch.</p>
+  </div>
+</section>
+
+<section class="tr" id="behandlungen" aria-labelledby="trh">
+  <div class="wrap">
+    <div class="tr-head">
+      <h2 id="trh" data-split>Behandlungen</h2>
+      <p data-fade>Wählen Sie eine Behandlung – oder scrollen Sie einfach weiter. Jede lässt sich direkt anfragen.</p>
+    </div>
+    <div class="tr-grid">
+      <div class="tr-stage" aria-hidden="true"><div class="frame" id="trFrame"></div><p class="cap">Illustrative Aufnahme</p></div>
+      <ol class="tr-list" id="trList"></ol>
+    </div>
+    <p class="tr-foot" data-fade>Varianten, Dauer und Preise jeder Behandlung finden Sie in der <a class="tl" href="https://www.planity.com/de-DE/kosmetikstudio-linbeauty-53123-bonn" target="_blank" rel="noopener">Online-Buchung</a>. Bei medizinischen Beschwerden an Haut oder Füßen ist eine ärztliche oder podologische Praxis die richtige Adresse.</p>
+  </div>
+</section>
+
+<section class="ed" id="editorial" aria-labelledby="edh">
+  <div class="wrap">
+    <div class="ed-a">
+      <div class="pf i1"><img data-par src="img/e-haut.webp" width="1800" height="2250" loading="lazy" decoding="async" alt="Ein Tropfen Pflegeöl auf heller Haut im warmen Seitenlicht"></div>
+      <div class="t1">
+        <h2 id="edh" data-split>Haut hat Struktur.</h2>
+        <p class="c" data-fade>Poren, feine Linien, ein Leberfleck: Haut ist kein Filter. Gute Pflege arbeitet mit ihr, nicht gegen sie.</p>
+      </div>
+      <div class="pf i2"><img data-par src="img/e-serum.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Glasflasche mit Pipette auf hellem Marmor"></div>
+    </div>
+    <div class="ed-b">
+      <div class="t2">
+        <h2 data-split>Pflege ist Handarbeit.</h2>
+        <p class="c" data-fade>Hinter jeder Behandlung stehen zwei Hände und Aufmerksamkeit. Lindita Klaiqi führt das Studio selbst – und Wimpern sind ihr Fachgebiet.</p>
+      </div>
+      <div class="grow" id="grow"><img src="img/e-tropfen.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Hände geben Öl aus einer Pipette in die Handfläche"></div>
+      <div class="ed-small">
+        <div class="pf i3"><img data-par src="img/e-oel.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Ölflasche und Eukalyptuszweig auf hellem Leinen"></div>
+        <p data-fade>Wenig Produkt, sorgfältig gewählt. Für Gesichtsbehandlungen arbeitet Linbeauty mit Pflege von Jean D'Arcel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hg" id="galerie" aria-labelledby="hgh">
+  <div class="wrap hg-head">
+    <h2 id="hgh" data-split>Ein Atelier in Bildern</h2>
+    <div class="hg-ctl"><button type="button" id="hgPrev" aria-label="Vorheriges Bild">←</button><button type="button" id="hgNext" aria-label="Nächstes Bild">→</button></div>
+  </div>
+  <div class="hg-sc" id="hgSc" tabindex="0" aria-label="Bildergalerie, seitlich scrollbar">
+    <div class="hg-tr" id="hgTr">
+      <figure class="p1"><div class="pic"><img src="img/g-naegel.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Gepflegte Hände mit hellem Nagellack auf weißem Strick"></div><figcaption>Nägel, ruhig gestaltet.</figcaption></figure>
+      <figure class="p2"><div class="pic"><img src="img/g-manikuere.webp" width="1100" height="733" loading="lazy" decoding="async" alt="Maniküre in Arbeit, Feile an einem Fingernagel"></div><figcaption>Präzision an jedem Nagel.</figcaption></figure>
+      <figure class="p3"><div class="pic"><img src="img/g-pinsel.webp" width="1000" height="668" loading="lazy" decoding="async" alt="Puderpinsel in einem kleinen Glas auf weißem Grund"></div><figcaption>Wenige Werkzeuge, gut gepflegt.</figcaption></figure>
+      <figure class="p4"><div class="pic"><img src="img/g-holz.webp" width="1100" height="733" loading="lazy" decoding="async" alt="Pflegeöle und Kerze auf dunklem Holz"></div><figcaption>Öle und Wärme.</figcaption></figure>
+      <figure class="p5"><div class="pic"><img src="img/g-leinen.webp" width="1000" height="1500" loading="lazy" decoding="async" alt="Weiße Cremetube auf weichem hellem Stoff"></div><figcaption>Pflege, die bleibt.</figcaption></figure>
+    </div>
+  </div>
+  <p class="wrap hg-note">Bildsprache-Vorschlag mit lizenzfreien Fotografien – keine Arbeiten oder Räume von Linbeauty.</p>
+</section>
+
+<section class="adv" id="berater" aria-labelledby="advh">
+  <div class="wrap">
+    <h2 id="advh" data-split>Was wünschen Sie sich?</h2>
+    <p class="lead" data-fade>Zwei Fragen, eine ehrliche Orientierung aus dem Angebot von Linbeauty. Keine Diagnose – die Beratung vor Ort entscheidet.</p>
+
+    <fieldset class="q" id="qGoals">
+      <legend>Was ist Ihnen gerade wichtig? <span style="opacity:.8;font-family:var(--sans);font-size:15px">Mehrfachauswahl möglich</span></legend>
+      <div class="opts" id="goals"></div>
+    </fieldset>
+
+    <fieldset class="q" id="qRhythm">
+      <legend>Wie soll es sich anfühlen?</legend>
+      <div class="opts" id="rhythm" role="radiogroup" aria-label="Rhythmus"></div>
+    </fieldset>
+
+    <div class="res" id="res" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="st" id="studio" aria-labelledby="sth">
+  <div class="wrap">
+    <div class="st-a">
+      <h2 id="sth" data-split>Ein Studio, eine Handschrift.</h2>
+      <div class="ph"><div class="ph-box" role="img" aria-label="Platzhalter für ein Porträt von Lindita Klaiqi">Platzhalter – Porträt von Lindita Klaiqi</div></div>
+      <div class="tx">
+        <p class="lg" data-fade>Lindita Klaiqi hat Linbeauty an der Rochusstraße in Duisdorf aufgebaut.</p>
+        <p data-fade>Ihr Schwerpunkt sind Wimpern – seit acht Jahren. Daneben kümmert sie sich um Gesichtsbehandlungen mit Pflege von Jean D'Arcel, das Aqua Facial, um Maniküre, Nageldesign, Pediküre und Fußpflege.</p>
+        <p data-fade>Wer kommt, wird von der Inhaberin selbst beraten. Fragen beantwortet sie am liebsten vorab am Telefon.</p>
+      </div>
+    </div>
+    <div class="st-g">
+      <div class="pf g1"><img data-par src="img/t-fuesse.webp" width="1400" height="2100" loading="lazy" decoding="async" alt="Stillleben mit Handtuch, Holzbürste und Seife auf hellem Stein"></div>
+      <div class="pf g2"><img data-par src="img/g-maske.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Gesichtsmaske wird mit dem Pinsel aufgetragen, die Kundin liegt entspannt"></div>
+      <p class="note">Studiofotos folgen. Bis dahin zeigen Platzhalter und lizenzfreie Aufnahmen, wie die Bildsprache wirken kann.</p>
+      <div class="pf g3"><img data-par src="img/t-kosmetik.webp" width="1400" height="1750" loading="lazy" decoding="async" alt="Geöffneter Cremetiegel auf warmem Stein im Schattenspiel"></div>
+      <div class="g4"><div class="ph-box" role="img" aria-label="Platzhalter für ein Foto des Behandlungsraums">Platzhalter – Behandlungsraum</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ct" id="kontakt" aria-labelledby="cth">
+  <div class="wrap">
+    <div class="ct-a">
+      <h2 id="cth"><span data-split>Rochusstraße 272</span><span class="s2" data-split>Bonn-Duisdorf</span></h2>
+      <div class="ct-info">
+        <dl>
+          <dt>Telefon</dt><dd><a class="tl" href="tel:+4915734518337">0157 34 51 83 37</a></dd>
+          <dt>E-Mail</dt><dd><a class="tl" href="mailto:info@linbeauty.de">info@linbeauty.de</a></dd>
+          <dt>Instagram</dt><dd><a class="tl" href="https://www.instagram.com/linbeauty.de/" target="_blank" rel="noopener">@linbeauty.de</a></dd>
+          <dt>Öffnungszeiten</dt><dd>Termine nach Vereinbarung</dd>
+          <dt>Anfahrt</dt><dd><a class="tl" href="https://www.google.com/maps/search/?api=1&amp;query=Rochusstra%C3%9Fe%20272%2C%2053123%20Bonn" target="_blank" rel="noopener">Route planen</a></dd>
+        </dl>
+        <a class="btn" href="https://www.planity.com/de-DE/kosmetikstudio-linbeauty-53123-bonn" target="_blank" rel="noopener">Online buchen <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+      <div class="ct-form" id="anfrage">
+        <h3>Terminanfrage</h3>
+        <p class="sub">Lieber schreiben als buchen? Nennen Sie Behandlung und Wunschzeit, Linbeauty meldet sich mit einem Vorschlag.</p>
+        <form id="form" novalidate>
+          <div class="fg">
+            <div class="f"><label for="fName">Name <b>· Pflicht</b></label><input id="fName" name="name" autocomplete="name" maxlength="80" required><span class="er" id="eName">Bitte geben Sie Ihren Namen an.</span></div>
+            <div class="f"><label for="fKontakt">Telefon oder E-Mail <b>· Pflicht</b></label><input id="fKontakt" name="kontakt" autocomplete="email" inputmode="email" maxlength="120" required><span class="er" id="eKontakt">Bitte geben Sie eine Telefonnummer oder E-Mail-Adresse an.</span></div>
+            <div class="f full"><label for="fBeh">Behandlung <b>· Pflicht</b></label><select id="fBeh" name="behandlung" required><option value="">Bitte wählen</option></select><span class="er" id="eBeh">Bitte wählen Sie eine Behandlung.</span></div>
+            <div class="f"><label for="fTag">Wunschtag</label><input id="fTag" name="tag" type="date"><span class="er" id="eTag">Bitte wählen Sie einen Tag ab morgen.</span></div>
+            <div class="f"><label for="fZeit">Tageszeit</label><select id="fZeit" name="zeit"><option value="">Egal</option><option>Vormittags</option><option>Mittags</option><option>Nachmittags</option></select></div>
+            <div class="f full"><label for="fMsg">Nachricht</label><textarea id="fMsg" name="nachricht" maxlength="800" placeholder="Zum Beispiel: erstes Mal Wimpernverlängerung"></textarea></div>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="fWeb">Website</label><input id="fWeb" name="website" tabindex="-1" autocomplete="off"></div>
+          <label class="chk" id="cChk"><input type="checkbox" id="fOk" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. <b style="font-weight:400;color:var(--ink)">· Pflicht</b></span></label>
+          <button class="btn" type="submit">Anfrage senden <span class="ar" aria-hidden="true">→</span></button>
+          <p class="demo-note">Demo-Hinweis: Dieses Formular versendet noch nichts.</p>
+        </form>
+        <div class="ok" id="ok" tabindex="-1">
+          <h4 id="okT">Danke.</h4>
+          <p id="okP"></p>
+          <p>Demo-Hinweis: Die Anfrage wurde nicht versendet. Im Live-Betrieb geht sie an das Studio, Sie erhalten eine Bestätigung per E-Mail.</p>
+          <button class="btn" type="button" id="again" style="margin-top:24px">Neue Anfrage</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="mark" aria-hidden="true">Lin<i>beauty</i></div>
+    <div class="row">
+      <p>Kosmetikstudio · Rochusstraße 272 · 53123 Bonn-Duisdorf</p>
+      <nav aria-label="Rechtliches"><a class="tl" href="#top">Impressum (folgt)</a><a class="tl" href="#top">Datenschutz (folgt)</a></nav>
+    </div>
+    <div class="row">
+      <p>Private Entwurfsfassung von SVBC Media für Linbeauty – nicht öffentlich.</p>
+      <p>Fotos: Unsplash, illustrativ</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+{
+const PLANITY='https://www.planity.com/de-DE/kosmetikstudio-linbeauty-53123-bonn';
+const T=[
+ {id:'wimpern',name:'Wimpern',k:'Das Hauptwerk des Studios.',img:'img/t-wimpern.webp',w:1400,h:2100,alt:'Nahaufnahme einer Wimpernverlängerung mit Pinzette',
+  tx:'Wimpernverlängerung ist Linditas Schwerpunkt. Gearbeitet wird auf den eigenen Wimpern, abgestimmt auf Augenform und Alltag – so dicht oder so natürlich, wie Sie es möchten.',
+  nt:'Wie oft aufgefüllt wird und welche Variante passt, klären Sie beim ersten Termin.'},
+ {id:'aqua',name:'Aqua Facial',k:'Tiefenreinigung mit Wasser.',img:'img/t-aqua.webp',w:1400,h:931,alt:'Gesichtsbehandlung mit einem Reinigungsgerät auf der Wange',
+  tx:'Eine gründliche Reinigung mit Wasser und sanftem Sog – für alle, die ihrer Haut mehr gönnen möchten als die Pflege zu Hause.',
+  nt:'Ob die Behandlung zu Ihrer Haut passt, besprechen Sie vorher.'},
+ {id:'kosmetik',name:'Kosmetik',k:'Mit Pflege von Jean D’Arcel.',img:'img/t-kosmetik.webp',w:1400,h:1750,alt:'Geöffneter Cremetiegel auf warmem Stein im Schattenspiel',
+  tx:'Klassische Gesichtsbehandlung mit Produkten von Jean D’Arcel, einer Pflegelinie für Kosmetikinstitute. Welche Pflege es wird, entscheidet das Gespräch zu Beginn.',
+  nt:'Gut als regelmäßiger Termin oder als ruhige Stunde zwischendurch.'},
+ {id:'haende',name:'Hände',k:'Maniküre und Nageldesign.',img:'img/t-haende.webp',w:1400,h:788,alt:'Gepflegte Hände mit natürlichen Nägeln auf hellem Fell',
+  tx:'Von der gepflegten, natürlichen Hand bis zum gestalteten Nagel. Form, Länge und Farbe stimmen Sie vor Ort ab.',
+  nt:'Wünsche zum Design gern als Foto zum Termin mitbringen.'},
+ {id:'fuesse',name:'Füße',k:'Pediküre und Fußpflege.',img:'img/t-fuesse.webp',w:1400,h:2100,alt:'Stillleben mit Handtuch, Holzbürste und Seife auf hellem Stein',
+  tx:'Pflege für Füße, die viel tragen: Nägel, Haut und ein Moment Pause.',
+  nt:'Bei Diabetes oder medizinischen Beschwerden ist eine podologische Praxis die richtige Adresse.'}
+];
+const byId=Object.fromEntries(T.map(t=>[t.id,t]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- treatments ---------- */
+const frame=$('#trFrame'),list=$('#trList');
+frame.innerHTML=T.map((t,i)=>`<figure data-id="${t.id}" class="${i?'':'on'}"><img src="${t.img}" width="${t.w}" height="${t.h}" alt="" ${i?'loading="lazy"':''} decoding="async"></figure>`).join('');
+list.innerHTML=T.map((t,i)=>`<li class="tr-item${i?'':' on'}" data-id="${t.id}">
+  <button class="nm" type="button" aria-controls="trFrame">${t.name}</button>
+  <p class="k">${t.k}</p><p class="tx">${t.tx}</p><p class="nt">${t.nt}</p>
+  <a class="btn" href="#anfrage" data-req="${t.id}">${t.name} anfragen <span class="ar" aria-hidden="true">→</span></a></li>`).join('');
+let cur='wimpern';
+function setT(id){
+  if(id===cur)return;
+  const figs=frame.querySelectorAll('figure');
+  figs.forEach(f=>{f.classList.remove('was');if(f.dataset.id===cur)f.classList.add('was');f.classList.toggle('on',f.dataset.id===id)});
+  list.querySelectorAll('.tr-item').forEach(li=>li.classList.toggle('on',li.dataset.id===id));
+  cur=id;
+}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setT(e.target.dataset.id)})},{rootMargin:innerWidth<900?'-62% 0px -36% 0px':'-48% 0px -48% 0px'});
+list.querySelectorAll('.tr-item').forEach(li=>io.observe(li));
+list.addEventListener('click',e=>{
+  const b=e.target.closest('button.nm');if(!b)return;
+  const li=b.closest('.tr-item');setT(li.dataset.id);
+  const mobile=innerWidth<900;
+  scrollToEl(li,mobile?-(76+innerHeight*.4-8):-(innerHeight*.5-li.offsetHeight/2));
+});
+
+/* ---------- form select ---------- */
+const sel=$('#fBeh');
+sel.insertAdjacentHTML('beforeend',T.map(t=>`<option value="${t.id}">${t.name} – ${t.k.replace(/\.$/,'')}</option>`).join('')+'<option value="beratung">Erst einmal beraten lassen</option>');
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-req]');if(!a)return;
+  e.preventDefault();sel.value=a.dataset.req;$('#fBeh').closest('.f').classList.remove('bad');
+  scrollToEl($('#anfrage'),-96);
+  setTimeout(()=>$('#fName').focus({preventScroll:true}),reduce?0:1300);
+});
+
+/* ---------- advisor ---------- */
+const G=[
+ {id:'blick',l:'Ein wacher, betonter Blick',t:{wimpern:3}},
+ {id:'rein',l:'Gründlich gereinigte Haut',t:{aqua:3,kosmetik:1}},
+ {id:'pflege',l:'Pflege, die zu meiner Haut passt',t:{kosmetik:3,aqua:1}},
+ {id:'haende',l:'Gepflegte Hände und Nägel',t:{haende:3}},
+ {id:'fuesse',l:'Gepflegte Füße',t:{fuesse:3}},
+ {id:'pause',l:'Eine Pause nur für mich',t:{kosmetik:2,aqua:1,fuesse:1}}
+];
+const R=[
+ {id:'alltag',l:'Etwas, das im Alltag hält',t:{wimpern:2,haende:2}},
+ {id:'anlass',l:'Für einen besonderen Anlass',t:{wimpern:1,haende:1,aqua:1}},
+ {id:'regel',l:'Regelmäßige Pflege',t:{kosmetik:2,fuesse:2,aqua:1}}
+];
+const why={
+ wimpern:'Passt zu Ihrem Wunsch nach einem betonten Blick – Linditas Spezialgebiet.',
+ aqua:'Eine gründliche Reinigung, wenn die Haut eine Auffrischung braucht.',
+ kosmetik:'Die klassische Behandlung mit Jean D’Arcel – Pflege nach Gespräch.',
+ haende:'Pflege und, wenn Sie möchten, Gestaltung für Ihre Nägel.',
+ fuesse:'Pediküre und Fußpflege für Füße, die viel tragen.'
+};
+const goals=new Set();let rhythm=null;
+$('#goals').innerHTML=G.map(g=>`<button type="button" class="opt" aria-pressed="false" data-g="${g.id}"><span class="bx" aria-hidden="true"></span>${g.l}</button>`).join('');
+$('#rhythm').innerHTML=R.map(r=>`<button type="button" class="opt round" role="radio" aria-checked="false" data-r="${r.id}"><span class="bx" aria-hidden="true"></span>${r.l}</button>`).join('');
+$('#goals').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const id=b.dataset.g;goals.has(id)?goals.delete(id):goals.add(id);b.setAttribute('aria-pressed',goals.has(id));render()});
+$('#rhythm').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;rhythm=rhythm===b.dataset.r?null:b.dataset.r;$('#rhythm').querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-checked',o.dataset.r===rhythm));render()});
+$('#rhythm').addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const os=[...$('#rhythm').querySelectorAll('.opt')];let i=os.indexOf(document.activeElement);i=(i+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1)+os.length)%os.length;os[i].focus();os[i].click()});
+function render(){
+  const res=$('#res');
+  if(!goals.size){res.innerHTML='<p class="empty">Wählen Sie mindestens ein Ziel – die Orientierung erscheint hier.</p>';return}
+  const sc={};
+  goals.forEach(g=>{const o=G.find(x=>x.id===g);for(const k in o.t)sc[k]=(sc[k]||0)+o.t[k]});
+  if(rhythm){const o=R.find(x=>x.id===rhythm);for(const k in o.t)if(sc[k])sc[k]+=o.t[k]}
+  const top=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+  const extra=rhythm==='anlass'?' Für einen festen Termin am besten früh anfragen.':'';
+  res.innerHTML='<ol>'+top.map(id=>{const t=byId[id];return `<li><h3>${t.name}</h3><p>${why[id]}</p><a class="btn light" href="#anfrage" data-req="${id}">Anfrage vorbereiten <span class="ar" aria-hidden="true">→</span></a></li>`}).join('')+'</ol>'+
+   `<p class="disc">Eine unverbindliche Orientierung aus dem Angebot von Linbeauty – keine Diagnose und kein Ergebnisversprechen.${extra} Was wirklich passt, klären Sie im Gespräch.</p>`;
+}
+render();
+
+/* ---------- form ---------- */
+const form=$('#form'),t0=Date.now();
+const tm=new Date();tm.setDate(tm.getDate()+1);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('#fTag').min=ymd(tm);
+function mark(el,bad){el.closest('.f').classList.toggle('bad',bad);el.setAttribute('aria-invalid',bad);const er=el.closest('.f').querySelector('.er');if(er){er.id&&bad?el.setAttribute('aria-describedby',er.id):el.removeAttribute('aria-describedby')}}
+form.addEventListener('input',e=>{const f=e.target.closest('.f');if(f&&f.classList.contains('bad'))mark(e.target,false);if(e.target.id==='fOk')$('#cChk').classList.remove('bad')});
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#fName'),k=$('#fKontakt'),b=$('#fBeh'),d=$('#fTag'),ok=$('#fOk');
+  const kv=k.value.trim();
+  const kOk=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(kv)||kv.replace(/[^\d]/g,'').length>=6;
+  const checks=[[n,n.value.trim().length>=2],[k,kOk],[b,!!b.value],[d,!d.value||d.value>=d.min]];
+  let first=null;
+  checks.forEach(([el,good])=>{mark(el,!good);if(!good&&!first)first=el});
+  $('#cChk').classList.toggle('bad',!ok.checked);if(!ok.checked&&!first)first=ok;
+  if(first){scrollToEl(first,-140);first.focus({preventScroll:true});return}
+  if($('#fWeb').value||Date.now()-t0<2500){return}
+  const beh=b.value==='beratung'?'eine Beratung':byId[b.value].name;
+  $('#okT').textContent='Danke, '+n.value.trim().split(/\s+/)[0]+'.';
+  $('#okP').textContent='Ihre Anfrage für '+beh+(d.value?' am '+new Date(d.value+'T12:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}):'')+' ist vorbereitet. Linbeauty meldet sich unter '+kv+'.';
+  $('#anfrage').classList.add('sent');
+  scrollToEl($('#anfrage'),-110);$('#ok').focus({preventScroll:true});
+});
+$('#again').addEventListener('click',()=>{form.reset();$('#anfrage').classList.remove('sent');$('#fName').focus()});
+
+/* ---------- header & menu ---------- */
+const hd=$('#hd'),mb=$('#mbtn');let lastY=0;
+function onScroll(y){
+  hd.classList.toggle('solid',y>40);
+  if(!document.documentElement.classList.contains('menu-open'))hd.classList.toggle('hide',y>lastY&&y>400);
+  lastY=y;
+}
+function menu(open){
+  document.documentElement.classList.toggle('menu-open',open);
+  mb.setAttribute('aria-expanded',open);$('#mlabel').textContent=open?'Schließen':'Menü';
+  hd.classList.add('solid');hd.classList.remove('hide');
+  if(lenis)open?lenis.stop():lenis.start();
+  document.body.style.overflow=open?'hidden':'';
+  $('#mnav').toggleAttribute('inert',!open);
+}
+$('#mnav').setAttribute('inert','');
+mb.addEventListener('click',()=>menu(!document.documentElement.classList.contains('menu-open')));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.documentElement.classList.contains('menu-open')){menu(false);mb.focus()}});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  if(a.hasAttribute('data-req'))return;
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href');const el=id==='#top'?document.body:document.querySelector(id);if(!el)return;
+    e.preventDefault();if(document.documentElement.classList.contains('menu-open'))menu(false);
+    scrollToEl(el,id==='#top'?0:-70);
+  });
+});
+
+/* ---------- gallery buttons ---------- */
+const sc=$('#hgSc');
+function step(dir){const figs=[...sc.querySelectorAll('figure')];const x=sc.scrollLeft;const pad=parseFloat(getComputedStyle(sc).paddingLeft);let t=figs.find(f=>dir>0?f.offsetLeft-pad>x+4:false);if(dir<0)t=figs.slice().reverse().find(f=>f.offsetLeft-pad<x-4);if(t)sc.scrollTo({left:t.offsetLeft-pad,behavior:reduce?'auto':'smooth'})}
+$('#hgPrev').addEventListener('click',()=>step(-1));$('#hgNext').addEventListener('click',()=>step(1));
+sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+/* ---------- motion ---------- */
+let lenis=null;
+function scrollToEl(el,off){
+  if(lenis){lenis.scrollTo(el,{offset:off,duration:1.4});return}
+  const y=el===document.body?0:el.getBoundingClientRect().top+scrollY+off;
+  scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+}
+addEventListener('scroll',()=>{if(!lenis)onScroll(scrollY)},{passive:true});
+
+const hasG=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';
+if(!hasG||reduce){
+  document.documentElement.classList.remove('motion');
+}else{
+  window.__lbReady=true;
+  gsap.registerPlugin(ScrollTrigger);
+  if(typeof Lenis!=='undefined'){
+    lenis=new Lenis({lerp:.085,wheelMultiplier:.9});
+    lenis.on('scroll',({scroll})=>{ScrollTrigger.update();onScroll(scroll)});
+    gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  }
+  // split headings into masked words
+  document.querySelectorAll('[data-split]').forEach(h=>{
+    h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>`<span class="w"><span class="wi">${esc(w)}</span></span>`).join(' ');
+    gsap.from(h.querySelectorAll('.wi'),{yPercent:110,duration:1.3,ease:'expo.out',stagger:.07,scrollTrigger:{trigger:h,start:'top 86%'}});
+  });
+  gsap.utils.toArray('[data-fade]').forEach(p=>gsap.from(p,{y:28,opacity:0,duration:1.4,ease:'power3.out',scrollTrigger:{trigger:p,start:'top 88%'}}));
+
+  // hero
+  gsap.set('.hero h1',{visibility:'visible'});gsap.set('.hero h1 .l > span',{yPercent:105});
+  const tl=gsap.timeline({defaults:{ease:'expo.out'}});
+  gsap.set('.hd',{opacity:0});
+  tl.fromTo('#heroImg',{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.8,ease:'power4.inOut'})
+    .fromTo('#heroImg img',{scale:1.22},{scale:1,duration:2.6,ease:'power3.out'},0)
+    .fromTo('.hero h1 .l > span',{y:0,yPercent:105},{y:0,yPercent:0,duration:1.5,stagger:.14},.9)
+    .fromTo('.hero .meta',{opacity:0,y:20},{opacity:1,y:0,duration:1.2,stagger:.12},1.35)
+    .fromTo('.hero .where',{opacity:0},{opacity:1,duration:1.2},1.6)
+    .to('.hd',{opacity:1,duration:1},1.4);
+  document.documentElement.classList.remove('motion');
+  // hero scroll drift
+  gsap.to('#heroImg img',{yPercent:9,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  // parallax
+  gsap.utils.toArray('[data-par]').forEach(img=>gsap.fromTo(img,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:img.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+
+  // growing image
+  const mm=gsap.matchMedia();
+  mm.add('(min-width: 900px)',()=>{
+    gsap.fromTo('#grow',{clipPath:'inset(0% 24% 0% 24%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:'#grow',start:'top 90%',end:'top 15%',scrub:1}});
+    gsap.fromTo('#grow img',{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:'#grow',start:'top 90%',end:'bottom top',scrub:1}});
+    // horizontal pinned gallery
+    const tr=$('#hgTr'),hg=$('#galerie');
+    hg.classList.add('pinned');
+    const dist=()=>Math.max(0,tr.scrollWidth-innerWidth+parseFloat(getComputedStyle(sc).paddingLeft)*2);
+    const tw=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:hg,start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
+    return()=>{hg.classList.remove('pinned');tw.scrollTrigger&&tw.scrollTrigger.kill();gsap.set(tr,{clearProps:'transform'})};
+  });
+  mm.add('(max-width: 899px)',()=>{
+    gsap.fromTo('#grow',{clipPath:'inset(6% 10% 6% 10%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:'#grow',start:'top 95%',end:'top 30%',scrub:1}});
+  });
+  addEventListener('load',()=>ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>
