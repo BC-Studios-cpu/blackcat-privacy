@@ -265,7 +265,7 @@ export function generateDemoDaten(): DemoDaten {
     const rest = vo.einheiten - vo.einheitenHistorisch;
     const anzahl = vo === ib[5] ? 2 : Math.min(rest, proWoche * 2);
     const pref = 8 + (i % 9);
-    const dayPattern = proWoche === 1 ? [1] : proWoche === 2 ? [0, 3] : [0, 2, 4];
+    const dayPattern = proWoche === 2 ? [0, 3] : [0, 2, 4];
     let n = 0;
     for (let w = 0; w < 2 && n < anzahl; w++) {
       for (const dp of dayPattern) {
