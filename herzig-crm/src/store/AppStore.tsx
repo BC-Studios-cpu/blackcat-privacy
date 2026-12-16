@@ -81,7 +81,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       setRolle: (rolle) => update((p) => ({ ...p, rolle })),
       setAktiverTherapeut: (aktiverTherapeutId) => update((p) => ({ ...p, aktiverTherapeutId })),
       reset: () => {
-        sessionStorage.removeItem(STORAGE_KEY);
+        try { sessionStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
         setS({ ...generateDemoDaten(), rolle: stateRef.current.rolle, aktiverTherapeutId: stateRef.current.aktiverTherapeutId, erzeugtAm: isoDay(new Date()) });
       },
 
