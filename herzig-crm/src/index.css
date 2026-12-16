@@ -1,0 +1,50 @@
+@import "@fontsource/source-sans-3/400.css";
+@import "@fontsource/source-sans-3/500.css";
+@import "@fontsource/source-sans-3/600.css";
+@import "@fontsource/source-sans-3/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 180 8% 96%;      /* #F3F6F6 Grundfläche */
+    --foreground: 190 25% 13%;     /* #19292C Schrift */
+    --card: 0 0% 100%;
+    --card-foreground: 190 25% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 190 25% 13%;
+    --primary: 186 59% 30%;        /* #1F6F78 Petrol */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 186 30% 93%;
+    --secondary-foreground: 186 59% 22%;
+    --muted: 180 9% 93%;
+    --muted-foreground: 190 9% 38%;
+    --accent: 186 30% 93%;
+    --accent-foreground: 186 59% 22%;
+    --destructive: 9 58% 44%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 185 10% 86%;
+    --input: 185 10% 78%;
+    --ring: 186 59% 30%;
+    --sidebar: 184 14% 91%;
+  }
+  html { font-size: 15px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-background text-foreground font-sans antialiased; font-feature-settings: "tnum" 1; }
+  * { @apply border-border; }
+  h1, h2, h3 { letter-spacing: -0.01em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Druckansicht (Quittung, Rechnung) */
+@media print {
+  body * { visibility: hidden !important; }
+  .print-area, .print-area * { visibility: visible !important; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; padding: 0; }
+  .no-print { display: none !important; }
+  @page { margin: 18mm; }
+}
