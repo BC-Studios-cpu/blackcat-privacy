@@ -224,7 +224,7 @@ export default function Dashboard() {
                   <BarChart data={monate.map((m) => ({ ...m, label: m.label.split(" ")[0] }))} margin={{ top: 4, right: 4, left: 4, bottom: 0 }} barCategoryGap="30%">
                     <CartesianGrid vertical={false} stroke={CHART.grid} />
                     <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fill: CHART.achse, fontSize: 14 }} />
-                    <YAxis tickLine={false} axisLine={false} width={64} tick={{ fill: CHART.achse, fontSize: 14 }} tickFormatter={(v) => `${Math.round(v / 1000)} T€`} />
+                    <YAxis tickLine={false} axisLine={false} width={64} tick={{ fill: CHART.achse, fontSize: 14 }} tickFormatter={(v) => `${(v / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 })} T€`} tickCount={5} allowDecimals={false} />
                     <Tooltip cursor={{ fill: "rgba(31,111,120,0.06)" }} content={<ChartTooltip format={eur} />} />
                     <Bar dataKey="gkv" name="GKV" stackId="u" fill={CHART.gkv} stroke="#fff" strokeWidth={2} />
                     <Bar dataKey="privat" name="Privat / Beihilfe" stackId="u" fill={CHART.privat} stroke="#fff" strokeWidth={2} />

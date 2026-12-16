@@ -123,7 +123,7 @@ export default function ZuzahlungTab() {
                         ) : z.status === "offen" ? <Badge variant="warn">offen</Badge> : <Badge variant="neutral">befreit</Badge>}
                       </TD>
                       <TD className="text-right">
-                        {z.status === "offen" && <Button size="sm" onClick={() => { setZahlart("bar"); setKassierId(z.vo.id); }}>Kassieren</Button>}
+                        {z.status === "offen" && <Button size="sm" variant="outline" onClick={() => { setZahlart("bar"); setKassierId(z.vo.id); }}>Kassieren</Button>}
                         {z.status === "bezahlt" && <Button size="sm" variant="outline" onClick={() => { setFrischeZahlung(null); setQuittungId(z.vo.id); }}>Quittung</Button>}
                       </TD>
                     </TR>

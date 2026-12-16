@@ -156,7 +156,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
         const r2 = (x: number) => Math.round(x * 100) / 100;
         const sa: Sammelabrechnung = {
           id: newId("s"),
-          nr: `SA-${jahr}-${String(cur.sammelabrechnungen.length + 11).padStart(2, "0")}`,
+          nr: `SA-${jahr}-${String(cur.sammelabrechnungen.length + 10).padStart(2, "0")}`,
           erstelltAm: isoDay(new Date()),
           status: "erstellt",
           verordnungIds: ids,

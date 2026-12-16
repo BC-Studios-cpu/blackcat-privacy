@@ -43,8 +43,8 @@ export function schichtGrenzen(therapeutId: string, d: Date): [number, number] {
 }
 
 export function frequenzProWoche(f: string): number {
-  const m = f.match(/\d/);
-  const n = m ? parseInt(m[0], 10) : 2;
+  const m = f.match(/(\d)\s*x/i) ?? f.match(/\d/);
+  const n = m ? parseInt(m[1] ?? m[0], 10) : 2;
   return Math.max(1, Math.min(3, n));
 }
 

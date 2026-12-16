@@ -113,7 +113,8 @@ export default function Kalender() {
     return { m, l };
   }, [wochenTermine, ansicht, filter]);
 
-  const colMin = ansicht === "raum" ? 130 : filter !== "alle" ? 280 : 104;
+  const colMin = ansicht === "raum" ? 66 : filter !== "alle" ? 200 : 52;
+  const kompakt = colMin < 80;
 
   const verschieben = (day: string, colKey: string, slot: number) => {
     const t = st.termine.find((x) => x.id === dragId);
@@ -277,7 +278,8 @@ export default function Kalender() {
                                 onDragEnd={() => { setDragId(null); setDropKey(null); }}
                                 onClick={(e) => { e.stopPropagation(); setDetailId(t.id); }}
                                 className={cn(
-                                  "absolute z-[5] overflow-hidden rounded-sm border-l-4 px-1.5 py-0.5 text-left text-xs leading-[14px] transition-opacity",
+                                  "absolute z-[5] overflow-hidden rounded-sm border-l-[3px] py-0.5 text-left text-xs leading-[14px] transition-opacity",
+                                  kompakt ? "px-1" : "px-1.5",
                                   TERMIN_STATUS_STYLE[t.status].block,
                                   ziehbar ? "cursor-grab active:cursor-grabbing" : "cursor-pointer",
                                   dragId && "pointer-events-none",
@@ -288,13 +290,13 @@ export default function Kalender() {
                                 title={`${timeLabel(minutesOf(t.start))} · ${pat ? `${pat.vorname} ${pat.nachname}` : ""} · ${t.heilmittel}`}
                               >
                                 <span className="flex items-center justify-between gap-1">
-                                  <span className="truncate font-medium">{kurzName(pat)}</span>
-                                  <span className="flex shrink-0 items-center gap-0.5">
+                                  <span className="truncate font-medium">{kompakt ? pat?.nachname ?? "" : kurzName(pat)}</span>
+                                  <span className={cn("flex shrink-0 items-center gap-0.5", kompakt && "hidden")}>
                                     {t.smsGesendetAm && <MessageSquare className="h-3 w-3" aria-label="SMS gesendet" />}
                                     {t.doku && <FileText className="h-3 w-3" aria-label="Dokumentiert" />}
                                   </span>
                                 </span>
-                                <span className="block truncate">{timeLabel(minutesOf(t.start))} · {t.heilmittel}</span>
+                                <span className="block truncate">{kompakt ? t.heilmittel : `${timeLabel(minutesOf(t.start))} · ${t.heilmittel}`}</span>
                               </button>
                             );
                           })}

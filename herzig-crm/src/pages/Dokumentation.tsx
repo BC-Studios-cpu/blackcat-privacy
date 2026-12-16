@@ -66,7 +66,7 @@ export default function Dokumentation() {
               <TD>{th?.nachname}</TD>
               {aktion === "dokumentieren" && <TD><TerminStatusBadge status={t.status} /></TD>}
               <TD className="text-right">
-                <Button size="sm" variant={aktion === "dokumentieren" ? "default" : "outline"} onClick={() => oeffnen(t.id)}>
+                <Button size="sm" variant="outline" onClick={() => oeffnen(t.id)}>
                   {aktion === "dokumentieren" ? "Dokumentieren" : "Ansehen"}
                 </Button>
               </TD>

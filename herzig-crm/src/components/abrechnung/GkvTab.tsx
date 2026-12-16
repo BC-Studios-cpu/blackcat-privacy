@@ -145,7 +145,7 @@ export default function GkvTab({ uebermitteln }: { uebermitteln: (id: string) =>
               <TBody>
                 {sammelabrechnungen.map((s) => (
                   <TR key={s.id} className="cursor-pointer hover:bg-muted/50" onClick={() => setPreviewId(s.id)}>
-                    <TD className="font-medium">{s.nr}</TD>
+                    <TD className="whitespace-nowrap font-medium">{s.nr}</TD>
                     <TD>{datum(s.erstelltAm)}</TD>
                     <TD className="text-right tabular-nums">{s.verordnungIds.length}</TD>
                     <TD className="text-right tabular-nums">{eur(s.summeBrutto)}</TD>

@@ -348,7 +348,7 @@ export function generateDemoDaten(): DemoDaten {
     });
   };
   const half = Math.ceil(abgGkv.length / 2);
-  mkSammel("s1", `SA-${jahr}-0${heute.getMonth() - 1 > 0 ? heute.getMonth() - 1 : 10}`, abgGkv.slice(0, half), -48, "bezahlt");
+  mkSammel("s1", `SA-${jahr}-${pad(heute.getMonth() - 1 > 0 ? heute.getMonth() - 1 : 10)}`, abgGkv.slice(0, half), -48, "bezahlt");
   mkSammel("s2", `SA-${jahr}-${pad(heute.getMonth())}`, abgGkv.slice(half), -17, "übermittelt");
 
   // ---------- Zuzahlungen
@@ -410,7 +410,7 @@ export function generateDemoDaten(): DemoDaten {
   const kr = rng(777);
   for (let w = 16; w >= 1; w--) {
     const start = addDays(woche0, -7 * w);
-    const ferien = [52, 1].includes(w) ? 0.75 : 1;
+    const ferien = 1;
     const saison = 1 + 0.05 * Math.sin(w / 3);
     const gk = Math.round((5900 + kr() * 900) * saison * ferien);
     const pr = Math.round((1700 + kr() * 500) * saison * ferien);
