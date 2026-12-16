@@ -177,7 +177,7 @@ export default function Layout() {
         </div>
       )}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 bg-background/95 px-4 backdrop-blur-0 md:px-8 print:hidden">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 bg-background px-4 md:px-8 print:hidden">
           <button className="rounded-md p-2 hover:bg-muted lg:hidden" onClick={() => setMobileNav(true)} aria-label="Menü öffnen">
             <Menu className="h-5 w-5" />
           </button>

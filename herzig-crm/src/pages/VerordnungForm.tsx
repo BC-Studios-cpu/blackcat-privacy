@@ -320,7 +320,7 @@ export default function VerordnungForm() {
           </Card>
         </div>
 
-        <aside className="flex flex-col gap-6 lg:sticky lg:top-6 lg:self-start" aria-label="Automatische Prüfung und Kostenvorschau">
+        <aside className="flex flex-col gap-6 lg:sticky lg:top-20 lg:self-start" aria-label="Automatische Prüfung und Kostenvorschau">
           <Card className="p-6">
             <h2 className="mb-3 text-[17px] font-semibold">Automatische Prüfung</h2>
             {pruef.length === 0 ? (
